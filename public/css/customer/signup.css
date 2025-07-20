@@ -1,0 +1,133 @@
+body {
+    background: rgb(17, 28, 40);
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Helvetica", "Arial", sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+}
+
+.signup-center-container {
+    background-color: #7a5c44;
+    margin: 0 auto;
+    padding: 0, 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    width: 100%;
+    z-index: 1;
+}
+
+.signup-center {
+    background-color: rgb(250, 247, 239);
+    margin: 0 auto;
+    padding: 0, 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+    width: 80%;
+    height: 100%;
+    z-index: 1;
+}
+
+.signup-logo {
+    width: 200px;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.signup-center h1 {
+    color: rgb(23, 38, 67);
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    margin-top: 0;
+    line-height: 1.1;
+}
+
+.signup-desc {
+    color: rgb(23, 38, 67);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 350px;
+}
+
+.signup-form {
+    color: rgb(23, 38, 67);
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.signup-form input {
+    color: rgb(23, 38, 67);
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid rgb(23, 38, 67);
+    border-radius: 0.5rem;
+    background: transparent;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.signup-form input:focus {
+    border-color: #7a5c44;
+}
+
+.signup-form button {
+    align-self: flex-end;
+    padding: 0.7rem 2.2rem;
+    border: none;
+    border-radius: 2rem;
+    background: rgb(23, 38, 67);
+    color: rgb(255, 255, 255);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.signup-form button:hover {
+    background: #7a5c44;
+    color: #fff;
+}
+
+.side-image {
+    position: absolute;
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    z-index: 0;
+    margin-right: 1.5rem;
+}
+
+.left-image {
+    left: 0;
+    transform: translateX(calc(-50% + 200px));
+    height: 95%;
+    bottom: 0;
+}
+
+.right-image {
+    right: 0;
+    transform: translateX(calc(50% - 200px));
+    height: 100%;
+    bottom: 0;
+}
+
