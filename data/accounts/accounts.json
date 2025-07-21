@@ -1,0 +1,47 @@
+[
+  {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "testuser@example.com",
+    "password": "testpass",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": "",
+    "billingAddress": "",
+    "cart": [],
+    "orders": []
+  },
+  {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test.user.1@gmail.com",
+    "password": "pwd",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": "",
+    "billingAddress": "",
+    "cart": [],
+    "orders": []
+  },
+  {
+    "firstName": "Test",
+    "lastName": "User1",
+    "email": "abc@gmail.com",
+    "password": "password",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": "",
+    "billingAddress": "",
+    "cart": [],
+    "orders": []
+  }
+]

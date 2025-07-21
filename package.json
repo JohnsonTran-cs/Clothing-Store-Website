@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "name": "cpsc-362-project",
+  "version": "1.0.0",
+  "description": "description",
+  "main": "server.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mint216/CPSC-362-Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

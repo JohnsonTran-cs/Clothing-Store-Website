@@ -1,0 +1,16 @@
+[
+  {
+    "ProductID": "00000-00000-00003",
+    "ProductName": "M NK TCH FLC HOODIE",
+    "Description": "Men's Tech Fleece Hoodie for warmth and comfort.",
+    "Category": "Apparel",
+    "Price": 90,
+    "SizesQuantity": {
+      "S": 7,
+      "M": 10,
+      "L": 4
+    },
+    "Images": [],
+    "Demographic": "Men"
+  }
+]

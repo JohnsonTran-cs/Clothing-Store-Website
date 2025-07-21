@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Item</title>
+    <link rel="stylesheet" href="../css/administrator/catalog.css">
+    <link rel="stylesheet" href="../css/administrator/new-item.css">
+</head>
+
+<body>
+
+<!--Header-->
+
+    <header class="admin-header">
+        <div class="header-left">
+            <img src="../assets/menu-bar/TheClothingStoreLogo.png" alt="Logo" class="logo">
+            <span class="dashboard-title">Administrator Dashboard</span>
+        </div>
+        <nav class="admin-nav">
+            <button class="nav-btn" onclick="window.location.href='admin-catalog.html'">Catalog</button>
+            <button class="nav-btn">Order</button>
+            <button class="nav-btn">Promotions</button>
+        </nav>
+    </header>
+
+
+    <main class="admin-main">
+        <form id="new-item-form" autocomplete="off">
+            <div class="form-flex-row">
+                <div class="form-fields-col">
+                    <div class="form-row single-col">
+                        <input type="text" id="item-title" name="title" placeholder="Title" required>
+                    </div>
+                    <div class="form-row single-col">
+                        <input type="text" id="item-brand" name="brand" placeholder="Brand" class="small-input" required>
+                    </div>
+                    <div class="form-row single-col">
+                        <input type="text" id="item-category" name="category" placeholder="Category" class="small-input" required>
+                    </div>
+                    <div class="form-row single-col">
+                        <span class="demographic-label">Demographic:</span>
+                        <div class="demographic-checkboxes">
+                            <label><input type="checkbox" name="demographic" value="Men"> Men</label>
+                            <label><input type="checkbox" name="demographic" value="Women"> Women</label>
+                            <label><input type="checkbox" name="demographic" value="Kids"> Kids</label>
+                        </div>
+                    </div>
+                    <div class="form-row single-col">
+                        <div class="price-section">
+                            <span class="dollar-sign">$</span>
+                            <input type="number" id="item-price" name="price" placeholder="Price" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row single-col">
+                        <label class="color-label">Color</label>
+                        <div class="color-palette" id="color-palette">
+                            <!-- Color swatches will be rendered here by JS -->
+                            <button type="button" class="add-color-btn" id="add-color-btn">&#43;</button>
+                        </div>
+                    </div>
+                    <div class="form-row single-col">
+                        <div class="size-qty-section">
+                            <table class="size-qty-table">
+                                <thead>
+                                    <tr><th>Size</th><th>Quantity</th><th></th></tr>
+                                </thead>
+                                <tbody id="size-qty-tbody">
+                                    <!-- Dynamic rows will be added by JS -->
+                                </tbody>
+                            </table>
+                            <div class="size-qty-controls">
+                                <button type="button" class="add-size-btn" id="add-size-btn">&#43;</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row description-row single-col">
+                        <textarea id="item-description" name="description" placeholder="Description" required></textarea>
+                    </div>
+                    <div class="form-row submit-row single-col">
+                        <button type="submit" class="submit-btn">Add Item</button>
+                    </div>
+                </div>
+                <div class="form-images-col">
+                    <div class="main-image-container">
+                        <div class="main-image-placeholder" id="main-image-placeholder">
+                            <span class="main-image-text">Image Preview</span>
+                            <span class="main-image-trash" id="main-image-trash" title="Remove image">&#128465;</span>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails-row" id="image-thumbnails-row">
+                        <!-- 10 thumbnail boxes will be rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+    <script src="../js/administrator/new-item.js"></script>
+</body>
+</html>
