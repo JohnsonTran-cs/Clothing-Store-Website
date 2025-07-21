@@ -4,5 +4,8 @@ Building a shopping website
 To run:
 1. In terminal: 
 - cd [Project folder]
-- python3 -m http.server
-2. In browser go to: http://localhost:8000/index.html
+2. (If not installed):
+- npm install express
+- npm init -y
+3. Run to start server: 
+- node server.js
