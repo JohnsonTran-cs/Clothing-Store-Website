@@ -24,7 +24,7 @@
     transition: transform 0.6s ease-in-out;
     gap: 6rem;
     width: 100%;
-    transform: translateX(0); /* Initial position, will be set by JavaScript */
+    transform: translateX(0); 
     margin: 0 auto;
 }
 
@@ -56,12 +56,11 @@
     flex: 1;
 }
 
-.carousel-btn {
+.carousel-button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     background-color: rgba(17, 28, 40, 0.7);
-    color: white;
     border: none;
     padding: 1rem;
     font-size: 2rem;
@@ -71,16 +70,25 @@
     user-select: none;
 }
 
-.carousel-btn:hover {
+.carousel-button:hover {
     background-color: rgb(17, 28, 40);
 }
 
-.carousel-btn.prev {
+.carousel-button.prev {
     left: 10px;
 }
 
-.carousel-btn.next {
+.carousel-button.next {
     right: 10px;
+}
+
+.carousel-arrow {
+    display: flex;
+    align-items: center; /* vertical center */
+    justify-content: center; /* horizontal center, optional */
+    border: none;
+    height: 2.5rem;
+    z-index: 11;
 }
 
 /* Carousel Dots */
@@ -106,7 +114,7 @@
     background-color: rgba(255, 255, 255, 0.8);
 }
 
-.dot.active {
+.dot.curr {
     background-color: white;
 }
 

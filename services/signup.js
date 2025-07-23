@@ -1,4 +1,4 @@
-// js/signup.js
+// Create account
 
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.querySelector('.signup-form');

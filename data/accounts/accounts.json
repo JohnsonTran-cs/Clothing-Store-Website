@@ -2,8 +2,8 @@
   {
     "firstName": "Test",
     "lastName": "User",
-    "email": "testuser@example.com",
-    "password": "testpass",
+    "email": "test@user.com",
+    "password": "password",
     "paymentInfo": {
       "cardNumber": "",
       "pin": "",

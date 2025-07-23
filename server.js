@@ -107,6 +107,36 @@ app.post('/api/signup', (req, res) => {
 
 
 
+// LOGIN
+// Description:   Authenticates a user by checking email and password against accounts.json.
+// Inputs:        email, password
+// Outputs:       Success/Failure, user info (except password)
+//                Error: If the accounts.json file is not found, return a 500 error.
+// Side Effects:  None
+app.post('/api/login', (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ success: false, message: 'Missing email or password.' });
+  }
+  const ACCOUNTS_PATH = path.join(PROJECT_ROOT, 'data/accounts/accounts.json');
+  let accounts = [];
+  try {
+    const fileContent = fs.existsSync(ACCOUNTS_PATH) ? fs.readFileSync(ACCOUNTS_PATH, 'utf8') : '';
+    accounts = fileContent ? JSON.parse(fileContent) : [];
+  } catch (e) {
+    return res.status(500).json({ success: false, message: 'Failed to read accounts.json' });
+  }
+  const user = accounts.find(acc => acc.email === email && acc.password === password);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+  }
+  // Exclude password from response
+  const { password: _, ...userWithoutPassword } = user;
+  res.json({ success: true, user: userWithoutPassword });
+});
+
+
+
 // Serve static files from project root 
 app.use(express.static(PROJECT_ROOT));
 

@@ -1,3 +1,4 @@
+/* Body ---------------------------------------*/
 body {
     background: #16202d;
     color: #fff;
@@ -6,6 +7,7 @@ body {
     padding: 0;
 }
 
+/* Catalog ------------------------------------*/
 .catalog-container {
     position: relative;
     z-index: 1;
@@ -16,6 +18,7 @@ body {
     max-width: 100%;
 }
 
+/* Applies to Men, Women, Kids */
 .catalog-image {
     width: 100vw;
     max-width: 100%;
@@ -31,6 +34,7 @@ body {
     z-index: 0;
 }
 
+/* Applies to Brand */
 .brand-image {
     width: 100vw;
     max-width: 100%;
@@ -67,7 +71,7 @@ body {
     margin-bottom: 1rem;
     color: #fff;
     letter-spacing: 1px;
-    border-bottom: 2px solid #7a5c44;
+    border-bottom: 2px solid rgb(122, 92, 68);
     padding-bottom: 0.5rem;
 }
 

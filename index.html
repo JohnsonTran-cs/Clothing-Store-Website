@@ -26,7 +26,9 @@
             <div class="menu-center">
                 <nav class="navigation">
                     <ul class="nav-links">
+                        <!--Home-->
                         <li><a href="/index.html">Home</a></li>
+                        <!--Men-->
                         <li class="dropdown">
                             <a href="/catalog/men.html">Men</a>
                             <ul class="dropdown-menu">
@@ -37,6 +39,7 @@
                                 <li><a href="/men/accessories.html">Accessories</a></li>
                             </ul>
                         </li>
+                        <!--Women-->
                         <li class="dropdown">
                             <a href="/catalog/women.html">Women</a>
                             <ul class="dropdown-menu">
@@ -47,6 +50,7 @@
                                 <li><a href="/women/accessories.html">Accessories</a></li>
                             </ul>
                         </li>
+                        <!--Kids-->
                         <li class="dropdown">
                             <a href="/catalog/kids.html">Kids</a>
                             <ul class="dropdown-menu">
@@ -57,6 +61,7 @@
                                 <li><a href="/kids/accessories.html">Accessories</a></li>
                             </ul>
                         </li>
+                        <!--Brands-->
                         <li class="dropdown">
                             <a href="/catalog/brands.html">Brands</a>
                             <ul class="dropdown-menu">
@@ -67,8 +72,10 @@
                                 <li><a href="/brands/new-balance.html">New Balance</a></li>
                             </ul>
                         </li>
-                        <li><a href="/account/signup.html">Signup</a></li>
-                        <li><a href="/account/login.html">Login</a></li>
+                        <!--Signup-->
+                        <li id="nav-signup"><a href="/account/signup.html">Signup</a></li>
+                        <!--Login-->
+                        <li id="nav-login"><a href="/account/login.html">Login</a></li>
                     </ul>
                 </nav>
             </div>
@@ -76,14 +83,17 @@
             <!--Buttons-->
             <div class="menu-right">
                 <div class="menu-bar-buttons">
+                    <!--Search-->
                     <div class="search">
                         <img src="/assets/menu-bar/MagnifyingGlassDark.svg" alt="Search" class="search-icon-dark">
                         <img src="/assets/menu-bar/MagnifyingGlassLight.svg" alt="Search" class="search-icon-light">
                     </div>
-                    <div class="cart">
+                    <!--Cart-->
+                    <a href="/account/cart.html"><div class="cart">
                         <img src="/assets/menu-bar/ShoppingCartDark.svg" alt="Shopping Cart" class="cart-icon-dark">
                         <img src="/assets/menu-bar/ShoppingCartLight.svg" alt="Shopping Cart" class="cart-icon-light">
                     </div>
+                    </a>
                 </div>
             </div>
 
@@ -96,72 +106,78 @@
         <div class="carousel-container">
             <div class="carousel-track">
             
-            <!--Duplicate last slide at the beginning for seamless loop-->
-            <div class="carousel-slide" id="slide-3-clone">
-                <div class="slide-text">
-                    <h1>GET<br>READY<br>FOR<br>FALL</h1>
-                    <button class="carousel-slide-button">VIEW COLLECTION</button>
+                <!--Duplicate of last slide to make the loop-->
+                <div class="carousel-slide" id="slide-3-clone">
+                    <!--Slide Text-->
+                    <div class="slide-text">
+                        <h1>GET<br>READY<br>FOR<br>FALL</h1>
+                        <button class="carousel-slide-button">VIEW COLLECTION</button>
+                    </div>
+                    <!--Slide Image-->
+                    <div class="slide-image">
+                        <img src="/assets/home/GetReadyForFall.png">
+                    </div>
                 </div>
-                <div class="slide-image">
-                    <img src="/assets/home/GetReadyForFall.png">
-                </div>
-            </div>
 
-            <!--Carousel Slide 1-->
-            <div class="carousel-slide" id="slide-1">
-                <div class="slide-text">
-                    <h1>NEW<br>ARRIVALS</h1>
-                    <button class="carousel-slide-button">VIEW COLLECTION</button>
+                <!--Slide 1-->
+                <div class="carousel-slide" id="slide-1">
+                    <div class="slide-text">
+                        <h1>NEW<br>ARRIVALS</h1>
+                        <button class="carousel-slide-button">VIEW COLLECTION</button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/assets/home/NewArrivals.png">
+                    </div>
                 </div>
-                <div class="slide-image">
-                    <img src="/assets/home/NewArrivals.png">
-                </div>
-            </div>
 
-            <!--Carousel Slide 2-->
-            <div class="carousel-slide" id="slide-2">
-                <div class="slide-text">
-                    <h1>JAMES<br>COLLECTION</h1>
-                    <button class="carousel-slide-button">VIEW COLLECTION</button>
+                <!--Slide 2-->
+                <div class="carousel-slide" id="slide-2">
+                    <div class="slide-text">
+                        <h1>JAMES<br>COLLECTION</h1>
+                        <button class="carousel-slide-button">VIEW COLLECTION</button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/assets/home/JamesCollection.png">
+                    </div>
                 </div>
-                <div class="slide-image">
-                    <img src="/assets/home/JamesCollection.png">
-                </div>
-            </div>
 
-            <!--Carousel Slide 3-->
-            <div class="carousel-slide" id="slide-3">
-                <div class="slide-text">
-                    <h1>GET<br>READY<br>FOR<br>FALL</h1>
-                    <button class="carousel-slide-button">VIEW COLLECTION</button>
+                <!--Slide 3-->
+                <div class="carousel-slide" id="slide-3">
+                    <div class="slide-text">
+                        <h1>GET<br>READY<br>FOR<br>FALL</h1>
+                        <button class="carousel-slide-button">VIEW COLLECTION</button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/assets/home/GetReadyForFall.png">
+                    </div>
                 </div>
-                <div class="slide-image">
-                    <img src="/assets/home/GetReadyForFall.png">
-                </div>
-            </div>
 
-            <!--Duplicate first slide at the end for seamless loop-->
-            <div class="carousel-slide" id="slide-1-clone">
-                <div class="slide-text">
-                    <h1>NEW<br>ARRIVALS</h1>
-                    <button class="carousel-slide-button">VIEW COLLECTION</button>
+                <!--Duplicate of first slide to make the loop-->
+                <div class="carousel-slide" id="slide-1-clone">
+                    <div class="slide-text">
+                        <h1>NEW<br>ARRIVALS</h1>
+                        <button class="carousel-slide-button">VIEW COLLECTION</button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/assets/home/NewArrivals.png">
+                    </div>
                 </div>
-                <div class="slide-image">
-                    <img src="/assets/home/NewArrivals.png">
-                </div>
-            </div>
             
             </div>
 
             <!-- Carousel Navigation -->
-            <button class="carousel-btn prev" onclick="changeSlide(-1)">&#10094;</button>
-            <button class="carousel-btn next" onclick="changeSlide(1)">&#10095;</button>
+            <button class="carousel-button prev" onclick="changeSlide(-1)">
+                <img src="assets/menu-bar/left-chevron-arrow.png" alt="Left Arrow" class="carousel-arrow">
+            </button>   <!--Previous Button-->
+            <button class="carousel-button next" onclick="changeSlide(1)">
+                <img src="assets/menu-bar/right-chevron-arrow.png" alt="Right Arrow" class="carousel-arrow">
+            </button>    <!--Next Button-->
 
         </div>
         
         <!-- Carousel Dots -->
         <div class="carousel-dots">
-            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot curr" onclick="goToSlide(0)"></span>
             <span class="dot" onclick="goToSlide(1)"></span>
             <span class="dot" onclick="goToSlide(2)"></span>
         </div>
@@ -171,15 +187,18 @@
     <section class="nike-ad">
         <div class="nike-ad-container">
             <div class="nike-ad-left">
+                <!--Logo-->
                 <div class="nike-logo">
                     <img src="/assets/home/NikeLogo.png">
                 </div>
+                <!--Text-->
                 <div class="nike-ad-text">
                     <h2 class="nike-ad-title">AIR JORDAN 1 LOW</h2>
                     <button class="nike-ad-button">ORDER NOW</button>
                 </div>
             </div>
             <div class="nike-ad-right">
+                <!--Image-->
                 <div class="nike-ad-image">
                     <img src="/assets/home/AirJordan1Low.png">
                 </div>
@@ -246,5 +265,6 @@
     </footer>
 
 <script src="/js/home.js"></script>
+<script src="/js/menu.js"></script>
 </body>
 </html>
