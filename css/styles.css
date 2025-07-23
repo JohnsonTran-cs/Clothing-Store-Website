@@ -14,7 +14,7 @@ body {
 
 /* Header ---------------------------------------------------------------------------------------*/
 
-    /* General */
+/* General */
 
 .menu-bar {
     padding: 0.3rem 0;
@@ -23,8 +23,8 @@ body {
     overflow: visible;
 }
 
-    /* Stripe designe */
-    
+/* Stripe designe */
+
 .menu-bar::before {
     content: '';
     position: absolute;
@@ -32,15 +32,13 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(
-        to bottom,
-        rgb(122, 92, 68) 0%,
-        rgb(122, 92, 68) 20%,
-        rgb(250, 247, 239) 20%,
-        rgb(250, 247, 239) 80%,
-        rgb(122, 92, 68) 80%,
-        rgb(122, 92, 68) 100%
-    );
+    background-image: linear-gradient(to bottom,
+            rgb(122, 92, 68) 0%,
+            rgb(122, 92, 68) 20%,
+            rgb(250, 247, 239) 20%,
+            rgb(250, 247, 239) 80%,
+            rgb(122, 92, 68) 80%,
+            rgb(122, 92, 68) 100%);
     z-index: -1;
 }
 
@@ -55,7 +53,7 @@ body {
     min-height: 1rem;
 }
 
-    /* Logo */
+/* Logo */
 
 .TCS-logo {
     display: flex;
@@ -73,7 +71,7 @@ body {
 }
 
 
-    /* Navigation links */
+/* Navigation links */
 
 .menu-center {
     position: absolute;
@@ -158,7 +156,7 @@ body {
     border-radius: 0;
 }
 
-    /* Buttons */
+/* Buttons */
 
 .menu-bar-buttons {
     display: flex;
@@ -207,6 +205,25 @@ body {
     display: inline;
 }
 
+/* Footnotes ---------------------------------------------------------------------------------------*/
+
+.footnotes {
+    align-self: center;
+    font-size: 0.8rem;
+    color: rgb(174, 174, 174);
+    margin: 0 2rem;
+}
+
+.footnotes hr {
+    border: none;
+    height: 1px;
+    background-color: rgb(174, 174, 174);
+}
+
+.footnotes p {
+    margin: 1rem 5rem;
+}
+
 /* Footer ---------------------------------------------------------------------------------------*/
 
 .site-footer {
@@ -215,22 +232,31 @@ body {
     color: rgb(17, 28, 40);
 }
 
+.site-footer hr {
+    border: none;
+    height: 1px;
+    background-color: rgb(174, 174, 174);
+    margin: 0 5rem;
+}
+
 .footer-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 2rem;
+    margin: 0 5rem;
 }
 
 .footer-column {
-    flex: 1 1 18%;
-    min-width: 150px;
+    flex: 1 1 20%;
+    min-width: 100px;
+    max-width: 150px;
 }
 
 .footer-column-heading {
     font-size: 1rem;
     font-weight: bold;
-    margin-bottom: 1rem;
+    margin: 1rem 0;
 }
 
 .footer-column-items {
