@@ -7,7 +7,6 @@ class ShoppingCart():
 
     _id_count = 0
     def __init__(self):
-        #self._user_id = user_id
         ShoppingCart._id_count += 1 # increment instance of each obj
         self._id_count = ShoppingCart._id_count
         self._items = []
