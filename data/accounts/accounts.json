@@ -1,23 +1,8 @@
 [
   {
-    "firstName": "Test",
-    "lastName": "User",
-    "email": "test@user.com",
-    "password": "password",
-    "paymentInfo": {
-      "cardNumber": "",
-      "pin": "",
-      "nameOnCard": ""
-    },
-    "shippingAddress": "",
-    "billingAddress": "",
-    "cart": [],
-    "orders": []
-  },
-  {
-    "firstName": "Test",
-    "lastName": "User",
-    "email": "test.user.1@gmail.com",
+    "firstName": "First",
+    "lastName": "Last",
+    "email": "email@email.com",
     "password": "pwd",
     "paymentInfo": {
       "cardNumber": "",
@@ -30,10 +15,10 @@
     "orders": []
   },
   {
-    "firstName": "Test",
-    "lastName": "User1",
-    "email": "abc@gmail.com",
-    "password": "password",
+    "firstName": "First",
+    "lastName": "Last",
+    "email": "anotheremail@email.com",
+    "password": "owd",
     "paymentInfo": {
       "cardNumber": "",
       "pin": "",
@@ -41,6 +26,87 @@
     },
     "shippingAddress": "",
     "billingAddress": "",
+    "cart": [],
+    "orders": []
+  },
+  {
+    "firstName": "F",
+    "lastName": "L",
+    "email": "E@E.C",
+    "password": "PWD",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "billingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "cart": [],
+    "orders": []
+  },
+  {
+    "firstName": "FirstName",
+    "lastName": "LastNam",
+    "email": "first.last@test.com",
+    "password": "password",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "billingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "cart": [],
+    "orders": []
+  },
+  {
+    "firstName": "John",
+    "lastName": "Appleseed",
+    "email": "jappleseed@gmail.com",
+    "password": "password",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "billingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
     "cart": [],
     "orders": []
   }

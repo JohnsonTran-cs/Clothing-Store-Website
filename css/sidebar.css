@@ -1,0 +1,133 @@
+/* --------------------------------Sidebar menu-------------------------------- */
+
+.sidebar {
+    position: absolute;
+    top: 155px;
+    left: 100px;
+}
+
+.sidebar-menu {
+    z-index: 1;
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 1rem;
+}
+
+.sidebar-menu-title {
+    text-decoration: none;
+    color: rgb(17, 28, 40);
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    width: 100%;
+    display: block;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    width: 100%;
+    padding: 7.5px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sidebar nav li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 5px 0px;
+    width: 100%;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+    color: rgb(17, 28, 40);
+    padding: 0.4rem 1rem;
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 1rem;
+    width: 100%;
+    display: block;
+    text-align: left;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.sidebar nav a:hover {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    align-items: left;
+}
+
+.sidebar-back-link a {
+    width: 100%;
+    text-decoration: none;
+    color: rgb(17, 28, 40);
+    padding: 0.4rem 1rem;
+    border: 2px solid rgb(17, 28, 40);
+    background-color: rgb(250, 247, 239);
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 1rem;
+    display: block;
+    text-align: center;
+    box-sizing: border-box;
+    margin-bottom: 50px;
+    transition: 
+        background-color 0.3s ease, 
+        color 0.3s ease, 
+        border-color 0.3s ease;
+}
+
+.sidebar-back-link a:hover {
+    color: rgb(250, 247, 239);
+    background-color: rgb(122, 92, 68);
+    border-color: rgb(122, 92, 68);
+    outline: none;
+    transition: 
+        background-color 0.3s ease, 
+        color 0.3s ease, 
+        border-color 0.3s ease;
+}
+
+.sidebar-icon-dark,
+.sidebar-icon-light {
+    align-items: left;
+    width: 1rem;
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: transparent;
+}
+
+.sidebar-back-link a .sidebar-icon-dark {
+    display: inline;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-back-link a:hover .sidebar-icon-dark {
+    display: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-back-link a .sidebar-icon-light {
+    display: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-back-link a:hover .sidebar-icon-light {
+    display: inline;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-back-text {
+    font-size: 1rem;
+    line-height: 1;
+}

@@ -1,0 +1,88 @@
+.admin-catalog {
+    padding: 2rem 4rem 0 4rem;
+}
+
+.new-item-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+.new-item-button a {
+    text-decoration: none;
+    color: rgb(17, 28, 40);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    min-width: 1200px;
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+    color: #333;
+}
+
+.table th, .table td {
+    min-width: fit-content;
+    max-width: 250px;
+    white-space: nowrap;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table th:nth-child(1),
+.table td:nth-child(1), /* Product ID */
+.table th:nth-child(2),
+.table td:nth-child(2), /* Product Name */
+.table th:nth-child(3),
+.table td:nth-child(3), /* Description */
+.table th:nth-child(4),
+.table td:nth-child(4), /* Category */
+.table th:nth-child(6),
+.table td:nth-child(6), /* Sizes/Quantity */
+.table th:nth-child(7),
+.table td:nth-child(7), /* Brand */
+.table th:nth-child(8),
+.table td:nth-child(8), /* Color */
+.table th:nth-child(9),
+.table td:nth-child(9)  /* Demographic */
+{
+    min-width: 10em;
+    white-space: nowrap;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3), /* Start */
+.table th:nth-child(4),
+.table td:nth-child(4), /* Start Time */
+.table th:nth-child(5),
+.table td:nth-child(5), /* End */
+.table th:nth-child(6),
+.table td:nth-child(6)  /* End Time */
+{
+    min-width: 7em;
+    max-width: 12em;
+    white-space: nowrap;
+}
+
+.table th:nth-child(11),
+.table td:nth-child(11) /* Actions */
+{
+    min-width: 12em;
+    white-space: nowrap;
+}

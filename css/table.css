@@ -1,0 +1,207 @@
+/* -------------------------------- Table -------------------------------- */
+
+body {
+    background-color: rgb(250, 247, 239);
+    color: rgb(17, 28, 40);
+}
+
+main.table-main {
+    margin: 2rem;
+    width: calc(100% - 4rem);
+    max-width: 100%;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* -------------------------------- Text Button -------------------------------- */
+
+input,
+select,
+textarea,
+.text-button {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(17, 28, 40);
+    height: 100%;
+    cursor: pointer;
+    appearance: none;
+}
+
+.delete-button {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid red;
+    color: red;
+}
+
+.delete-button:hover {
+    background-color: red;
+    color: white;
+}
+
+.text-button:disabled {
+    background-color: rgb(233, 236, 239);
+    border-color: rgb(233, 236, 239);
+    color: rgb(125, 125, 125);
+    cursor: not-allowed;
+}
+
+/* -------------------------------- Table -------------------------------- */
+
+.table-header {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.table-wrapper {
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    background-color: rgb(250, 247, 239);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    background-color: rgb(250, 247, 239);
+    table-layout: auto;
+}
+
+.table th,
+.table td {
+    max-width: 300px;
+    white-space: normal;
+    word-wrap: break-word;
+    padding: 0.75rem;
+    vertical-align: top;
+    min-width: 100px;
+}
+
+.table th.no-wrap,
+.table td.no-wrap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+thead {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+thead th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgb(17, 28, 40);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: rgba(17, 28, 40, 0.05);
+}
+
+.table th,
+.table td {
+    max-width: 300px;
+    white-space: nowrap;
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table th:last-child,
+.table td:last-child {
+    max-width: 300px;
+}
+
+/* -------------------------------- Grid -------------------------------- */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* -------------------------------- 2 Column Grid -------------------------------- */
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* -------------------------------- Order Totals Slim and Right Aligned -------------------------------- */
+
+.order-totals {
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: 0;
+    padding: 1rem 0;
+}
+
+.totals-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.total-item {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.total-item .form-field {
+    width: 100%;
+    text-align: right;
+}
+
+.final-total .form-field input {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* -------------------------------- Counter -------------------------------- */
+
+.counter {
+    font-size: 1.1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.5rem;
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    color: rgb(17, 28, 40);
+}
+
+

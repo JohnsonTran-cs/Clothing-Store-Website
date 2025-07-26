@@ -1,258 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Clothing Store - Brands</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/catalog.css">
 </head>
 
 <body>
 
-<!--Menu Bar-->
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
 
-    <header class="menu-bar">
-        <div class="menu-bar-container">
-
-            <!--TCS Logo-->
-            <div class="menu-left">
-                <div class="TCS-logo">
-                    <img src="/assets/menu-bar/TheClothingStoreLogo.png" alt="The Clothing Store Logo">
-                </div>
-            </div>
-
-            <!--Navigation Links-->
-            <div class="menu-center">
-                <nav class="navigation">
-                    <ul class="nav-links">
-                        <li><a href="/index.html">Home</a></li>
-                        <li class="dropdown">
-                            <a href="/catalog/men.html">Men</a>
-                            <ul class="dropdown-menu">
-                                <li><a href="/men/shirts.html">Shirts</a></li>
-                                <li><a href="/men/pants.html">Pants</a></li>
-                                <li><a href="/men/jackets.html">Jackets</a></li>
-                                <li><a href="/men/shoes.html">Shoes</a></li>
-                                <li><a href="/men/accessories.html">Accessories</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown">
-                            <a href="/catalog/women.html">Women</a>
-                            <ul class="dropdown-menu">
-                                <li><a href="/women/tops.html">Tops</a></li>
-                                <li><a href="/women/dresses.html">Dresses</a></li>
-                                <li><a href="/women/bottoms.html">Bottoms</a></li>
-                                <li><a href="/women/outerwear.html">Outerwear</a></li>
-                                <li><a href="/women/accessories.html">Accessories</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown">
-                            <a href="/catalog/kids.html">Kids</a>
-                            <ul class="dropdown-menu">
-                                <li><a href="/kids/boys.html">Boys</a></li>
-                                <li><a href="/kids/girls.html">Girls</a></li>
-                                <li><a href="/kids/babies.html">Babies</a></li>
-                                <li><a href="/kids/shoes.html">Shoes</a></li>
-                                <li><a href="/kids/accessories.html">Accessories</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown">
-                            <a href="/catalog/brands.html">Brands</a>
-                            <ul class="dropdown-menu">
-                                <li><a href="/brands/nike.html">Nike</a></li>
-                                <li><a href="/brands/adidas.html">Adidas</a></li>
-                                <li><a href="/brands/puma.html">Puma</a></li>
-                                <li><a href="/brands/under-armour.html">Under Armour</a></li>
-                                <li><a href="/brands/new-balance.html">New Balance</a></li>
-                            </ul>
-                        </li>
-                        <li><a href="/account/signup.html">Signup</a></li>
-                        <li><a href="/account/login.html">Login</a></li>
-                    </ul>
-                </nav>
-            </div>
-
-            <!--Buttons-->
-            <div class="menu-right">
-                <div class="menu-bar-buttons">
-                    <div class="search">
-                        <img src="/assets/menu-bar/MagnifyingGlassDark.svg" alt="Search" class="search-icon-dark">
-                        <img src="/assets/menu-bar/MagnifyingGlassLight.svg" alt="Search" class="search-icon-light">
-                    </div>
-                    <div class="cart">
-                        <img src="/assets/menu-bar/ShoppingCartDark.svg" alt="Shopping Cart" class="cart-icon-dark">
-                        <img src="/assets/menu-bar/ShoppingCartLight.svg" alt="Shopping Cart" class="cart-icon-light">
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </header>
-
-<!--Brands Catalog-->
-
+    <!--Brands Catalog-->
     <div class="catalog-container">
         <h1 class="catalog-title">Brands</h1>
-        <img src="/assets/brands/brands-catalog.png" alt="Brands" class="brand-image">
+        <img src="/assets/imgs/brands/brands-catalog.png" alt="Brands" class="brand-image">
         <div class="categories-grid">
+
+            <!--Column 1-->
             <div class="category-col">
                 <ul>
                     <h2>A</h2>
-                    <li><a href="#">A Bathing Ape (BAPE)</a></li>
-                    <li><a href="#">Abercrombie & Fitch</a></li>
-                    <li><a href="#">Adidas</a></li>
-                    <li><a href="#">AllSaints</a></li>
-                    <li><a href="#">American Eagle</a></li>
-                    <li><a href="#">Anti Social Social Club</a></li>
-                    <li><a href="#">Asics</a></li>
+                    <li><a href="#" data-brand="A Bathing Ape (BAPE)">A Bathing Ape (BAPE)</a></li>
+                    <li><a href="#" data-brand="Abercrombie & Fitch">Abercrombie & Fitch</a></li>
+                    <li><a href="#" data-brand="Adidas">Adidas</a></li>
+                    <li><a href="#" data-brand="AllSaints">AllSaints</a></li>
+                    <li><a href="#" data-brand="American Eagle">American Eagle</a></li>
+                    <li><a href="#" data-brand="Anti Social Social Club">Anti Social Social Club</a></li>
+                    <li><a href="#" data-brand="Asics">Asics</a></li>
                     <h2>B</h2>
-                    <li><a href="#">Balenciaga</a></li>
-                    <li><a href="#">Billionaire Boys Club</a></li>
-                    <li><a href="#">Brooks Brothers</a></li>
-                    <li><a href="#">Burberry</a></li>
+                    <li><a href="#" data-brand="Balenciaga">Balenciaga</a></li>
+                    <li><a href="#" data-brand="Billionaire Boys Club">Billionaire Boys Club</a></li>
+                    <li><a href="#" data-brand="Brooks Brothers">Brooks Brothers</a></li>
+                    <li><a href="#" data-brand="Burberry">Burberry</a></li>
                     <h2>C</h2>
-                    <li><a href="#">Calvin Klein</a></li>
-                    <li><a href="#">Carhatt WIP</a></li>
-                    <li><a href="#">Champion</a></li>
-                    <li><a href="#">Chanel</a></li>
+                    <li><a href="#" data-brand="Calvin Klein">Calvin Klein</a></li>
+                    <li><a href="#" data-brand="Carhatt WIP">Carhatt WIP</a></li>
+                    <li><a href="#" data-brand="Champion">Champion</a></li>
+                    <li><a href="#" data-brand="Chanel">Chanel</a></li>
                     <h2>D</h2>
-                    <li><a href="#">Dior</a></li>
+                    <li><a href="#" data-brand="Dior">Dior</a></li>
                 </ul>
             </div>
+
+            <!--Column 2-->
             <div class="category-col">
                 <ul>
                     <h2>E</h2>
-                    <li><a href="#">Eileen Fisher</a></li>
-                    <li><a href="#">Everlane</a></li>
+                    <li><a href="#" data-brand="Eileen Fisher">Eileen Fisher</a></li>
+                    <li><a href="#" data-brand="Everlane">Everlane</a></li>
                     <h2>F</h2>
-                    <li><a href="#">Fendi</a></li>
+                    <li><a href="#" data-brand="Fendi">Fendi</a></li>
                     <h2>G</h2>
-                    <li><a href="#">GANT</a></li>
-                    <li><a href="#">Gap</a></li>
-                    <li><a href="#">Givenchy</a></li>
-                    <li><a href="#">Gucci</a></li>
-                    <li><a href="#">Gymshark</a></li>
+                    <li><a href="#" data-brand="GANT">GANT</a></li>
+                    <li><a href="#" data-brand="Gap">Gap</a></li>
+                    <li><a href="#" data-brand="Givenchy">Givenchy</a></li>
+                    <li><a href="#" data-brand="Gucci">Gucci</a></li>
+                    <li><a href="#" data-brand="Gymshark">Gymshark</a></li>
                     <h2>H</h2>
-                    <li><a href="#">H&M</a></li>
-                    <li><a href="#">Hollister</a></li>
-                    <li><a href="#">Hugo Boss</a></li>
+                    <li><a href="#" data-brand="H&M">H&M</a></li>
+                    <li><a href="#" data-brand="Hollister">Hollister</a></li>
+                    <li><a href="#" data-brand="Hugo Boss">Hugo Boss</a></li>
                     <h2>K</h2>
-                    <li><a href="#">Kith</a></li>
-                    <li><a href="#">Kotn</a></li>
+                    <li><a href="#" data-brand="Kith">Kith</a></li>
+                    <li><a href="#" data-brand="Kotn">Kotn</a></li>
                     <h2>L</h2>
-                    
-                </ul>
-            </div>
-            <div class="category-col">
-                <ul>
-                    <li><a href="#">Lacoste</a></li>
-                    <li><a href="#">Levi's</a></li>
-                    <li><a href="#">Louis Vuitton</a></li>
-                    <li><a href="#">Lululemon</a></li>
-                    <h2>M</h2>
-                    <li><a href="#">Mango</a></li>
-                    <h2>N</h2>
-                    <li><a href="#">New Balance</a></li>
-                    <li><a href="#">Nike</a></li>
-                    <h2>O</h2>
-                    <li><a href="#">Off-White</a></li>
-                    <li><a href="#">Organic Basics</a></li>
-                    <h2>P</h2>
-                    <li><a href="#">Palace</a></li>
-                    <li><a href="#">Pangia</a></li>
-                    <li><a href="#">Patagonia</a></li>
-                    <li><a href="#">Paul Smith</a></li>
-                    <li><a href="#">People Tree</a></li>
-                    <li><a href="#">Prada</a></li>
-                    <li><a href="#">Puma</a></li>
-                    <li><a href="#"></a></li>
 
                 </ul>
             </div>
+
+            <!--Column 3-->
+            <div class="category-col">
+                <ul>
+                    <li><a href="#" data-brand="Lacoste">Lacoste</a></li>
+                    <li><a href="#" data-brand="Levi's">Levi's</a></li>
+                    <li><a href="#" data-brand="Louis Vuitton">Louis Vuitton</a></li>
+                    <li><a href="#" data-brand="Lululemon">Lululemon</a></li>
+                    <h2>M</h2>
+                    <li><a href="#" data-brand="Mango">Mango</a></li>
+                    <h2>N</h2>
+                    <li><a href="#" data-brand="New Balance">New Balance</a></li>
+                    <li><a href="#" data-brand="Nike">Nike</a></li>
+                    <h2>O</h2>
+                    <li><a href="#" data-brand="Off-White">Off-White</a></li>
+                    <li><a href="#" data-brand="Organic Basics">Organic Basics</a></li>
+                    <h2>P</h2>
+                    <li><a href="#" data-brand="Palace">Palace</a></li>
+                    <li><a href="#" data-brand="Pangia">Pangia</a></li>
+                    <li><a href="#" data-brand="Patagonia">Patagonia</a></li>
+                    <li><a href="#" data-brand="Paul Smith">Paul Smith</a></li>
+                    <li><a href="#" data-brand="People Tree">People Tree</a></li>
+                    <li><a href="#" data-brand="Prada">Prada</a></li>
+                    <li><a href="#" data-brand="Puma">Puma</a></li>
+
+                </ul>
+            </div>
+
+            <!--Column 4-->
             <div class="category-col">
                 <ul>
                     <h2>R</h2>
-                    <li><a href="#">Ralph Lauren</a></li>
-                    <li><a href="#">Reebok</a></li>
-                    <li><a href="#">Reformation</a></li>
+                    <li><a href="#" data-brand="Ralph Lauren">Ralph Lauren</a></li>
+                    <li><a href="#" data-brand="Reebok">Reebok</a></li>
+                    <li><a href="#" data-brand="Reformation">Reformation</a></li>
                     <h2>S</h2>
-                    <li><a href="#">Saint Laurent</a></li>
-                    <li><a href="#">Stüssy</a></li>
-                    <li><a href="#">Supreme</a></li>
+                    <li><a href="#" data-brand="Saint Laurent">Saint Laurent</a></li>
+                    <li><a href="#" data-brand="Stüssy">Stüssy</a></li>
+                    <li><a href="#" data-brand="Supreme">Supreme</a></li>
                     <h2>T</h2>
-                    <li><a href="#">Ted Baker</a></li>
-                    <li><a href="#">Tentree</a></li>
-                    <li><a href="#">Tommy Hilfiger</a></li>
+                    <li><a href="#" data-brand="Ted Baker">Ted Baker</a></li>
+                    <li><a href="#" data-brand="Tentree">Tentree</a></li>
+                    <li><a href="#" data-brand="Tommy Hilfiger">Tommy Hilfiger</a></li>
                     <h2>U</h2>
-                    <li><a href="#">Under Armour</a></li>
-                    <li><a href="#">Uniqlo</a></li>
-                    <li><a href="#">Urban Outfitters</a></li>
+                    <li><a href="#" data-brand="Under Armour">Under Armour</a></li>
+                    <li><a href="#" data-brand="Uniqlo">Uniqlo</a></li>
+                    <li><a href="#" data-brand="Urban Outfitters">Urban Outfitters</a></li>
                     <h2>V</h2>
-                    <li><a href="#">Veja</a></li>
-                    <li><a href="#">Versace</a></li>
+                    <li><a href="#" data-brand="Veja">Veja</a></li>
+                    <li><a href="#" data-brand="Versace">Versace</a></li>
                 </ul>
             </div>
+
         </div>
     </div>
 
-<!--Footer-->
-
-    <footer class="site-footer">
-        <div class="footer-container">
-
-            <!--Men-->
-            <div class="footer-column">
-                <h3 class="footer-column-heading">MEN</h3>
-                <ul class="footer-column-items">
-                    <li><a href="/men/shirts.html">Shirts</a></li>
-                    <li><a href="/men/pants.html">Pants</a></li>
-                    <li><a href="/men/accessories.html">Accessories</a></li>
-                </ul>
-            </div>
-
-            <!--Women-->
-            <div class="footer-column">
-                <h3 class="footer-column-heading">WOMEN</h3>
-                <ul class="footer-column-items">
-                    <li><a href="/women/tops.html">Tops</a></li>
-                    <li><a href="/women/skirts.html">Skirts</a></li>
-                    <li><a href="/women/accessories.html">Accessories</a></li>
-                </ul>
-            </div>
-
-            <!--Kid's-->
-            <div class="footer-column">
-                <h3 class="footer-column-heading">KID'S</h3>
-                <ul class="footer-column-items">
-                    <li><a href="/kids/boys.html">Boys</a></li>
-                    <li><a href="/kids/girls.html">Girls</a></li>
-                    <li><a href="/kids/accessories.html">Accessories</a></li>
-                </ul>
-            </div>
-
-            <!--Brands-->
-            <div class="footer-column">
-                <h3 class="footer-column-heading">BRANDS</h3>
-                <ul class="footer-column-items">
-                    <li><a href="/brands/nike.html">Nike</a></li>
-                    <li><a href="/brands/adidas.html">Adidas</a></li>
-                    <li><a href="/brands/puma.html">Puma</a></li>
-                </ul>
-            </div>
-
-            <!--Company-->
-            <div class="footer-column">
-                <h3 class="footer-column-heading">COMPANY</h3>
-                <ul class="footer-column-items">
-                    <li><a href="/about.html">About Us</a></li>
-                    <li><a href="/contact.html">Contact</a></li>
-                    <li><a href="/careers.html">Careers</a></li>
-                </ul>
-            </div>
-
-        </div>
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
     </footer>
-    
+
+    <!--Script-->
+    <script src="/js/main.js"></script>
+    <script src="/js/navigation.js"></script>
+
 </body>
-</html> 
+
+</html>

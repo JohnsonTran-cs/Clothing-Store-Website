@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - Orders</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/table.css">
+</head>
+
+<body>
+
+    <!--Admin Header-->
+    <div id="admin-header"></div>
+
+    <!--Orders-->
+    <main class="table-main">
+
+        <!--Header-->
+        <div class="table-header">
+            <!--Title-->    
+            <h1 class="content-header-title">Orders</h1>
+            <!--Filter Options-->
+            <div class="filter-options">
+                <select id="status-filter" class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Ordered">Ordered</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Returned">Returned</option>
+                </select>
+            </div>
+        </div>
+
+        <!--Orders Table-->
+        <div class="table-wrapper">
+            <table class="table">
+
+                <!--Table Header-->
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Email</th>
+                        <th>Date Placed</th>
+                        <th>Time Placed</th>
+                        <th>Number of Items</th>
+                        <th>Subtotal</th>
+                        <th>Shipping</th>
+                        <th>Tax</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <!--Table Body-->
+                <tbody id="orders-tbody">
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+    <script src="/admin/js/main.js"></script>
+    <script src="/admin/js/orders.js"></script>
+
+</body>
+
+</html>
