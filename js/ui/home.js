@@ -1,5 +1,4 @@
 // Home.js
-// Home class encapsulating all carousel logic for the homepage
 
 class Home {
     static virtualSlide = 0;
@@ -9,9 +8,10 @@ class Home {
     static totalSlides = 0;
     static actualSlides = 0;
 
-    /**
-     * Initialize carousel variables and show the first slide.
-     */
+    // init
+    // Description: Initialize carousel variables and show the first slide
+    // Input: None
+    // Output: None
     static init() {
         Home.slides = document.querySelectorAll('.carousel-slide');
         Home.track = document.querySelector('.carousel-track');
@@ -20,24 +20,25 @@ class Home {
         Home.actualSlides = Home.totalSlides - 2;
         Home.virtualSlide = 0;
         Home.showSlide(Home.virtualSlide);
-        // Attach arrow and dot event listeners
+
         Home.setupArrowListeners();
         Home.setupDotListeners();
     }
 
-    /**
-     * Update dots such that the dot that corresponds to the current slide is highlighted.
-     */
+    // updateDots
+    // Description: Update dots such that the dot that corresponds to the current slide is highlighted
+    // Input: None
+    // Output: None
     static updateDots() {
         Home.dots.forEach(dot => dot.classList.remove('curr'));
         const currentDotIndex = Home.virtualSlide % Home.actualSlides;
         Home.dots[currentDotIndex].classList.add('curr');
     }
 
-    /**
-     * Shifts carousel to the correct slide and correct location while maintaining visual on edge slides.
-     * @param {number} virtualIndex
-     */
+    // showSlide
+    // Description: Shifts slides to the correct slide and shows edges of next/prev slides
+    // Input: virtualIndex
+    // Output: None
     static showSlide(virtualIndex) {
         const slideWidth = 950;
         const gapWidth = 6 * 16;
@@ -56,19 +57,19 @@ class Home {
         Home.updateDots();
     }
 
-    /**
-     * Update and render logical index. Jump to corresponding slide.
-     * @param {number} slideIndex
-     */
+    // goToSlide
+    // Description: Go to a specific slide
+    // Input: slideIndex
+    // Output: None
     static goToSlide(slideIndex) {
         Home.virtualSlide = slideIndex;
         Home.showSlide(Home.virtualSlide);
     }
 
-    /**
-     * Go to next slide in carousel.
-     * @param {number} direction (+1 = forward, -1 = backward)
-     */
+    // changeSlide
+    // Description: Go to next/prev slide
+    // Input: direction (+1 = forward, -1 = backward)
+    // Output: None
     static changeSlide(direction) {
         Home.virtualSlide += direction;
         if (Home.virtualSlide < 0) {
@@ -96,9 +97,10 @@ class Home {
         }
     }
 
-    /**
-     * Attach event listeners to carousel arrows.
-     */
+    // setupArrowListeners
+    // Description: Carousel arrows event listeners
+    // Input: None
+    // Output: None
     static setupArrowListeners() {
         const prevBtn = document.querySelector('.carousel-button.prev');
         const nextBtn = document.querySelector('.carousel-button.next');
@@ -106,9 +108,10 @@ class Home {
         if (nextBtn) nextBtn.onclick = () => Home.changeSlide(1);
     }
 
-    /**
-     * Attach event listeners to carousel dots.
-     */
+    // setupDotListeners
+    // Description: Carousel dots event listeners
+    // Input: None
+    // Output: None
     static setupDotListeners() {
         Home.dots.forEach((dot, idx) => {
             dot.onclick = () => Home.goToSlide(idx);
