@@ -1,0 +1,235 @@
+.customize-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.customize-left, .customize-right {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.customize-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-image-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+}
+
+#main-product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.thumbnail-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.thumbnail-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border 0.2s;
+}
+
+.thumbnail-image:hover {
+    border: 2px solid #333;
+}
+
+.thumbnail-image.active {
+    border: 2px solid #007bff;
+}
+
+.customize-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 400px;
+    padding: 1rem 2rem;
+    background: rgb(250, 247, 239);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.product-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: rgb(17, 28, 40);
+}
+
+.product-brand {
+    font-size: 1.1rem;
+    color: rgb(17, 28, 40);
+    margin-bottom: 0.5rem;
+}
+
+.product-category {
+    font-size: 0.9rem;
+    color: rgb(17, 28, 40);
+    margin-bottom: 1rem;
+}
+
+/* Apply field-textbox styling to price, description, color, and demographic */
+.product-price,
+.product-description,
+.product-color,
+.product-demographic {
+    width: 100%;
+    padding: 0.7rem 0.7rem;
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    background-color: rgb(250, 247, 239);
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+    margin: 0.5rem 0;
+    color: rgb(17, 28, 40);
+}
+
+.product-price:focus,
+.product-description:focus,
+.product-color:focus,
+.product-demographic:focus {
+    outline: none;
+    border-color: rgb(122, 92, 68);
+}
+
+.product-price {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.product-description {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.size-selection, .quantity-selection {
+    margin: 1.5rem 0;
+}
+
+.size-selection h3, .quantity-selection h3 {
+    margin-bottom: 0.5rem;
+    color: rgb(17, 28, 40);
+}
+
+.size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.size-option {
+    padding: 0.5rem 1rem;
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    background: rgb(250, 247, 239);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    color: rgb(17, 28, 40);
+}
+
+.size-option:hover:not(.disabled) {
+    border-color: rgb(122, 92, 68);
+}
+
+.size-option.selected {
+    border-color: rgb(122, 92, 68);
+    background: rgb(122, 92, 68);
+    color: rgb(250, 247, 239);
+}
+
+.size-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgb(233, 236, 239);
+    border-color: rgb(233, 236, 239);
+    color: rgb(125, 125, 125);
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quantity-controls button {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgb(17, 28, 40);
+    background: rgb(250, 247, 239);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: rgb(17, 28, 40);
+    transition: all 0.3s ease;
+}
+
+.quantity-controls button:hover {
+    background: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.quantity-controls input {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    background: rgb(250, 247, 239);
+    color: rgb(17, 28, 40);
+    transition: border-color 0.3s ease;
+}
+
+.quantity-controls input:focus {
+    outline: none;
+    border-color: rgb(122, 92, 68);
+}
+
+.add-to-cart-btn {
+    margin-top: 2rem;
+    padding: 0.7rem 1rem;
+    background: rgb(250, 247, 239);
+    color: rgb(17, 28, 40);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+    background: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.add-to-cart-btn:disabled {
+    background: rgb(233, 236, 239);
+    border-color: rgb(233, 236, 239);
+    color: rgb(125, 125, 125);
+    cursor: not-allowed;
+}

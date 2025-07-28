@@ -1,0 +1,157 @@
+/* -------------------------------- Checkout Table Styles -------------------------------- */
+
+/* Compact table wrapper for checkout */
+.checkout-table-wrapper {
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    background-color: rgb(250, 247, 239);
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Compact table for checkout */
+.checkout-table {
+    width: 100%;
+    min-width: 400px;
+    border-collapse: collapse;
+    background-color: rgb(250, 247, 239);
+    table-layout: fixed;
+}
+
+/* Table header styling */
+.checkout-table thead {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.checkout-table thead th {
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+/* Product name column - wider but not too wide */
+.checkout-table th:nth-child(1),
+.checkout-table td:nth-child(1) {
+    width: 40%;
+    max-width: 200px;
+    min-width: 120px;
+}
+
+/* Price column - compact */
+.checkout-table th:nth-child(2),
+.checkout-table td:nth-child(2) {
+    width: 20%;
+    max-width: 80px;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* Quantity column - very compact */
+.checkout-table th:nth-child(3),
+.checkout-table td:nth-child(3) {
+    width: 15%;
+    max-width: 60px;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Total column - compact */
+.checkout-table th:nth-child(4),
+.checkout-table td:nth-child(4) {
+    width: 25%;
+    max-width: 100px;
+    min-width: 70px;
+    text-align: right;
+}
+
+/* Table body styling */
+.checkout-table tbody tr {
+    border-bottom: 1px solid rgb(17, 28, 40);
+}
+
+.checkout-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.checkout-table tbody td {
+    padding: 0.75rem 0.5rem;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.checkout-table tbody tr:hover {
+    background-color: rgba(17, 28, 40, 0.05);
+}
+
+/* Product name cell with image and text */
+.checkout-table td:nth-child(1) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.checkout-table td:nth-child(1) .product-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkout-table td:nth-child(1) .product-image {
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    flex-shrink: 0;
+}
+
+.checkout-table td:nth-child(1) .product-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.85rem;
+}
+
+/* Price, quantity, and total cells */
+.checkout-table td:nth-child(2),
+.checkout-table td:nth-child(3),
+.checkout-table td:nth-child(4) {
+    white-space: nowrap;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .checkout-table {
+        min-width: 350px;
+    }
+    
+    .checkout-table th:nth-child(1),
+    .checkout-table td:nth-child(1) {
+        width: 35%;
+        max-width: 150px;
+    }
+    
+    .checkout-table th:nth-child(2),
+    .checkout-table td:nth-child(2) {
+        width: 25%;
+        max-width: 70px;
+    }
+    
+    .checkout-table th:nth-child(3),
+    .checkout-table td:nth-child(3) {
+        width: 20%;
+        max-width: 50px;
+    }
+    
+    .checkout-table th:nth-child(4),
+    .checkout-table td:nth-child(4) {
+        width: 20%;
+        max-width: 80px;
+    }
+} 

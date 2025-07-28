@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Home</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/home.css">
+</head>
+
+<body>
+
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+
+    <!--Carousel-->
+    <main>
+        <div class="carousel">
+            <div class="carousel-container">
+
+                <!-- Carousel Track -->
+                <div class="carousel-track">
+                    <!--Duplicate of last slide to make the loop-->
+                    <div class="carousel-slide" id="slide-3-clone">
+                        <!--Slide Text-->
+                        <div class="slide-text">
+                            <h1>GET<br>READY<br>FOR<br>FALL</h1>
+                            <button class="carousel-slide-button">VIEW COLLECTION</button>
+                        </div>
+                        <!--Slide Image-->
+                        <div class="slide-image">
+                            <img src="/assets/imgs/home/GetReadyForFall.png">
+                        </div>
+                    </div>
+                    <!--Slide 1-->
+                    <div class="carousel-slide" id="slide-1">
+                        <div class="slide-text">
+                            <h1>NEW<br>ARRIVALS</h1>
+                            <button class="carousel-slide-button">VIEW COLLECTION</button>
+                        </div>
+                        <div class="slide-image">
+                            <img src="/assets/imgs/home/NewArrivals.png">
+                        </div>
+                    </div>
+                    <!--Slide 2-->
+                    <div class="carousel-slide" id="slide-2">
+                        <div class="slide-text">
+                            <h1>JAMES<br>COLLECTION</h1>
+                            <button class="carousel-slide-button">VIEW COLLECTION</button>
+                        </div>
+                        <div class="slide-image">
+                            <img src="/assets/imgs/home/JamesCollection.png">
+                        </div>
+                    </div>
+                    <!--Slide 3-->
+                    <div class="carousel-slide" id="slide-3">
+                        <div class="slide-text">
+                            <h1>GET<br>READY<br>FOR<br>FALL</h1>
+                            <button class="carousel-slide-button">VIEW COLLECTION</button>
+                        </div>
+                        <div class="slide-image">
+                            <img src="/assets/imgs/home/GetReadyForFall.png">
+                        </div>
+                    </div>
+                    <!--Duplicate of first slide to make the loop-->
+                    <div class="carousel-slide" id="slide-1-clone">
+                        <div class="slide-text">
+                            <h1>NEW<br>ARRIVALS</h1>
+                            <button class="carousel-slide-button">VIEW COLLECTION</button>
+                        </div>
+                        <div class="slide-image">
+                            <img src="/assets/imgs/home/NewArrivals.png">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Carousel Arrows -->
+                <div class="carousel-arrows">
+                    <!--Previous Button-->
+                    <button class="carousel-button prev">
+                        <img src="assets/icons/chevron-arrow-left.png" alt="Left Arrow" class="carousel-arrow">
+                    </button>
+                    <!--Next Button-->
+                    <button class="carousel-button next">
+                        <img src="assets/icons/chevron-arrow-right.png" alt="Right Arrow" class="carousel-arrow">
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Carousel Arrows -->
+            <div class="carousel-arrows">
+
+            <!-- Carousel Dots -->
+            <div class="carousel-dots">
+                <span class="dot curr"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <!--Nike Ad-->
+        <section class="nike-ad">
+            <div class="nike-ad-container">
+
+                <!--Left Side-->
+                <div class="nike-ad-left">
+                    <!--Logo-->
+                    <div class="nike-logo">
+                        <img src="/assets/imgs/home/NikeLogo.png">
+                    </div>
+                    <!--Text-->
+                    <div class="nike-ad-text">
+                        <h2 class="nike-ad-title">AIR JORDAN 1 LOW</h2>
+                        <button class="nike-ad-button">ORDER NOW</button>
+                    </div>
+                </div>
+
+                <!--Right Side-->
+                <div class="nike-ad-right">
+                    <!--Image-->
+                    <div class="nike-ad-image">
+                        <img src="/assets/imgs/home/AirJordan1Low.png">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!--Scripts-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/home.js"></script>
+    <script src="/customer/scripts/navigation.js"></script>
+
+</body>
+
+</html>
