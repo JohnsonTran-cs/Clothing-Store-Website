@@ -1,0 +1,13 @@
+[
+  {
+    "promotionId": "PRM-00000-00000-00000",
+    "name": null,
+    "type": "all",
+    "start": "2025-07-25",
+    "startTime": "13:30",
+    "end": "2025-07-25",
+    "endTime": "14:30",
+    "rate": 10,
+    "target": null
+  }
+]

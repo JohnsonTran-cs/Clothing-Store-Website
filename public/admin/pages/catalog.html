@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - Catalog</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/table.css">
+</head>
+
+<body>
+
+    <!--Admin Header-->
+    <div id="admin-header"></div>
+
+    <!--Catalog-->
+    <main class="table-main">
+
+        <!--Header-->
+        <div class="table-header">
+            <!--Title-->
+            <h1 class="content-header-title">Catalog</h1>
+            <!--New Item Button-->
+            <div class="new-item-button">
+                <a href="/admin/view/view-item.html">
+                    <button class="text-button square-button" id="new-item-btn">New Item</button>
+                </a>
+            </div>
+        </div>
+
+        <!--Catalog Table-->
+        <div class="table-wrapper">
+            <table class="table">
+
+                <!--Table Header-->
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Sizes/Quantity</th>
+                        <th>Brand</th>
+                        <th>Color</th>
+                        <th>Demographic</th>
+                        <th>Images</th>
+                        <th class="actions-col">Actions</th>
+                    </tr>
+                </thead>
+
+                <!--Table Body-->
+                <tbody id="catalog-tbody">
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+
+    <script src="/admin/scripts/admin.js"></script>
+    <script src="/admin/scripts/catalog.js"></script>
+
+</body>
+
+</html>

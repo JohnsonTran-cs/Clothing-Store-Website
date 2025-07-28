@@ -1,0 +1,113 @@
+/* Body ---------------------------------------*/
+body {
+    background: rgb(22, 32, 45);
+    color: rgb(255, 255, 255);
+    font-family: "Helvetica", "Arial", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Catalog ------------------------------------*/
+.catalog-container {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    padding: 2rem 3rem 3rem 3rem;
+    background: rgb(26, 32, 45);
+    border-radius: 0;
+    max-width: 100%;
+}
+
+/* Column Images */
+/* Applies to Men, Women, Kids */
+.catalog-image {
+    width: 100vw;
+    max-width: 100%;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    object-fit: cover;
+    height: 380px;
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* 7 Brands Image */
+/* Applies to Brand */
+.brand-image {
+    width: 100vw;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    margin-bottom: 2rem;
+}
+
+/* All Columns */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    z-index: 1;
+    position: relative;
+}
+
+/* Single Column */
+.category-col {
+    position: relative;
+    z-index: 1;
+}
+
+/* Column Image */
+.category-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Column Title*/
+.category-col h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: rgb(255, 255, 255);
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgb(122, 92, 68);
+    padding-bottom: 0.5rem;
+}
+
+.category-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-col li {
+    margin-bottom: 0.7rem;
+}
+
+.category-col a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.category-col a:hover {
+    color: rgb(122, 92, 68);
+}
+
+.catalog-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+}

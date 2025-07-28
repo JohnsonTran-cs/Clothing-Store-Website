@@ -1,0 +1,63 @@
+[
+  {
+    "firstName": "Ronan",
+    "lastName": "Kenkare",
+    "email": "ronan.kenkare@gmail.com",
+    "password": "password",
+    "paymentInfo": {
+      "cardNumber": "1111111111111111",
+      "pin": "",
+      "nameOnCard": "Ronan Kenkare"
+    },
+    "shippingAddress": {
+      "street": "4905 Via Marwah",
+      "city": "Yorba Linda",
+      "state": "CA",
+      "zip": "92886",
+      "country": "United States"
+    },
+    "billingAddress": {
+      "street": "4905 Via Marwah",
+      "city": "Yorba Linda",
+      "state": "CA",
+      "zip": "92886",
+      "country": "United States"
+    },
+    "cart": [],
+    "orders": [
+      "ORD-00000-00000-00003"
+    ]
+  },
+  {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test@user.com",
+    "password": "testpass",
+    "paymentInfo": {
+      "cardNumber": "1234567890123456",
+      "expiry": "12/30",
+      "cvv": "123",
+      "nameOnCard": "Test User"
+    },
+    "shippingAddress": {
+      "street": "1000 Main Street",
+      "city": "Los Angeles",
+      "state": "California",
+      "zip": "90001",
+      "country": "United States"
+    },
+    "billingAddress": {
+      "street": "1000 Main Street",
+      "city": "Los Angeles",
+      "state": "California",
+      "zip": "90001",
+      "country": "United States"
+    },
+    "cart": [],
+    "orders": [
+      "ORD-00000-00000-00004",
+      "ORD-00000-00000-00005",
+      "ORD-00000-00000-00006"
+    ]
+  }
+]

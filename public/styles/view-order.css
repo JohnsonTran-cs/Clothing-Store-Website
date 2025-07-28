@@ -1,0 +1,52 @@
+/* view-order.css - Styles for the order details page */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.order-summary-box, .order-info-box {
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    background-color: rgb(250, 247, 239);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.order-summary-row, .order-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.order-summary-row span:first-child, .order-info-row span:first-child {
+    font-weight: 600;
+    color: rgb(17, 28, 40);
+    margin-right: 1.5rem;
+    min-width: 120px;
+}
+
+.order-summary-row:last-child, .order-info-row:last-child {
+    margin-bottom: 0;
+}
+
+#order-total strong {
+    font-size: 1.15rem;
+    color: #1a1a1a;
+}
+
+@media (max-width: 700px) {
+    .order-summary-box, .order-info-box {
+        padding: 1rem 0.5rem;
+        max-width: 100%;
+    }
+    .order-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+} 

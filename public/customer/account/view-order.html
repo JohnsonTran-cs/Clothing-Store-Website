@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Order Details</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/account.css">
+    <link rel="stylesheet" href="/styles/table.css">
+    <link rel="stylesheet" href="/styles/view-order.css">
+</head>
+<body>
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+    <div class="content">
+        <main>
+            <div class="order-header">
+                <h1>Order Details</h1>
+                <button class="text-button round-button" id="back-to-orders-btn">Back to Orders</button>
+            </div>
+            <!-- Order Summary Section -->
+            <div class="order-summary-box">
+                <div class="order-summary-row"><span>Order ID:</span> <span id="order-id"></span></div>
+                <div class="order-summary-row"><span>Date Placed:</span> <span id="order-date"></span></div>
+                <div class="order-summary-row"><span>Time Placed:</span> <span id="order-time"></span></div>
+                <div class="order-summary-row"><span>Status:</span> <span id="order-status"></span></div>
+                <div class="order-summary-row"><span>Subtotal:</span> <span id="order-subtotal"></span></div>
+                <div class="order-summary-row"><span>Tax (7.25%):</span> <span id="order-tax"></span></div>
+                <div class="order-summary-row"><span>Shipping:</span> <span id="order-shipping"></span></div>
+                <div class="order-summary-row"><span><strong>Total:</strong></span> <span id="order-total"><strong></strong></span></div>
+            </div>
+            <!-- Address and Payment Info -->
+            <div class="order-info-box">
+                <div class="order-info-row"><span>Shipping Address:</span> <span id="order-shipping-address"></span></div>
+                <div class="order-info-row"><span>Billing Address:</span> <span id="order-billing-address"></span></div>
+                <div class="order-info-row"><span>Card Number:</span> <span id="order-card-number"></span></div>
+            </div>
+            <!-- Items Table -->
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Size</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-items-tbody">
+                        <!-- Items will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+    <!--Scripts-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/navigation.js"></script>
+    <script src="/customer/scripts/view-order.js"></script>
+</body>
+</html>

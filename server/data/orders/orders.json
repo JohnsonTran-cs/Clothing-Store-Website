@@ -1,0 +1,167 @@
+[
+  {
+    "OrderID": "ORD-00000-00000-00001",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001, United States",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001, United States",
+    "DatePlaced": "2025-01-27",
+    "TimePlaced": "16:50:00",
+    "ItemsOrdered": [
+      {
+        "ProductID": "29633-48324-83118",
+        "ProductName": "Nike Tech",
+        "Brand": "Nike",
+        "Description": "We took our iconic smooth-on-both-sides fleece and delivered a heavyweight version that's our thickest and warmest yet. These open-hem pants have a pin tuck detail running down the sides and an exaggerated, oversized fit.",
+        "Category": "Hoodies",
+        "Price": 150,
+        "SelectedSize": "XS",
+        "Images": [
+          "M+NK+TCH+FLC+HOODIE.png-2.avif",
+          "M+NK+TCH+FLC+HOODIE.png-3.avif",
+          "M+NK+TCH+FLC+HOODIE.png-4.avif",
+          "M+NK+TCH+FLC+HOODIE.png.avif"
+        ],
+        "Demographic": "Men",
+        "Color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "ProductsPrice": 150,
+    "ShippingPrice": 5,
+    "Tax": 10.875,
+    "TotalPrice": 165.875,
+    "Status": "Shipped"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00002",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001, United States",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001, United States",
+    "DatePlaced": "2025-01-27",
+    "TimePlaced": "17:00:00",
+    "ItemsOrdered": [
+      {
+        "ProductID": "29633-48324-83118",
+        "ProductName": "Nike Tech",
+        "Brand": "Nike",
+        "Description": "We took our iconic smooth-on-both-sides fleece and delivered a heavyweight version that's our thickest and warmest yet. These open-hem pants have a pin tuck detail running down the sides and an exaggerated, oversized fit.",
+        "Category": "Hoodies",
+        "Price": 150,
+        "SelectedSize": "S",
+        "Images": [
+          "M+NK+TCH+FLC+HOODIE.png-2.avif",
+          "M+NK+TCH+FLC+HOODIE.png-3.avif",
+          "M+NK+TCH+FLC+HOODIE.png-4.avif",
+          "M+NK+TCH+FLC+HOODIE.png.avif"
+        ],
+        "Demographic": "Men",
+        "Color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "ProductsPrice": 150,
+    "ShippingPrice": 5,
+    "Tax": 10.875,
+    "TotalPrice": 165.875,
+    "Status": "Delivered"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00003",
+    "CustomerEmail": "ronan.kenkare@gmail.com",
+    "ShippingAddress": "4905 Via Marwah, Yorba Linda, CA, 92886",
+    "BillingAddress": "4905 Via Marwah, Yorba Linda, CA, 92886",
+    "DatePlaced": "2025-07-28",
+    "TimePlaced": "01:16:40",
+    "ItemsOrdered": [
+      {
+        "SKU": "SKU-00000-00000-00000",
+        "ProductName": "Test Item New",
+        "Brand": "Nike",
+        "Price": 95.99,
+        "size": "L",
+        "quantity": 3,
+        "Image": null
+      }
+    ],
+    "ProductsPrice": 287.96999999999997,
+    "ShippingPrice": 5,
+    "Tax": 20.877824999999998,
+    "TotalPrice": 313.84782499999994,
+    "Status": "Processing"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00004",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "DatePlaced": "2025-07-28",
+    "TimePlaced": "01:44:45",
+    "ItemsOrdered": [
+      {
+        "SKU": "SKU-TEST",
+        "ProductName": "Test Product",
+        "Brand": "TestBrand",
+        "Price": 10,
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "ProductsPrice": 20,
+    "ShippingPrice": 5,
+    "Tax": 1.45,
+    "TotalPrice": 26.45,
+    "Status": "Processing"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00005",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "DatePlaced": "2025-07-28",
+    "TimePlaced": "01:46:21",
+    "ItemsOrdered": [
+      {
+        "SKU": "SKU-TEST",
+        "ProductName": "Test Product",
+        "Brand": "TestBrand",
+        "Price": 10,
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "ProductsPrice": 20,
+    "ShippingPrice": 5,
+    "Tax": 1.45,
+    "TotalPrice": 26.45,
+    "Status": "Processing"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00006",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "DatePlaced": "2025-07-28",
+    "TimePlaced": "01:58:09",
+    "ItemsOrdered": [
+      {
+        "SKU": "SKU-TEST",
+        "ProductName": "Test Product",
+        "Brand": "TestBrand",
+        "Price": 10,
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "ProductsPrice": 20,
+    "ShippingPrice": 5,
+    "Tax": 1.45,
+    "TotalPrice": 26.45,
+    "Status": "Processing"
+  }
+]

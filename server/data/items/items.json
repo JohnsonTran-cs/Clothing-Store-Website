@@ -1,0 +1,437 @@
+[
+    {
+        "SKU": "SKU-00000-00000-00000",
+        "ProductName": "Off-White Angel Print Long Sleeve Top",
+        "Brand": "Off-White",
+        "Category": "Tops",
+        "Price": 295,
+        "Description": "Sheer long-sleeve mesh top featuring a whimsical purple angel and urban motif print all over. Fitted silhouette with a crew neckline.",
+        "SizesQuantity": {
+            "XS": 5,
+            "S": 8,
+            "M": 10,
+            "L": 6
+        },
+        "Images": [
+            "OWAD136S25JER003_4201_0.webp",
+            "OWAD136S25JER003_4201_1.webp",
+            "OWAD136S25JER003_4201_4.webp",
+            "OWAD136S25JER003_4201_5.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Lavender",
+        "ItemStock": 29
+    },
+    {
+        "SKU": "SKU-00000-00000-00001",
+        "ProductName": "Off-White Green Cargo Pants",
+        "Brand": "Off-White",
+        "Category": "Pants",
+        "Price": 450,
+        "Description": "High-rise olive green cargo pants with a relaxed fit. Features utility-style pockets, belt loops, and signature Off-White printed detail near the hip.",
+        "SizesQuantity": {
+            "XS": 4,
+            "S": 7,
+            "M": 10,
+            "L": 6
+        },
+        "Images": [
+            "OWCF026S25FAB002_5801_0.webp",
+            "OWCF026S25FAB002_5801_1.webp",
+            "OWCF026S25FAB002_5801_4.webp",
+            "OWCF026S25FAB002_5801_5.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Olive",
+        "ItemStock": 27
+    },
+    {
+        "SKU": "SKU-00000-00000-00002",
+        "ProductName": "Off-White Beige Tailored Blazer",
+        "Brand": "Off-White",
+        "Category": "Outerwear",
+        "Price": 720,
+        "Description": "Structured single-breasted blazer in beige with two-button closure, sharp lapels, and flap pockets. Slightly cinched waist for a flattering fit, with Off-White branding on the inner tag.",
+        "SizesQuantity": {
+            "XS": 3,
+            "S": 6,
+            "M": 8,
+            "L": 5
+        },
+        "Images": [
+            "OWEF12IS25FAB002_6100_0.webp",
+            "OWEF12IS25FAB002_6100_1.webp",
+            "OWEF12IS25FAB002_6100_3.webp",
+            "OWEF12IS25FAB002_6100_4.webp",
+            "OWEF12IS25FAB002_6100_5.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Beige",
+        "ItemStock": 22
+    },
+    {
+        "SKU": "SKU-00000-00000-00003",
+        "ProductName": "Off-White Oversized V Knit Sweater",
+        "Brand": "Off-White",
+        "Category": "Sweaters",
+        "Price": 890,
+        "Description": "Cream knit oversized sweater featuring a bold stitched black 'V' graphic across the front and back. Ribbed crew neckline, cuffs, and hem for a cozy, stylish fit.",
+        "SizesQuantity": {
+            "S": 6,
+            "M": 10,
+            "L": 8,
+            "XL": 4
+        },
+        "Images": [
+            "OWHE102C99KNI001_0410_0.webp",
+            "OWHE102C99KNI001_0410_1.webp",
+            "OWHE102C99KNI001_0410_4.webp",
+            "OWHE102C99KNI001_0410_5.webp",
+            "OWHE102C99KNI001_0410_6.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Cream",
+        "ItemStock": 28
+    },
+    {
+        "SKU": "SKU-00000-00000-00004",
+        "ProductName": "Off-White Cut-Out Knit Mini Dress",
+        "Brand": "Off-White",
+        "Category": "Dresses",
+        "Price": 710,
+        "Description": "Black off-the-shoulder knit mini dress featuring bold side, waist, and arm cutouts. Body-hugging fit with asymmetrical hem and tie detail on the side. Red 'OFF' text embroidered on the chest.",
+        "SizesQuantity": {
+            "XS": 4,
+            "S": 7,
+            "M": 10,
+            "L": 6
+        },
+        "Images": [
+            "OWHI12BS25KNI001_1027_0.webp",
+            "OWHI12BS25KNI001_1027_1.webp",
+            "OWHI12BS25KNI001_1027_4.webp",
+            "OWHI12BS25KNI001_1027_5.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black",
+        "ItemStock": 27
+    },
+    {
+        "SKU": "SKU-00000-00000-00005",
+        "ProductName": "Off-White Cut-Out Black Denim Jeans",
+        "Brand": "Off-White",
+        "Category": "Pants",
+        "Price": 620,
+        "Description": "Black high-waisted straight-leg denim jeans with dramatic circular cut-outs at the thighs and knees. Classic five-pocket styling with a button fly and belt loops.",
+        "SizesQuantity": {
+            "24": 3,
+            "25": 5,
+            "26": 7,
+            "27": 7,
+            "28": 5
+        },
+        "Images": [
+            "OWYA06AC99DEN002_1000__0.webp",
+            "OWYA06AC99DEN002_1000__1.webp",
+            "OWYA06AC99DEN002_1000__4.webp",
+            "OWYA06AC99DEN002_1000__5.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black",
+        "ItemStock": 27
+    },
+    {
+        "SKU": "SKU-00000-00000-00006",
+        "ProductName": "Louis Vuitton Workwear Gardening Jacket",
+        "Brand": "Louis Vuitton",
+        "Category": "Outerwear",
+        "Price": 2850,
+        "Description": "Structured beige canvas workwear jacket from Louis Vuitton, inspired by vintage gardening gear. Features front patch pockets, utility stitching, and subtle monogram embroidery.",
+        "SizesQuantity": {
+            "S": 5,
+            "M": 7,
+            "L": 6,
+            "XL": 3
+        },
+        "Images": [
+            "louis-vuitton-workwear-gardening-jacket--HTB61WWJR017_PM1_Cropped view.webp",
+            "louis-vuitton-workwear-gardening-jacket--HTB61WWJR017_PM1_Cropped worn view.webp",
+            "louis-vuitton-workwear-gardening-jacket--HTB61WWJR017_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Beige",
+        "ItemStock": 21
+    },
+    {
+        "SKU": "SKU-00000-00000-00007",
+        "ProductName": "Louis Vuitton Damier Denim Workwear Blouson",
+        "Brand": "Louis Vuitton",
+        "Category": "Outerwear",
+        "Price": 3200,
+        "Description": "Mid-wash denim blouson featuring Louis Vuitton's Damier pattern in an oversized, deconstructed grid. Utility-inspired workwear jacket with front pockets and subtle monogram accents.",
+        "SizesQuantity": {
+            "S": 4,
+            "M": 6,
+            "L": 6,
+            "XL": 4
+        },
+        "Images": [
+            "louis-vuitton-damier-denim-workwear-blouson--HTA80WWIO650_PM1_Cropped view.webp",
+            "louis-vuitton-damier-denim-workwear-blouson--HTA80WWIO650_PM1_Cropped worn view.webp",
+            "louis-vuitton-damier-denim-workwear-blouson--HTA80WWIO650_PM1_Worn view.webp",
+            "louis-vuitton-damier-denim-workwear-blouson--HTA80WWIO650_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Blue",
+        "ItemStock": 20
+    },
+    {
+        "SKU": "SKU-00000-00000-00008",
+        "ProductName": "Louis Vuitton Damier Denim Skate Pants",
+        "Brand": "Louis Vuitton",
+        "Category": "Pants",
+        "Price": 1850,
+        "Description": "Relaxed-fit denim skate pants featuring Louis Vuitton's oversized Damier check pattern. Designed for comfort and mobility with side and back pockets and a mid-rise waist.",
+        "SizesQuantity": {
+            "28": 4,
+            "30": 6,
+            "32": 7,
+            "34": 5
+        },
+        "Images": [
+            "louis-vuitton-damier-denim-skate-pants--HTD64WWIO650_PM1_Back view.webp",
+            "louis-vuitton-damier-denim-skate-pants--HTD64WWIO650_PM1_Side view.webp",
+            "louis-vuitton-damier-denim-skate-pants--HTD64WWIO650_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Blue",
+        "ItemStock": 22
+    },
+    {
+        "SKU": "SKU-00000-00000-00009",
+        "ProductName": "Louis Vuitton Monogram Short-Sleeved Chambray Shirt",
+        "Brand": "Louis Vuitton",
+        "Category": "Shirts",
+        "Price": 1250,
+        "Description": "Light blue short-sleeved chambray shirt featuring an all-over Louis Vuitton monogram pattern. Cut in a relaxed silhouette with a camp collar and button-down front.",
+        "SizesQuantity": {
+            "S": 5,
+            "M": 6,
+            "L": 5,
+            "XL": 4
+        },
+        "Images": [
+            "louis-vuitton-monogram-short-sleeved-chambray-shirt--HTS79WNGA650_PM1_Cropped view.webp",
+            "louis-vuitton-monogram-short-sleeved-chambray-shirt--HTS79WNGA650_PM1_Cropped worn view.webp",
+            "louis-vuitton-monogram-short-sleeved-chambray-shirt--HTS79WNGA650_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "LightBlue",
+        "ItemStock": 20
+    },
+    {
+        "SKU": "SKU-00000-00000-00010",
+        "ProductName": "Louis Vuitton LV Denim Washed Cap",
+        "Brand": "Louis Vuitton",
+        "Category": "Hats",
+        "Price": 720,
+        "Description": "Denim washed cap featuring Louis Vuitton’s LV monogram embroidered on the front. Curved brim, adjustable strap at the back, and tonal stitching. Lightweight and breathable.",
+        "SizesQuantity": {
+            "One Size": 12
+        },
+        "Images": [
+            "louis-vuitton-lv-denim-washed-cap--M5265M_PM1_Back view.webp",
+            "louis-vuitton-lv-denim-washed-cap--M5265M_PM1_Interior view.webp",
+            "louis-vuitton-lv-denim-washed-cap--M5265M_PM1_Side view.webp",
+            "louis-vuitton-lv-denim-washed-cap--M5265M_PM1_Worn view.webp",
+            "louis-vuitton-lv-denim-washed-cap--M5265M_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Blue",
+        "ItemStock": 12
+    },
+    {
+        "SKU": "SKU-00000-00000-00011",
+        "ProductName": "Louis Vuitton LV Easy Mule",
+        "Brand": "Louis Vuitton",
+        "Category": "Shoes",
+        "Price": 995,
+        "Description": "Denim blue slip-on mules featuring an all-over LV monogram and floral print. Designed with a cushioned footbed, rounded toe, and textured sole for comfort and style.",
+        "SizesQuantity": {
+            "7": 3,
+            "8": 5,
+            "9": 6,
+            "10": 5,
+            "11": 4
+        },
+        "Images": [
+            "louis-vuitton-lv-easy-mule--BVH008DN22_PM1_Interior view.webp",
+            "louis-vuitton-lv-easy-mule--BVH008DN22_PM1_Other view.webp",
+            "louis-vuitton-lv-easy-mule--BVH008DN22_PM1_Side view.webp",
+            "louis-vuitton-lv-easy-mule--BVH008DN22_PM1_Worn view.webp",
+            "louis-vuitton-lv-easy-mule--BVH008DN22_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Blue",
+        "ItemStock": 23
+    },
+    {
+        "SKU": "SKU-00000-00000-00012",
+        "ProductName": "Louis Vuitton Beverly Hills Sneaker",
+        "Brand": "Louis Vuitton",
+        "Category": "Shoes",
+        "Price": 1020,
+        "Description": "White leather sneaker with embossed LV monogram pattern and lightweight rubber outsole. Features tonal laces, Louis Vuitton script on the side, and luxurious padded interior for added comfort.",
+        "SizesQuantity": {
+            "7": 3,
+            "8": 5,
+            "9": 6,
+            "10": 5,
+            "11": 4
+        },
+        "Images": [
+            "louis-vuitton-beverly-hills-sneaker--BTU00LEN22_PM1_Back view.webp",
+            "louis-vuitton-beverly-hills-sneaker--BTU00LEN22_PM1_Interior view.webp",
+            "louis-vuitton-beverly-hills-sneaker--BTU00LEN22_PM1_Other view.webp",
+            "louis-vuitton-beverly-hills-sneaker--BTU00LEN22_PM1_Side view.webp",
+            "louis-vuitton-beverly-hills-sneaker--BTU00LEN22_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "White",
+        "ItemStock": 23
+    },
+    {
+        "SKU": "SKU-00000-00000-00013",
+        "ProductName": "Louis Vuitton Rush Bumbag",
+        "Brand": "Louis Vuitton",
+        "Category": "Bags",
+        "Price": 2250,
+        "Description": "Sporty bumbag in Louis Vuitton’s Monogram canvas with black leather accents. Features a spacious interior, front zip pocket, adjustable waist strap, and silver-tone hardware. Stylish and functional for on-the-go carry.",
+        "SizesQuantity": {
+            "One Size": 10
+        },
+        "Images": [
+            "louis-vuitton-rush-bumbag--M14920_PM1_Back view.webp",
+            "louis-vuitton-rush-bumbag--M14920_PM1_Interior view.webp",
+            "louis-vuitton-rush-bumbag--M14920_PM1_Side view.webp",
+            "louis-vuitton-rush-bumbag--M14920_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Brown",
+        "ItemStock": 10
+    },
+    {
+        "SKU": "SKU-00000-00000-00014",
+        "ProductName": "Louis Vuitton Courrier Lozine 110",
+        "Brand": "Louis Vuitton",
+        "Category": "Luggage",
+        "Price": 41000,
+        "Description": "Iconic Louis Vuitton Courrier Lozine 110 trunk crafted in Monogram canvas with natural cowhide leather trim and brass hardware. Features reinforced corners, leather handles, and a spacious, customizable interior for luxury travel or display.",
+        "SizesQuantity": {
+            "One Size": 2
+        },
+        "Images": [
+            "louis-vuitton-courrier-lozine-110--N00063_PM1_Back view.webp",
+            "louis-vuitton-courrier-lozine-110--N00063_PM1_Interior view.webp",
+            "louis-vuitton-courrier-lozine-110--N00063_PM1_Other view.webp",
+            "louis-vuitton-courrier-lozine-110--N00063_PM1_Side view.webp",
+            "louis-vuitton-courrier-lozine-110--N00063_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Brown",
+        "ItemStock": 2
+    },
+    {
+        "SKU": "SKU-00000-00000-00015",
+        "ProductName": "Louis Vuitton Embellished Long-Sleeved Cotton Shirt",
+        "Brand": "Louis Vuitton",
+        "Category": "Shirts",
+        "Price": 1450,
+        "Description": "White cotton long-sleeved shirt adorned with subtle yet intricate LV embellishments across the chest and cuffs. Features a pointed collar, button front closure, and tailored fit for a refined silhouette.",
+        "SizesQuantity": {
+            "S": 4,
+            "M": 6,
+            "L": 5,
+            "XL": 3
+        },
+        "Images": [
+            "louis-vuitton-embellished-long-sleeved-cotton-shirt--HTS35WSAK001_PM1_Ambiance view.webp",
+            "louis-vuitton-embellished-long-sleeved-cotton-shirt--HTS35WSAK001_PM1_Cropped view.webp",
+            "louis-vuitton-embellished-long-sleeved-cotton-shirt--HTS35WSAK001_PM1_Cropped worn view.webp",
+            "louis-vuitton-embellished-long-sleeved-cotton-shirt--HTS35WSAK001_PM1_Worn view.webp",
+            "louis-vuitton-embellished-long-sleeved-cotton-shirt--HTS35WSAK001_PM2_Front view.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "White",
+        "ItemStock": 18
+    },
+    {
+        "SKU": "SKU-00000-00000-00016",
+        "ProductName": "Kapital Bandana Patchwork Denim Shirt",
+        "Brand": "Kapital",
+        "Category": "Shirts",
+        "Price": 520,
+        "Description": "Kapital long-sleeve denim shirt featuring a patchwork design of mixed bandana prints in blue tones. Distressed detailing throughout with contrast stitching and classic button-up closure.",
+        "SizesQuantity": {
+            "S": 3,
+            "M": 6,
+            "L": 5,
+            "XL": 3
+        },
+        "Images": [
+            "usgoods_00_465760_3x4.webp",
+            "usgoods_465760_sub1_3x4.webp",
+            "usgoods_465760_sub7_3x4.webp",
+            "goods_465760_sub14_3x4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Blue",
+        "ItemStock": 17
+    },
+    {
+        "SKU": "SKU-00000-00000-00017",
+        "ProductName": "Kapital Damask Fleece Jacket with Rose Embroidery",
+        "Brand": "Kapital",
+        "Category": "Outerwear",
+        "Price": 640,
+        "Description": "Kapital fleece zip-up jacket featuring an ornate damask pattern with tonal rose embroidery. Designed with contrast trim, front zip closure, and side pockets. Warm, bold, and distinctively styled.",
+        "SizesQuantity": {
+            "S": 4,
+            "M": 6,
+            "L": 5,
+            "XL": 3
+        },
+        "Images": [
+            "usgoods_64_477165_3x4.webp",
+            "usgoods_477165_sub1_3x4.webp",
+            "usgoods_477165_sub13_3x4.webp",
+            "goods_477165_sub14_3x4.webp",
+            "goods_477165_sub15_3x4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Multicolor",
+        "ItemStock": 18
+    },
+    {
+        "SKU": "SKU-00000-00000-00018",
+        "ProductName": "Kapital Appliqué Smiley Face Zip Fleece Jacket",
+        "Brand": "Kapital",
+        "Category": "Outerwear",
+        "Price": 560,
+        "Description": "Kapital zip-up fleece jacket featuring an appliqué smiley face and flower motif on a heathered beige base. Includes contrast hem and cuffs, cozy interior lining, and full-length zip closure.",
+        "SizesQuantity": {
+            "S": 4,
+            "M": 6,
+            "L": 5,
+            "XL": 3
+        },
+        "Images": [
+            "usgoods_38_473791_3x4.webp",
+            "usgoods_473791_sub1_3x4.webp",
+            "goods_473791_sub13_3x4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Beige",
+        "ItemStock": 18
+    }
+]
