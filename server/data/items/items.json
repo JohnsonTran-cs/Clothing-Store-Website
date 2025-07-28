@@ -433,5 +433,343 @@
         "Demographic": "Men",
         "Color": "Beige",
         "ItemStock": 18
+    },
+    {
+        "SKU": "SKU-00000-00000-00026",
+        "ProductName": "LA Sleeveless Muscle Tee",
+        "Brand": "Pro Standard",
+        "Category": "Tops",
+        "Price": 35,
+        "Description": "Cream-colored sleeveless muscle tee with a bold LA Dodgers logo on the front and a subtle Pro Standard logo on the back. Designed for comfort and casual athletic flair.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "101042562_010_b.webp",
+            "101042562_010_b2.webp",
+            "101042562_010_b3.webp",
+            "101042562_010_b4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Cream",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00027",
+        "ProductName": "Cropped Pink Button-Up Shirt",
+        "Brand": "Urban Outfitters",
+        "Category": "Tops",
+        "Price": 49,
+        "Description": "Boxy cropped button-up shirt in soft pink cotton. Features a front pocket with tonal embroidery and raw hem for a relaxed, streetwear-inspired silhouette.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "92251370_068_b.webp",
+            "92251370_068_b2.webp",
+            "92251370_068_b3.webp",
+            "92251370_068_b4.webp",
+            "92251370_068_b5.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Pink",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00018",
+        "ProductName": "Osaka Flower Market Graphic T-Shirt",
+        "Brand": "BrandMakers",
+        "Category": "Tops",
+        "Price": 25,
+        "Description": "Graphic t-shirt featuring a bold 'Osaka Flower Market' print with red roses and Japanese text. Made from soft cotton for everyday comfort and unique streetwear style.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "102487964_010_b.webp",
+            "102487964_010_b2.webp",
+            "102487964_010_b3.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "White",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00019",
+        "ProductName": "Osaka Flower Market Graphic Tee",
+        "Brand": "Brandmakers",
+        "Category": "Tops",
+        "Price": 24,
+        "Description": "Short-sleeve graphic tee with vibrant Osaka Flower Market print featuring bold roses and Japanese script. Soft cotton fabric, relaxed fit for casual styling.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "102487964_010_b.webp",
+            "102487964_010_b2.webp",
+            "102487964_010_b3.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "White",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00020",
+        "ProductName": "Pleated Pinstripe Wide-Leg Pants",
+        "Brand": "Urban Outfitters",
+        "Category": "Bottoms",
+        "Price": 59,
+        "Description": "Relaxed-fit wide-leg pants with a soft pleated finish and fine vertical pinstripes. Features an elastic waistband, side pockets, and single back pocket.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "99215543_012_b.webp",
+            "99215543_012_b2.webp",
+            "99215543_012_b3.webp",
+            "99215543_012_b4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Cream Pinstripe",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00021",
+        "ProductName": "BDG Wide-Leg Pinstripe Trouser",
+        "Brand": "BDG",
+        "Category": "Bottoms",
+        "Price": 79,
+        "Description": "Laidback striped trousers from BDG with a wide-leg silhouette. Lightweight cotton fabric with an easy pull-on waist and relaxed fit.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "99215543_012_b.webp",
+            "99215543_012_b2.webp",
+            "99215543_012_b3.webp",
+            "99215543_012_b4.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Cream Pinstripe",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00022",
+        "ProductName": "BDG Cropped Gingham Button-Down Shirt",
+        "Brand": "BDG",
+        "Category": "Tops",
+        "Price": 59,
+        "Description": "Short-sleeve button-down shirt by BDG in a cropped length. Gingham cotton with a raw hem and branded embroidery on the chest pocket.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "96143037_009_b.webp",
+            "96143037_009_d.webp",
+            "96143037_009_e.webp",
+            "96143037_009_f.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Black Gingham",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00023",
+        "ProductName": "BDG Gingham Boxy Button-Down Shirt",
+        "Brand": "BDG",
+        "Category": "Tops",
+        "Price": 49,
+        "Description": "Relaxed-fit short-sleeve shirt in a black-and-white gingham pattern. Features a boxy cut, front button closure, and chest pocket with embroidered detail.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "96143037_009_b.webp",
+            "96143037_009_d.webp",
+            "96143037_009_e.webp",
+            "96143037_009_f.webp"
+        ],
+        "Demographic": "Men",
+        "Color": "Black/White Gingham",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00024",
+        "ProductName": "Out From Under Halter-Trim Ribbed Tank Top",
+        "Brand": "Out From Under",
+        "Category": "Tops",
+        "Price": 29,
+        "Description": "Slim-fitting ribbed tank top with a contrast halter tie at the neck. Designed with sporty contrast binding and a cropped hem for a modern fit.",
+        "SizesQuantity": {
+            "XS": 10,
+            "S": 10,
+            "M": 10,
+            "L": 10
+        },
+        "Images": [
+            "90947763_018_b.webp",
+            "90947763_018_d.webp",
+            "90947763_018_e.webp",
+            "90947763_018_f.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black/White",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00025",
+        "ProductName": "Out From Under Contrast Trim Halter Tank Top",
+        "Brand": "Out From Under",
+        "Category": "Tops",
+        "Price": 25,
+        "Description": "Form-fitting halter tank top with sporty contrast trim and thin spaghetti straps. Made of soft stretch cotton for a sleek, athletic-inspired silhouette.",
+        "SizesQuantity": {
+            "XS": 10,
+            "S": 10,
+            "M": 10,
+            "L": 10
+        },
+        "Images": [
+            "90947763_018_b.webp",
+            "90947763_018_d.webp",
+            "90947763_018_e.webp",
+            "90947763_018_f.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black/White",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00026",
+        "ProductName": "BAGGU Medium Nylon Crescent Bag",
+        "Brand": "BAGGU",
+        "Category": "Bags",
+        "Price": 52,
+        "Description": "Medium shoulder bag by BAGGU in a floral nylon design with a crescent silhouette and adjustable logo strap. Lightweight and durable with a zip closure.",
+        "SizesQuantity": {
+            "One Size": 20
+        },
+        "Images": [
+            "57428260_059_b.webp",
+            "57428260_059_b2.webp",
+            "57428260_059_b3.webp",
+            "57428260_059_b4.webp"
+        ],
+        "Demographic": "Unisex",
+        "Color": "Black with Orange Floral",
+        "ItemStock": 20
+    },
+    {
+        "SKU": "SKU-00000-00000-00027",
+        "ProductName": "Baggu Medium Nylon Crescent Bag",
+        "Brand": "Baggu",
+        "Category": "Bags",
+        "Price": 52,
+        "Description": "A versatile medium-sized crescent bag from Baggu with an adjustable strap. Made from recycled nylon with a floral print, perfect for everyday wear.",
+        "SizesQuantity": {
+            "One Size": 15
+        },
+        "Images": [
+            "57428260_059_b.webp",
+            "57428260_059_b2.webp",
+            "57428260_059_b3.webp",
+            "57428260_059_b4.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black Floral",
+        "ItemStock": 15
+    },
+    {
+        "SKU": "SKU-00000-00000-00028",
+        "ProductName": "Out From Under Modern Love Off-The-Shoulder Top",
+        "Brand": "Out From Under",
+        "Category": "Tops",
+        "Price": 35,
+        "Description": "Form-fitting off-the-shoulder top in red with subtle ruching, made from stretch fabric for a flattering fit. A bold and versatile piece for dressing up or down.",
+        "SizesQuantity": {
+            "XS": 10,
+            "S": 10,
+            "M": 10,
+            "L": 10
+        },
+        "Images": [
+            "101507341_060_b.webp",
+            "101507341_060_b2.webp",
+            "101507341_060_b3.webp",
+            "101507341_060_b4.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Red",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00029",
+        "ProductName": "Out From Under Modern Off-Shoulder Tee",
+        "Brand": "Out From Under",
+        "Category": "Tops",
+        "Price": 25,
+        "Description": "Slim-fitting off-the-shoulder tee in soft stretch knit. Features gathered side seams and a fold-over neckline for a flattering silhouette.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "101507341_060_b.webp",
+            "101507341_060_b2.webp",
+            "101507341_060_b3.webp",
+            "101507341_060_b4.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Red",
+        "ItemStock": 40
+    },
+    {
+        "SKU": "SKU-00000-00000-00030",
+        "ProductName": "Out From Under Favorite Flare Pant",
+        "Brand": "Out From Under",
+        "Category": "Bottoms",
+        "Price": 35,
+        "Description": "Soft cotton flare pants with a comfy elastic waistband and drawstring. Features side pockets and a relaxed, lounge-friendly fit.",
+        "SizesQuantity": {
+            "S": 10,
+            "M": 10,
+            "L": 10,
+            "XL": 10
+        },
+        "Images": [
+            "90089046_001_b.webp",
+            "90089046_001_d.webp",
+            "90089046_001_e.webp",
+            "90089046_001_f.webp"
+        ],
+        "Demographic": "Women",
+        "Color": "Black",
+        "ItemStock": 40
     }
 ]

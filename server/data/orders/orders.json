@@ -163,5 +163,28 @@
     "Tax": 1.45,
     "TotalPrice": 26.45,
     "Status": "Processing"
+  },
+  {
+    "OrderID": "ORD-00000-00000-00007",
+    "CustomerEmail": "test@user.com",
+    "ShippingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "BillingAddress": "1000 Main Street, Los Angeles, California, 90001",
+    "DatePlaced": "2025-07-28",
+    "TimePlaced": "09:53:07",
+    "ItemsOrdered": [
+      {
+        "SKU": "SKU-TEST",
+        "ProductName": "Test Product",
+        "Brand": "TestBrand",
+        "Price": 10,
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "ProductsPrice": 20,
+    "ShippingPrice": 5,
+    "Tax": 1.45,
+    "TotalPrice": 26.45,
+    "Status": "Processing"
   }
 ]
