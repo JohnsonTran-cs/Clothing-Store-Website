@@ -75,12 +75,12 @@ function updateMenuBar() {
         } else {                                                    // If user is not logged in
 
             signupLink.textContent = 'Signup';                      // Signup
-            signupLink.href = '/access/signup.html';                // Signup link
+            signupLink.href = '/customer/access/signup.html';                // Signup link
             if (dropdownMenu) dropdownMenu.style.display = 'none';
 
             const loginLink = login.querySelector('a');
             loginLink.textContent = 'Login';                        // Login
-            loginLink.href = '/access/login.html';                  // Login link
+            loginLink.href = '/customer/access/login.html';                  // Login link
             loginLink.onclick = null;                               // Set the onclick to null so the link does not do anything
 
             console.log('User not logged in');

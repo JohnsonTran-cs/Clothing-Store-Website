@@ -57,7 +57,35 @@
     "orders": [
       "ORD-00000-00000-00004",
       "ORD-00000-00000-00005",
-      "ORD-00000-00000-00006"
+      "ORD-00000-00000-00006",
+      "ORD-00000-00000-00007"
     ]
+  },
+  {
+    "firstName": "Ronan",
+    "lastName": "Kenkare",
+    "email": "hello@gmail.com",
+    "password": "pwd123",
+    "paymentInfo": {
+      "cardNumber": "",
+      "pin": "",
+      "nameOnCard": ""
+    },
+    "shippingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "billingAddress": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": "",
+      "country": ""
+    },
+    "cart": [],
+    "orders": []
   }
 ]
