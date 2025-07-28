@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Profile</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/account.css">
+    <link rel="stylesheet" href="/styles/sidebar.css">
+</head>
+
+<body>
+
+    <!--Menu Bar-->
+
+    <div id="menu-bar"></div>
+
+    <!--Main Content-->
+
+    <div class="content">
+
+        <!--Sidebar-->
+        <aside class="sidebar">
+            <nav>
+                <div class="sidebar-menu">
+                    <ul>
+                        <li><a href="Cart">Checkout</a></li>
+                        <li><a href="Clear">Remove all items</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!--Profile-->
+        <main>
+
+            <div class="cart-header">
+                <h1>Cart</h1>
+                <button class="text-button round-button" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+
+            <!--Cart Table-->
+            <div class="table-wrapper">
+                <table class="table">
+                    <!--Table Header-->
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Color</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <!--Table Body-->
+                    <tbody id="cart-tbody">
+                        <!--Cart items will be inserted here-->
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!--Cart Summary-->
+            <div class="cart-summary">
+                <table class="summary-table">
+                    <tbody>
+                        <tr>
+                            <td>Subtotal:</td>
+                            <td id="subtotal">$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Tax (7.25%):</td>
+                            <td id="tax">$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Shipping:</td>
+                            <td id="shipping">$5.00</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total:</strong></td>
+                            <td id="final-total"><strong>$0.00</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+    </div>
+
+
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!--Scripts-->
+    <script src="/scripts/frontend/main.js"></script>
+    <script src="/scripts/frontend/navigation.js"></script>
+
+</body>
+
+</html>

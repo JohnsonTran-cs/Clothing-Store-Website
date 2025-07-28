@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Checkout</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/sidebar.css">
+</head>
+
+<body>
+
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+
+
+    <!--Form-->
+    <div class="form">
+
+        <!--Sidebar-->
+        <aside class="sidebar">
+            <nav>
+                <div class="sidebar-menu">
+                    <ul>
+                        <li><a href="cart.html">Back to Cart</a></li>
+                        <li><a href="orders.html">Order History</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!--Checkout-->
+        <main>
+
+            <div class="form-header">
+                <h1>Checkout</h1>
+            </div>
+
+            <div id="checkout-form">
+                <h2>Order Summary</h2>
+                <div class="section-container">
+                    <div class="section">
+                        <div id="order-items">
+
+                            <!--Order items will be inserted here-->
+                        </div>
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span id="checkout-subtotal">$0.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax (7.25%):</span>
+                                <span id="checkout-tax">$0.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping:</span>
+                                <span id="checkout-shipping">$5.00</span>
+                            </div>
+                            <div class="total-row final-total">
+                                <span><strong>Total:</strong></span>
+                                <span id="checkout-final-total"><strong>$0.00</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="PurchaseInfo">
+                <div class="field-group field-row">
+                    <h2>Purchase Information</h2>
+                    <button type="button" class="text-button round-button"><a href="/account/settings.html">Edit</a></button>
+                </div>
+                <div class="section-container">
+                    <div class="section">
+                        <div class="field-group field-row">
+                            <span class="field-textbox" id="shipping-address-display"></span>
+                            <label for="shipping-address-display" class="static-label">Shipping Address</label>
+                        </div>
+                        <div class="field-group field-row">
+                            <span class="field-textbox" id="billing-address-display"></span>
+                            <label for="billing-address-display" class="static-label">Billing Address</label>
+                        </div>
+                        <div class="field-group field-row">
+                            <span class="field-textbox" id="card-number-display"></span>
+                            <label for="card-number-display" class="static-label">Card Number</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <div class="section">
+                    <div class="field-group field-row">
+                        <h2>Place Order</h2>
+                        <button type="submit" class="text-button round-button" id="place-order-btn">Submit</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+            <!--Scripts-->
+    <script src="/scripts/frontend/main.js"></script>
+    <script src="/scripts/frontend/navigation.js"></script>
+    <script src="/scripts/frontend/checkout.js"></script>
+
+</body>
+
+</html>

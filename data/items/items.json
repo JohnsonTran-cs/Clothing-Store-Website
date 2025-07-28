@@ -1,50 +1,18 @@
 [
   {
-    "ProductID": "23441-43025-88984",
-    "ProductName": "3 - Stripe Tricot",
+    "SKU": "SKU-00000-00000-00000",
+    "ProductName": "Test Item New",
     "Brand": "Nike",
-    "Description": "This is an item",
-    "Category": "Dress Pants",
-    "Price": 49.99,
+    "Category": "Casual Shirts",
+    "Price": 95.99,
+    "Description": "Updated description",
     "SizesQuantity": {
-      "S": 8,
       "M": 10,
-      "L": 14
+      "L": 5
     },
     "Images": [],
-    "Demographic": [],
-    "Color": [
-      0,
-      0,
-      0
-    ]
-  },
-  {
-    "ProductID": "29633-48324-83118",
-    "ProductName": "Nike Tech",
-    "Brand": "Nike",
-    "Description": "We took our iconic smooth-on-both-sides fleece and delivered a heavyweight version that's our thickest and warmest yet. These open-hem pants have a pin tuck detail running down the sides and an exaggerated, oversized fit.",
-    "Category": "Hoodies",
-    "Price": 150,
-    "SizesQuantity": {
-      "XS": 10,
-      "S": 10,
-      "M": 10,
-      "L": 10,
-      "XL": 10,
-      "XXL": 10
-    },
-    "Images": [
-      "M+NK+TCH+FLC+HOODIE.png-2.avif",
-      "M+NK+TCH+FLC+HOODIE.png-3.avif",
-      "M+NK+TCH+FLC+HOODIE.png-4.avif",
-      "M+NK+TCH+FLC+HOODIE.png.avif"
-    ],
     "Demographic": "Men",
-    "Color": [
-      255,
-      255,
-      255
-    ]
+    "Color": "Black",
+    "ItemStock": 15
   }
 ]

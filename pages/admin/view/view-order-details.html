@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - Order Details</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/form.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/table.css">
+</head>
+
+<body>
+
+    <!--Admin Header-->
+    <div id="admin-header"></div>
+
+    <!--Order Details-->
+    <main>
+
+        <!--Header-->
+        <div class="table-header">
+
+            <!--Title-->
+            <h1 class="content-header-title">Order Details</h1>
+
+            <!--Back Button-->
+            <div class="back-button">
+                <a href="/admin/orders.html">
+                    <button class="text-button round-button">Back to Orders</button>
+                </a>
+            </div>
+
+        </div>
+
+        <!--Order Information-->
+        <div class="order-details-container">
+
+            <!--Order Summary-->
+            <div class="section">
+                <div class="section-container">
+                    <div class="grid">
+                        <div class="grid-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="order-id" disabled></input>
+                                <label for="order-id" class="static-label">Order ID:</label>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="customer-email" disabled></input>
+                                <label for="customer-email" class="static-label">Customer Email:</label>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="date-placed" disabled></input>
+                                <label for="date-placed" class="static-label">Date Placed:</label>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="time-placed" disabled></input>
+                                <label for="time-placed" class="static-label">Time Placed:</label>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="order-status" disabled></input>
+                                <label for="order-status" class="static-label">Status:</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Addresses-->
+            <div class="section">
+                <div class="section-container">
+                    <div class="two-col-grid">
+                        <div class="form-field">
+                            <input type="text" class="field-textbox" id="shipping-address" disabled></input>
+                            <label for="shipping-address" class="static-label">Shipping Address</label>
+                        </div>
+                        <div class="form-field">
+                            <input type="text" class="field-textbox" id="billing-address" disabled></input>
+                            <label for="billing-address" class="static-label">Billing Address</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Order Items-->
+            <div class="section">
+                <h2>Order Items</h2>
+                <div class="section-container">
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
+                                    <th>Category</th>
+                                    <th>Size</th>
+                                    <th>Color</th>
+                                    <th>Price</th>
+                                    <th>Images</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-items-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!--Order Totals-->
+            <div class="order-totals">
+                <div class="section-container">
+                    <div class="totals-grid">
+                        <div class="total-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="subtotal" disabled></input>
+                                <label for="subtotal" class="static-label">Subtotal:</label>
+                            </div>
+                        </div>
+                        <div class="total-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="shipping" disabled></input>
+                                <label for="shipping" class="static-label">Shipping:</label>
+                            </div>
+                        </div>
+                        <div class="total-item">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="tax" disabled></input>
+                                <label for="tax" class="static-label">Tax:</label>
+                            </div>
+                        </div>
+                        <div class="total-item final-total">
+                            <div class="form-field">
+                                <input type="text" class="field-textbox" id="total" disabled></input>
+                                <label for="total" class="static-label">Total:</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/pages/admin/scripts/admin.js"></script>
+    <script src="/pages/admin/scripts/order-details.js"></script>
+
+</body>
+
+</html>
