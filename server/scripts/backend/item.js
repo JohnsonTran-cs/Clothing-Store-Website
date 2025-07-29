@@ -33,6 +33,53 @@ class Item {
         return Object.values(this.sizesQuantity).reduce((total, qty) => total + (parseInt(qty) || 0), 0);
     }
 
+    // Check for applicable promotions and return the best one
+    getApplicablePromotion(promotions) {
+        if (!Array.isArray(promotions)) {
+            return null;
+        }
+
+        let bestPromotion = null;
+        let highestRate = 0;
+
+        for (const promotion of promotions) {
+            // Check if promotion is active
+            if (!promotion.isActive) {
+                continue;
+            }
+
+            // Check if promotion applies to this item
+            let isApplicable = false;
+
+            if (promotion.type === 'all') {
+                isApplicable = true;
+            } else if (promotion.type === 'category' && promotion.target === this.category) {
+                isApplicable = true;
+            } else if (promotion.type === 'brand' && promotion.target === this.brand) {
+                isApplicable = true;
+            } else if (promotion.type === 'sku' && promotion.target === this.sku) {
+                isApplicable = true;
+            }
+
+            if (isApplicable && promotion.rate > highestRate) {
+                bestPromotion = promotion;
+                highestRate = promotion.rate;
+            }
+        }
+
+        return bestPromotion;
+    }
+
+    // Calculate discounted price based on promotion
+    calculateDiscountedPrice(promotion) {
+        if (!promotion || !promotion.rate) {
+            return this.price;
+        }
+
+        const discountAmount = (this.price * promotion.rate) / 100;
+        return Math.max(0, this.price - discountAmount);
+    }
+
     // Validate all item data
     isValid() {
         // Check if SKU is valid
@@ -99,9 +146,9 @@ class Item {
         return { valid: true };
     }
 
-    // Convert to JSON format for storage
-    toJSON() {
-        return {
+    // Convert to JSON format for storage with promotion data
+    toJSON(promotions = null) {
+        const baseJSON = {
             SKU: this.sku,
             ProductName: this.productName,
             Brand: this.brand,
@@ -114,6 +161,27 @@ class Item {
             Color: this.color,
             ItemStock: this.itemStock
         };
+
+        // Add promotion data if promotions are provided
+        if (promotions) {
+            const applicablePromotion = this.getApplicablePromotion(promotions);
+            if (applicablePromotion) {
+                baseJSON.OriginalPrice = baseJSON.Price;
+                baseJSON.Price = this.calculateDiscountedPrice(applicablePromotion);
+                baseJSON.Promotion = {
+                    promotionId: applicablePromotion.promotionId,
+                    name: applicablePromotion.name,
+                    rate: applicablePromotion.rate,
+                    type: applicablePromotion.type,
+                    target: applicablePromotion.target
+                };
+                baseJSON.HasPromotion = true;
+            } else {
+                baseJSON.HasPromotion = false;
+            }
+        }
+
+        return baseJSON;
     }
 }
 

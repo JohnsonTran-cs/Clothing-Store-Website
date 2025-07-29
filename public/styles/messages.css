@@ -1,0 +1,197 @@
+/* Messages Page Styles */
+
+.messages-container {
+    width: 500px;
+    max-width: 500px;
+    margin: 0 auto;
+    font-family: "Helvetica", "Arial", sans-serif;
+}
+
+.message-item {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.message-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message-item.unread {
+    background-color: rgb(250, 247, 239);
+}
+
+.message-item.read {
+    background-color: rgb(250, 247, 239);
+}
+
+.message-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 0.1rem;
+    font-size: 3rem;
+}
+
+.message-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgb(17, 28, 40);
+    margin: 0;
+    flex: 1;
+    text-align: left;
+}
+
+.message-date {
+    font-size: 0.8rem;
+    color: #666;
+    text-align: right;
+    white-space: nowrap;
+    align-self: flex-end;
+}
+
+.message-body {
+    font-size: 1rem;
+    color: rgb(17, 28, 40);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.message-link {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(122, 92, 68);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(122, 92, 68);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.message-link:hover {
+    background-color: rgb(122, 92, 68);
+    color: rgb(250, 247, 239);
+    text-decoration: none;
+}
+
+.message-link:active {
+    /* Removed dip transition */
+}
+
+.message-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    align-items: flex-end;
+}
+
+.message-read-status {
+    font-size: 0.8rem;
+    color: rgb(128, 128, 128);
+    font-style: italic;
+    text-align: right;
+}
+
+.mark-read-btn {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(17, 28, 40);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mark-read-btn:hover {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.mark-read-btn:active {
+    /* Removed dip transition */
+}
+
+.mark-read-btn:disabled {
+    background-color: rgb(233, 236, 239);
+    border-color: rgb(233, 236, 239);
+    color: rgb(125, 125, 125);
+    cursor: not-allowed;
+}
+
+.view-btn {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(17, 28, 40);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.view-btn:hover {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.view-btn:active {
+    /* Removed dip transition */
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+.chevron-icon {
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    object-fit: contain;
+}
+
+.no-messages {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .message-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .message-date {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        text-align: left;
+    }
+    
+    .message-title {
+        font-size: 1.3rem;
+    }
+    
+    .message-item {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+} 

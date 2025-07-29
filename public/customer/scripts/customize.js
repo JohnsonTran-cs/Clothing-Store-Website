@@ -29,11 +29,24 @@ function displayItemInfo(item) {
     const productInfo = document.getElementById('product-info');
     if (!productInfo || !item) return;
 
+    // Handle pricing with promotions
+    let priceHTML = '';
+    if (item.HasPromotion && item.OriginalPrice) {
+        priceHTML = `
+            <div class="product-price">
+                <span style="text-decoration: line-through; font-weight: normal; color: #666;">$${item.OriginalPrice.toFixed(2)}</span>
+                <span style="font-weight: bold; color: #e44; margin-left: 8px;">$${(item.Price || 0).toFixed(2)}</span>
+            </div>
+        `;
+    } else {
+        priceHTML = `<div class="product-price">$${(item.Price || 0).toFixed(2)}</div>`;
+    }
+
     productInfo.innerHTML = `
         <h1 class="product-title">${item.ProductName || 'Product Name Unavailable'}</h1>
         <div class="product-brand">${item.Brand || 'Brand Unavailable'}</div>
         <div class="product-category">${item.Category || 'Category Unavailable'}</div>
-        <div class="product-price">$${(item.Price || 0).toFixed(2)}</div>
+        ${priceHTML}
         <div class="product-description">${item.Description || 'No description available'}</div>
         <div class="product-color">Color: ${item.Color || 'Color Unavailable'}</div>
         <div class="product-demographic">For: ${item.Demographic || 'All'}</div>
@@ -59,6 +72,43 @@ function displayItemInfo(item) {
         
         <button class="add-to-cart-btn" id="add-to-cart-btn" disabled>Add to Cart</button>
     `;
+
+    // Add promotion icon if item has promotion
+    if (item.HasPromotion) {
+        const promotionContainer = document.createElement('div');
+        promotionContainer.style.cssText = `
+            position: absolute;
+            top: 40px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgb(122, 92, 68);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        `;
+        
+        const promotionIcon = document.createElement('img');
+        promotionIcon.src = '/assets/icons/promotion.svg';
+        promotionIcon.alt = 'Promotion';
+        promotionIcon.style.cssText = `
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        `;
+        
+        promotionContainer.appendChild(promotionIcon);
+        
+        // Add to the customize container
+        const customizeContainer = document.querySelector('.customize-container');
+        if (customizeContainer) {
+            customizeContainer.style.position = 'relative';
+            customizeContainer.appendChild(promotionContainer);
+        }
+    }
 
     // Add event listeners for size selection and quantity controls
     setupSizeSelection();
@@ -274,7 +324,9 @@ function setupAddToCart() {
         // Get user email from localStorage (assumes user is logged in and email is stored)
         const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
         if (!loggedInUser || !loggedInUser.email) {
-            alert('You must be logged in to add items to your cart.');
+            if (confirm('You must be logged in to add items to your cart. Would you like to go to the signup page?')) {
+                window.location.href = '/customer/access/signup.html';
+            }
             return;
         }
         const userEmail = loggedInUser.email;
@@ -294,6 +346,9 @@ function setupAddToCart() {
             ProductName: currentItem.ProductName,
             Brand: currentItem.Brand,
             Price: currentItem.Price,
+            OriginalPrice: currentItem.OriginalPrice,
+            Promotion: currentItem.Promotion,
+            HasPromotion: currentItem.HasPromotion,
             size: selectedSize,
             quantity: quantity,
             Image: (currentItem.Images && currentItem.Images[0]) ? currentItem.Images[0] : null

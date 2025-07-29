@@ -13,7 +13,7 @@ const columnKeys = [
 // Side effects:  None
 async function loadAllOrders() {
     try {
-        const response = await fetch('/data/orders/orders.json');
+        const response = await fetch('/api/orders');
         const orders = await response.json();
         
         // Ensure orders is an array
@@ -73,7 +73,7 @@ async function updateOrderStatus(orderId, newStatus) {
 function viewOrderDetails(orderId) {
     // Store the order ID in localStorage for the order details page
     localStorage.setItem('adminViewOrderId', orderId);
-    window.location.href = '/admin/order-details.html';
+    window.location.href = '/admin/view/view-order-details.html';
 }
 
 // SORT ORDERS

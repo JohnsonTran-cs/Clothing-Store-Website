@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - View Message</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/account.css">
+    <link rel="stylesheet" href="/styles/view-message.css">
+</head>
+
+<body>
+
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+
+    <!--Main Content-->
+    <div class="content">
+
+        <!--Message View-->
+        <main>
+            <div class="message-view-container">
+                <div class="message-header-section">
+                    <h1 id="message-title">Message Title</h1>
+                    <button id="back-btn" class="back-button">Back</button>
+                </div>
+                
+                <div class="message-content">
+                    <div id="message-body">
+                        <!-- Message body will be loaded here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="message-actions">
+                    <button id="action-btn" class="action-btn" style="display: none;">Action Button</button>
+                    <button id="mark-read-btn" class="mark-read-btn" style="display: none;">Mark as Read</button>
+                    <div id="read-status" class="read-status" style="display: none;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!--Scripts-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/navigation.js"></script>
+    <script src="/customer/scripts/account.js"></script>
+    <script src="/customer/scripts/view-message.js"></script>
+
+</body>
+
+</html> 

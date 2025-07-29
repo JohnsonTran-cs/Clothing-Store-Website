@@ -90,8 +90,32 @@ function displayOrderItems() {
 
     cartItems.forEach(item => {
         const singlePrice = parseFloat(item.Price) || 0;
+        const originalPrice = parseFloat(item.OriginalPrice) || singlePrice;
         const quantity = parseInt(item.quantity) || 1;
         const totalPrice = singlePrice * quantity;
+        const originalTotalPrice = originalPrice * quantity;
+        
+        // Handle pricing display with promotions
+        let priceDisplay = `$${singlePrice.toFixed(2)}`;
+        if (item.OriginalPrice && item.OriginalPrice !== item.Price) {
+            priceDisplay = `
+                <div style="display: flex; flex-direction: column;">
+                    <span style="text-decoration: line-through; color: #666;">$${originalPrice.toFixed(2)}</span>
+                    <span style="color: #e44; font-weight: bold;">$${singlePrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        
+        // Handle total price display with promotions
+        let totalPriceDisplay = `$${totalPrice.toFixed(2)}`;
+        if (item.OriginalPrice && item.OriginalPrice !== item.Price) {
+            totalPriceDisplay = `
+                <div style="display: flex; flex-direction: column;">
+                    <span style="text-decoration: line-through; color: #666;">$${originalTotalPrice.toFixed(2)}</span>
+                    <span style="color: #e44; font-weight: bold;">$${totalPrice.toFixed(2)}</span>
+                </div>
+            `;
+        }
         
         tableHTML += `
             <tr>
@@ -101,9 +125,9 @@ function displayOrderItems() {
                         <span class="product-name">${item.ProductName || 'Unknown Product'}</span>
                     </div>
                 </td>
-                <td>$${singlePrice.toFixed(2)}</td>
+                <td>${priceDisplay}</td>
                 <td>${quantity}</td>
-                <td>$${totalPrice.toFixed(2)}</td>
+                <td>${totalPriceDisplay}</td>
             </tr>
         `;
     });
@@ -126,20 +150,26 @@ function updateCheckoutTotals() {
 
     if (!subtotalElement || !taxElement || !shippingElement || !finalTotalElement) return;
 
-    // Calculate subtotal
+    // Calculate subtotal using promotion prices (current prices)
     const subtotal = cartItems.reduce((total, item) => {
         const price = parseFloat(item.Price) || 0;
         const quantity = parseInt(item.quantity) || 1;
         return total + (price * quantity);
     }, 0);
 
-    // Calculate tax (7.25%)
-    const tax = subtotal * 0.0725;
+    // Calculate tax using original prices (before promotions)
+    const taxBase = cartItems.reduce((total, item) => {
+        const originalPrice = parseFloat(item.OriginalPrice) || parseFloat(item.Price) || 0;
+        const quantity = parseInt(item.quantity) || 1;
+        return total + (originalPrice * quantity);
+    }, 0);
+    
+    const tax = taxBase * 0.0725;
     
     // Shipping cost
     const shipping = subtotal > 0 ? 5.00 : 0.00;
     
-    // Final total
+    // Final total (subtotal + tax + shipping)
     const finalTotal = subtotal + tax + shipping;
 
     // Update display

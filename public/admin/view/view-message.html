@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - View Message</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/form.css">
+    <link rel="stylesheet" href="/styles/table.css">
+</head>
+
+<body>
+
+    <!--Admin Header-->
+    <div id="admin-header"></div>
+
+    <main>
+
+        <!--Message Form-->
+        <form id="message-form">
+
+            <!--Header-->
+            <div class="form-header">
+                <h1 id="form-title">New Message</h1>
+                <a href="/admin/pages/messages.html">
+                    <button type="button" class="text-button">Back</button>
+                </a>
+            </div>
+
+            <!--Section-->
+            <div class="section">
+                <div class="section-container">
+
+                    <!--Recipient Field-->
+                    <div class="form-field">
+                        <select id="recipient" name="recipient" required>
+                            <option value="" selected hidden></option>
+                            <option value="all">All Users</option>
+                            <option value="custom">Specific User</option>
+                        </select>
+                        <label for="recipient">Recipient</label>
+                    </div>
+
+                    <!--Custom Email Field (hidden by default)-->
+                    <div class="form-field" id="custom-email-field" style="display: none;">
+                        <input type="email" id="custom-email" name="custom-email" placeholder=" ">
+                        <label for="custom-email">Email Address</label>
+                    </div>
+
+                    <!--Message Title Field-->
+                    <div class="form-field">
+                        <input type="text" id="header" name="header" placeholder=" " required>
+                        <label for="header">Message Title</label>
+                    </div>
+
+                    <!--Message Body Field-->
+                    <div class="form-field">
+                        <textarea id="body" name="body" rows="6" cols="50" placeholder=" " required></textarea>
+                        <label for="body">Message Content</label>
+                    </div>
+
+                    <!--Optional Link Fields-->
+                    <div class="form-field">
+                        <input type="text" id="link-message" name="link-message" placeholder=" ">
+                        <label for="link-message">Link Text (optional)</label>
+                    </div>
+
+                    <div class="form-field">
+                        <input type="text" id="link" name="link" placeholder=" ">
+                        <label for="link">Link URL (optional)</label>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--Action Buttons-->
+            <div class="section-button">
+                <div>
+                    <button type="button" id="save-draft-btn" class="text-button">Save as Draft</button>
+                    <button type="button" id="send-message-btn" class="text-button">Send Message</button>
+                </div>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!--Scripts-->
+    <script src="/admin/scripts/admin.js"></script>
+    <script src="/admin/scripts/view-message.js"></script>
+
+</body>
+
+</html> 

@@ -1,13 +1,74 @@
 [
   {
     "promotionId": "PRM-00000-00000-00000",
-    "name": null,
+    "name": "Summer Sale",
     "type": "all",
-    "start": "2025-07-25",
-    "startTime": "13:30",
-    "end": "2025-07-25",
-    "endTime": "14:30",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
+    "rate": 12.5,
+    "target": null,
+    "isActive": true
+  },
+  {
+    "promotionId": "PRM-00000-00000-00001",
+    "name": "Nike Brand Discount",
+    "type": "brand",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
+    "rate": 20,
+    "target": "Nike",
+    "isActive": true
+  },
+  {
+    "promotionId": "PRM-00000-00000-00002",
+    "name": "Shoes Category Sale",
+    "type": "category",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
+    "rate": 25,
+    "target": "Shoes",
+    "isActive": true
+  },
+  {
+    "promotionId": "PRM-00000-00000-00003",
+    "name": "New Arrivals",
+    "type": "category",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
     "rate": 10,
-    "target": null
+    "target": "New Arrivals",
+    "isActive": true
+  },
+  {
+    "promotionId": "PRM-00000-00000-00004",
+    "name": "James Collection",
+    "type": "category",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
+    "rate": 15,
+    "target": "Athletic Wear",
+    "isActive": true
+  },
+  {
+    "promotionId": "PRM-00000-00000-00005",
+    "name": "Get Ready For Fall",
+    "type": "category",
+    "start": "2025-01-01",
+    "startTime": "00:00",
+    "end": "2025-12-31",
+    "endTime": "23:59",
+    "rate": 20,
+    "target": "Fall",
+    "isActive": true
   }
 ]

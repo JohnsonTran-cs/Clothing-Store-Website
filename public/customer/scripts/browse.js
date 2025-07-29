@@ -49,10 +49,47 @@ function createItemCard(item) {
         card.querySelector('.item-title').textContent = 'Product Name Unavailable';
     }
     
-    if (item.Price) {
-        card.querySelector('.item-price-new').textContent = `$${item.Price.toFixed(2)}`;
+    // Handle pricing with promotions
+    const priceElement = card.querySelector('.item-price-new');
+    if (item.HasPromotion && item.OriginalPrice) {
+        // Show original price crossed out and discounted price
+        priceElement.innerHTML = `
+            <span style="text-decoration: line-through; font-weight: normal; color: #666;">$${item.OriginalPrice.toFixed(2)}</span>
+            <span style="font-weight: bold; color: #e44; margin-left: 8px;">$${item.Price.toFixed(2)}</span>
+        `;
+        
+        // Add promotion icon with circle background
+        const promotionContainer = document.createElement('div');
+        promotionContainer.style.cssText = `
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            background: rgb(122, 92, 68);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        `;
+        
+        const promotionIcon = document.createElement('img');
+        promotionIcon.src = '/assets/icons/promotion.svg';
+        promotionIcon.alt = 'Promotion';
+        promotionIcon.style.cssText = `
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        `;
+        
+        promotionContainer.appendChild(promotionIcon);
+        cardDiv.style.position = 'relative';
+        cardDiv.appendChild(promotionContainer);
     } else {
-        card.querySelector('.item-price-new').textContent = '$0.00';
+        // Show regular price
+        priceElement.textContent = `$${item.Price.toFixed(2)}`;
     }
     
     setOrHide(card.querySelector('.item-brand'), item.Brand);

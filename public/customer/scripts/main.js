@@ -135,8 +135,11 @@ function setupSearchBar() {
     // Handle Enter key to submit search
     searchInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
-            // Handle search functionality here
-            console.log('Search for:', searchInput.value);
+            const searchQuery = searchInput.value.trim();
+            if (searchQuery) {
+                // Navigate to browse page with search query
+                window.location.href = `/customer/catalog/browse.html?search=${encodeURIComponent(searchQuery)}`;
+            }
             searchBar.classList.remove('expanded');
             searchInput.value = '';
         }

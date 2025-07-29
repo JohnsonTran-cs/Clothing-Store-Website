@@ -50,16 +50,21 @@ function displayCartItems() {
 
     cartItems.forEach(item => {
         const row = document.createElement('tr');
+        
+        // Handle pricing display with promotions
+        let priceDisplay = `$${(item.Price || 0).toFixed(2)}`;
+        if (item.OriginalPrice && item.OriginalPrice !== item.Price) {
+            priceDisplay = `
+                <span style="text-decoration: line-through; color: #666; margin-right: 8px;">$${item.OriginalPrice.toFixed(2)}</span>
+                <span style="color: #e44; font-weight: bold;">$${(item.Price || 0).toFixed(2)}</span>
+            `;
+        }
+        
         row.innerHTML = `
-            <td>
-                <div class="item-info">
-                    <img src="/assets/item-imgs/${item.Image || 'placeholder.png'}" alt="${item.ProductName}" class="item-thumbnail">
-                    <span>${item.ProductName || 'Unknown Product'}</span>
-                </div>
-            </td>
+            <td>${item.ProductName || 'Unknown Product'}</td>
             <td>${item.Brand || 'Unknown Brand'}</td>
             <td>${item.Category || 'Unknown Category'}</td>
-            <td>$${(item.Price || 0).toFixed(2)}</td>
+            <td>${priceDisplay}</td>
             <td>${item.Color || 'Unknown Color'}</td>
             <td>${item.size || 'Unknown Size'}</td>
             <td>${item.quantity || 1}</td>
@@ -84,20 +89,26 @@ function updateCartSummary() {
 
     if (!subtotalElement || !taxElement || !shippingElement || !finalTotalElement) return;
 
-    // Calculate subtotal
+    // Calculate subtotal using promotion prices (current prices)
     const subtotal = cartItems.reduce((total, item) => {
         const price = parseFloat(item.Price) || 0;
         const quantity = parseInt(item.quantity) || 1;
         return total + (price * quantity);
     }, 0);
 
-    // Calculate tax (7.25%)
-    const tax = subtotal * 0.0725;
+    // Calculate tax using original prices (before promotions)
+    const taxBase = cartItems.reduce((total, item) => {
+        const originalPrice = parseFloat(item.OriginalPrice) || parseFloat(item.Price) || 0;
+        const quantity = parseInt(item.quantity) || 1;
+        return total + (originalPrice * quantity);
+    }, 0);
+    
+    const tax = taxBase * 0.0725;
     
     // Shipping cost
     const shipping = subtotal > 0 ? 5.00 : 0.00;
     
-    // Final total
+    // Final total (subtotal + tax + shipping)
     const finalTotal = subtotal + tax + shipping;
 
     // Update display

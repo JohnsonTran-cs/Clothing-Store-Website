@@ -10,56 +10,32 @@
     <link rel="stylesheet" href="/styles/footer.css">
     <link rel="stylesheet" href="/styles/account.css">
     <link rel="stylesheet" href="/styles/sidebar.css">
+    <link rel="stylesheet" href="/styles/messages.css">
 </head>
 
 <body>
 
     <!--Menu Bar-->
-
     <div id="menu-bar"></div>
 
     <!--Main Content-->
-
     <div class="content">
-
-        <!--Sidebar-->
-        <aside class="sidebar">
-            <nav>
-                <div class="sidebar-menu">
-                    <ul>
-                        <li><a href="#All"> All </a></li>
-                        <li><a href="#Promotions"> Promotions </a></li>
-                        <li><a href="#Updates"> Updates </a></li>
-                        <li><a href="#Orders"> Orders </a></li>
-                        <li><a href="#Returns"> Returns </a></li>
-                        <li><a href="#Refunds"> Refunds </a></li>
-                        <li><a href="#Support"> Support </a></li>
-                    </ul>
-                </div>
-            </nav>
-        </aside>
 
         <!--Messages-->
         <main>
-
             <h1>Messages</h1>
 
             <!--Account Details-->
             <div id="AccountDetails">
-
-                <h2>Inbox</h2>
-
                 <div class="section-container">
                     <div class="section">
-
-
-
+                        <div id="messages-container">
+                            <!-- Messages will be loaded here dynamically -->
+                        </div>
                     </div>
                 </div>
             </div>
-
         </main>
-    </div>
     </div>
 
     <!--Footer-->
@@ -70,6 +46,8 @@
     <!--Scripts-->
     <script src="/customer/scripts/main.js"></script>
     <script src="/customer/scripts/navigation.js"></script>
+    <script src="/customer/scripts/account.js"></script>
+    <script src="/customer/scripts/messages.js"></script>
 
 </body>
 
