@@ -3,6 +3,8 @@ Building a shopping website
 
 To run:
 1. In terminal: 
+- cd [Folder to clone project]
+- git clone 
 - cd [Project folder]
 2. (If not installed):
 - npm install express
