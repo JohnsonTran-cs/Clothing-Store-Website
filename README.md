@@ -4,7 +4,7 @@ Building a shopping website
 To run:
 1. In terminal: 
 - cd [Folder to clone project]
-- git clone 
+- git clone https://github.com/Mint216/CPSC-362-Project.git
 - cd [Project folder]
 2. (If not installed):
 - npm install express
