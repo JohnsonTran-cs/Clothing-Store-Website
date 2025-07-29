@@ -12,7 +12,9 @@ class FilterManager {
             brand: [],
             color: [],
             deals: [],
-            demographic: []
+            demographic: [],
+            promotions: [],
+            search: null
         };
         this.currentSort = 'sort'; // Default sort (shows "SORT" button)
         
@@ -24,6 +26,8 @@ class FilterManager {
         this.setupEventListeners();
         this.populateFilterOptions();
         this.applyStoredFilters(); // Apply any stored filters from catalog pages
+        await this.applyUrlPromotionFilter(); // Apply promotion filter from URL
+        this.applyUrlSearchFilter(); // Apply search filter from URL
         this.updateFilterOptions();
         this.updateSortButtonText();
         this.updateSortOptionSelection();
@@ -91,6 +95,7 @@ class FilterManager {
         this.populateBrandOptions();
         this.populateColorOptions();
         this.populateDemographicOptions();
+        this.populatePromotionsOptions();
     }
 
     populateSizeOptions() {
@@ -255,6 +260,68 @@ class FilterManager {
         });
     }
 
+    populatePromotionsOptions() {
+        const promotionsOptions = document.getElementById('promotions-options');
+        if (!promotionsOptions) return;
+
+        // Set a placeholder initially
+        promotionsOptions.innerHTML = '<div style="color: #666; font-style: italic; padding: 0.5rem;">Loading promotions...</div>';
+
+        // Fetch promotions asynchronously
+        fetch('/api/promotions')
+            .then(response => response.json())
+            .then(promotions => {
+                // Filter only active promotions
+                const activePromotions = promotions.filter(promotion => promotion.isActive);
+                
+                if (activePromotions.length === 0) {
+                    promotionsOptions.innerHTML = '<div style="color: #666; font-style: italic; padding: 0.5rem;">No active promotions</div>';
+                    return;
+                }
+
+                promotionsOptions.innerHTML = '';
+                
+                activePromotions.forEach(promotion => {
+                    const optionDiv = document.createElement('label');
+                    optionDiv.className = 'promotion-option';
+                    
+                    // Create the display text based on promotion type
+                    let displayText = promotion.name;
+                    let detailsText = '';
+                    
+                    if (promotion.type === 'all') {
+                        detailsText = `All Items | ${promotion.rate}% off`;
+                    } else if (promotion.type === 'brand') {
+                        detailsText = `${promotion.target} | ${promotion.rate}% off`;
+                    } else if (promotion.type === 'category') {
+                        detailsText = `${promotion.target} | ${promotion.rate}% off`;
+                    } else if (promotion.type === 'sku') {
+                        detailsText = `${promotion.target} | ${promotion.rate}% off`;
+                    }
+                    
+                    optionDiv.innerHTML = `
+                        <input type="checkbox" value="${promotion.promotionId}">
+                        <div class="promotion-option-content">
+                            <div class="promotion-name">${displayText}</div>
+                            <div class="promotion-details">${detailsText}</div>
+                        </div>
+                    `;
+                    
+                    // Add event listener
+                    const checkbox = optionDiv.querySelector('input');
+                    checkbox.addEventListener('change', () => {
+                        this.handleFilterChange();
+                    });
+                    
+                    promotionsOptions.appendChild(optionDiv);
+                });
+            })
+            .catch(error => {
+                console.error('Error loading promotions:', error);
+                promotionsOptions.innerHTML = '<div style="color: #e44; padding: 0.5rem;">Failed to load promotions</div>';
+            });
+    }
+
     handleFilterChange() {
         this.collectActiveFilters();
         this.applyFilters();
@@ -270,8 +337,14 @@ class FilterManager {
             this.activeFilters[key] = [];
         });
 
-        // Collect checked checkboxes
+        // Collect checked checkboxes from regular filter options
         document.querySelectorAll('.filter-option input:checked').forEach(input => {
+            const filterType = input.closest('.filter-options').id.replace('-options', '');
+            this.activeFilters[filterType].push(input.value);
+        });
+
+        // Collect checked checkboxes from promotion options
+        document.querySelectorAll('.promotion-option input:checked').forEach(input => {
             const filterType = input.closest('.filter-options').id.replace('-options', '');
             this.activeFilters[filterType].push(input.value);
         });
@@ -348,6 +421,36 @@ class FilterManager {
             if (!hasMatchingDemographic) return false;
         }
 
+        // Promotions filter
+        if (this.activeFilters.promotions.length > 0) {
+            // For promotion filters, show all items that have any promotion applied
+            // This is because all items can have promotions, and the best promotion is applied to each item
+            if (!item.HasPromotion) {
+                return false;
+            }
+        }
+
+        // Search filter
+        if (this.activeFilters.search) {
+            const searchQuery = this.activeFilters.search.toLowerCase();
+            const searchableFields = [
+                item.ProductName || '',
+                item.Brand || '',
+                item.Category || '',
+                item.Description || '',
+                item.Color || '',
+                item.Demographic || ''
+            ];
+            
+            const hasMatch = searchableFields.some(field => 
+                field.toLowerCase().includes(searchQuery)
+            );
+            
+            if (!hasMatch) {
+                return false;
+            }
+        }
+
         return true;
     }
 
@@ -373,6 +476,7 @@ class FilterManager {
         this.updateBrandOptions();
         this.updateColorOptions();
         this.updateDemographicOptions();
+        this.updatePromotionsOptions();
     }
 
     updateSizeOptions() {
@@ -503,6 +607,32 @@ class FilterManager {
         });
     }
 
+    updatePromotionsOptions() {
+        const promotionsOptions = document.getElementById('promotions-options');
+        if (!promotionsOptions) return;
+
+        // Get all promotion options
+        const promotionOptions = promotionsOptions.querySelectorAll('.promotion-option');
+        
+        promotionOptions.forEach(option => {
+            const checkbox = option.querySelector('input');
+            const promotionId = checkbox.value;
+            
+            // Check if any filtered items have this promotion
+            const hasItemsWithPromotion = this.filteredItems.some(item => 
+                item.HasPromotion && item.Promotion && item.Promotion.promotionId === promotionId
+            );
+            
+            if (!hasItemsWithPromotion) {
+                option.style.opacity = '0.5';
+                checkbox.disabled = true;
+            } else {
+                option.style.opacity = '1';
+                checkbox.disabled = false;
+            }
+        });
+    }
+
     updateFilterButtons() {
         document.querySelectorAll('.filter-btn').forEach(btn => {
             const filterType = btn.dataset.filter;
@@ -520,19 +650,30 @@ class FilterManager {
         const clearBtn = document.getElementById('clear-filters');
         if (!clearBtn) return;
 
-        const hasAnyFilters = Object.values(this.activeFilters).some(filters => filters.length > 0);
+        const hasAnyFilters = Object.values(this.activeFilters).some(filters => 
+            Array.isArray(filters) ? filters.length > 0 : filters !== null
+        );
         clearBtn.disabled = !hasAnyFilters;
     }
 
     clearAllFilters() {
-        // Uncheck all checkboxes
+        // Uncheck all checkboxes from regular filter options
         document.querySelectorAll('.filter-option input:checked').forEach(input => {
+            input.checked = false;
+        });
+
+        // Uncheck all checkboxes from promotion options
+        document.querySelectorAll('.promotion-option input:checked').forEach(input => {
             input.checked = false;
         });
 
         // Reset active filters
         Object.keys(this.activeFilters).forEach(key => {
-            this.activeFilters[key] = [];
+            if (key === 'search') {
+                this.activeFilters[key] = null;
+            } else {
+                this.activeFilters[key] = [];
+            }
         });
 
         // Reset filtered items
@@ -586,6 +727,51 @@ class FilterManager {
         }
     }
 
+    async applyUrlPromotionFilter() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const promotionId = urlParams.get('promotion');
+        
+        if (promotionId) {
+            // Wait for promotions to be loaded by checking if the promotions options exist
+            let attempts = 0;
+            const maxAttempts = 50; // Wait up to 5 seconds
+            
+            while (attempts < maxAttempts) {
+                const promotionCheckbox = document.querySelector(`input[value="${promotionId}"]`);
+                if (promotionCheckbox) {
+                    promotionCheckbox.checked = true;
+                    this.activeFilters.promotions = [promotionId];
+                    this.applyFilters();
+                    this.updateFilterButtons();
+                    this.updateClearButton();
+                    
+                    // Open the promotions filter group to show it's active
+                    const promotionsFilterGroup = document.querySelector('[data-filter="promotions"]').closest('.filter-group');
+                    if (promotionsFilterGroup) {
+                        promotionsFilterGroup.classList.add('open');
+                    }
+                    break;
+                }
+                
+                // Wait 100ms before trying again
+                await new Promise(resolve => setTimeout(resolve, 100));
+                attempts++;
+            }
+        }
+    }
+
+    applyUrlSearchFilter() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('search');
+        
+        if (searchQuery) {
+            this.activeFilters.search = searchQuery;
+            this.applyFilters();
+            this.updateFilterButtons();
+            this.updateClearButton();
+        }
+    }
+
     setupSortEventListeners() {
         const sortBtn = document.getElementById('sort-btn');
         const sortDropdown = document.getElementById('sort-dropdown');
@@ -634,20 +820,28 @@ class FilterManager {
     openSortDropdown() {
         const sortDropdown = document.getElementById('sort-dropdown');
         const sortBtn = document.getElementById('sort-btn');
+        const sortContainer = document.querySelector('.sort-container');
         
         if (sortDropdown && sortBtn) {
             sortDropdown.classList.add('show');
             sortBtn.classList.add('active');
+            if (sortContainer) {
+                sortContainer.classList.add('open');
+            }
         }
     }
 
     closeSortDropdown() {
         const sortDropdown = document.getElementById('sort-dropdown');
         const sortBtn = document.getElementById('sort-btn');
+        const sortContainer = document.querySelector('.sort-container');
         
         if (sortDropdown && sortBtn) {
             sortDropdown.classList.remove('show');
             sortBtn.classList.remove('active');
+            if (sortContainer) {
+                sortContainer.classList.remove('open');
+            }
         }
     }
 
@@ -663,7 +857,7 @@ class FilterManager {
         if (!sortBtn) return;
 
         const sortTexts = {
-            'relevance': 'RELEVANCE',
+            'relevance': 'SORT',
             'price-asc': 'PRICE: LOW TO HIGH',
             'price-desc': 'PRICE: HIGH TO LOW',
             'name-asc': 'NAME: A TO Z',
@@ -671,7 +865,7 @@ class FilterManager {
         };
 
         const text = sortTexts[this.currentSort] || 'SORT';
-        sortBtn.innerHTML = `${text} <span class="chevron">&#8250;</span>`;
+        sortBtn.innerHTML = `${text} <span class="chevron">&#10095;</span>`;
         
         // Apply transparent styling when showing "SORT" or "RELEVANCE"
         if (this.currentSort === 'sort' || this.currentSort === 'relevance') {

@@ -35,6 +35,11 @@ textarea,
     appearance: none;
 }
 
+.text-button:hover {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
 .delete-button {
     background-color: rgb(250, 247, 239);
     border: 2px solid red;
@@ -202,6 +207,32 @@ tbody tr:hover {
     background-color: rgb(250, 247, 239);
     border: 2px solid rgb(17, 28, 40);
     color: rgb(17, 28, 40);
+}
+
+/* -------------------------------- Status Badge Styles -------------------------------- */
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* -------------------------------- Action Button Styles -------------------------------- */
+
+.actions-col {
+    white-space: nowrap;
+}
+
+.actions-col button {
+    margin-right: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.actions-col button:last-child {
+    margin-right: 0;
 }
 
 /* -------------------------------- Arrow and Sort Icon Styling -------------------------------- */

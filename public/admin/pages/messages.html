@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - Messages</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/table.css">
+</head>
+
+<body>
+
+    <!--Admin Header-->
+    <div id="admin-header"></div>
+
+    <!--Messages-->
+    <main class="table-main">
+
+        <!--Header-->
+        <div class="table-header">
+            <!--Title-->
+            <h1 class="content-header-title">Messages</h1>
+            <!--New Message Button-->
+            <div class="new-item-button">
+                <a href="/admin/view/view-message.html">
+                    <button class="text-button square-button" id="new-message-btn">New Message</button>
+                </a>
+            </div>
+        </div>
+
+        <!--Messages Table-->
+        <div class="table-wrapper">
+            <table class="table">
+
+                <!--Table Header-->
+                <thead>
+                    <tr>
+                        <th>Message ID</th>
+                        <th>Message Title</th>
+                        <th>Recipient</th>
+                        <th>Status</th>
+                        <th>Date Sent</th>
+                        <th>Date Read/Received</th>
+                        <th>Last Update</th>
+                        <th class="actions-col">Actions</th>
+                    </tr>
+                </thead>
+
+                <!--Table Body-->
+                <tbody id="messages-tbody">
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+    <script src="/admin/scripts/admin.js"></script>
+    <script src="/admin/scripts/messages.js"></script>
+
+</body>
+
+</html> 

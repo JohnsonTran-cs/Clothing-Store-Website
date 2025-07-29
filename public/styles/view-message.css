@@ -1,0 +1,151 @@
+/* View Message Page Styles */
+
+.message-view-container {
+    width: 45rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: "Helvetica", "Arial", sans-serif;
+}
+
+.message-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(17, 28, 40);
+}
+
+#message-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: rgb(17, 28, 40);
+    margin: 0;
+    flex: 1;
+    text-align: left;
+}
+
+.back-button {
+    background-color: transparent;
+    color: rgb(17, 28, 40);
+    padding: 0.75rem 1.5rem;
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.back-button:hover {
+    background-color: rgb(17, 28, 40);
+    color: white;
+}
+
+.back-button:active {
+    transform: translateY(1px);
+}
+
+.message-content {
+    margin-bottom: 2rem;
+}
+
+#message-body {
+    font-size: 1rem;
+    color: rgb(17, 28, 40);
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.message-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.mark-read-btn {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(17, 28, 40);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mark-read-btn:hover {
+    background-color: rgb(17, 28, 40);
+    color: rgb(250, 247, 239);
+}
+
+.mark-read-btn:active {
+    transform: translateY(1px);
+}
+
+.mark-read-btn:disabled {
+    background-color: rgb(233, 236, 239);
+    border-color: rgb(233, 236, 239);
+    color: rgb(125, 125, 125);
+    cursor: not-allowed;
+}
+
+.action-btn {
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(122, 92, 68);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    color: rgb(122, 92, 68);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.action-btn:hover {
+    background-color: rgb(122, 92, 68);
+    color: rgb(250, 247, 239);
+    text-decoration: none;
+}
+
+.action-btn:active {
+    transform: translateY(1px);
+}
+
+.read-status {
+    font-size: 0.8rem;
+    color: rgb(128, 128, 128);
+    font-style: italic;
+    text-align: right;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .message-view-container {
+        width: 95%;
+        padding: 1rem;
+        margin: 0 1rem;
+    }
+    
+    .message-header-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    #message-title {
+        font-size: 1.5rem;
+    }
+    
+    .message-actions {
+        justify-content: center;
+    }
+} 

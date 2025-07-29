@@ -14,7 +14,7 @@ function getOrderId() {
 // Side effects:  None
 async function loadOrderDetails(orderId) {
     try {
-        const response = await fetch('/data/orders/orders.json');
+        const response = await fetch('/api/orders');
         const orders = await response.json();
         
         const order = orders.find(o => o.OrderID === orderId);
@@ -103,15 +103,15 @@ function displayOrderItems(order) {
     order.ItemsOrdered.forEach(item => {
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td><strong>${item.ProductID}</strong></td>
-            <td>${item.ProductName}</td>
-            <td>${item.Category || 'N/A'}</td>
+            <td>${item.ProductID || item.SKU || 'N/A'}</td>
+            <td>${item.ProductName || 'N/A'}</td>
             <td>${item.Brand || 'N/A'}</td>
-            <td>${item.Size || 'N/A'}</td>
+            <td>${item.Category || 'N/A'}</td>
+            <td>${item.SelectedSize || item.size || 'N/A'}</td>
             <td>${formatColor(item.Color)}</td>
-            <td>${formatImages(item.Images)}</td>
-            <td>${item.Quantity}</td>
             <td>$${Number(item.Price).toFixed(2)}</td>
+            <td>${formatImages(item.Images || item.Image)}</td>
+            <td>${item.quantity || 1}</td>
         `;
         tbody.appendChild(row);
     });
@@ -123,10 +123,10 @@ function displayOrderItems(order) {
 // Outputs:       None
 // Side effects:  Updates order totals form fields
 function displayOrderTotals(order) {
-    document.getElementById('products-price').value = `$${Number(order.ProductsPrice).toFixed(2)}`;
-    document.getElementById('shipping-price').value = `$${Number(order.ShippingPrice).toFixed(2)}`;
+    document.getElementById('subtotal').value = `$${Number(order.ProductsPrice).toFixed(2)}`;
+    document.getElementById('shipping').value = `$${Number(order.ShippingPrice).toFixed(2)}`;
     document.getElementById('tax').value = `$${Number(order.Tax).toFixed(2)}`;
-    document.getElementById('total-price').value = `$${Number(order.TotalPrice).toFixed(2)}`;
+    document.getElementById('total').value = `$${Number(order.TotalPrice).toFixed(2)}`;
 }
 
 // UPDATE ORDER STATUS
@@ -144,7 +144,7 @@ async function updateOrderStatus() {
     }
     
     try {
-        const response = await fetch('/data/orders/orders.json');
+        const response = await fetch('/api/orders');
         const orders = await response.json();
         
         const orderIndex = orders.findIndex(order => order.OrderID === orderId);

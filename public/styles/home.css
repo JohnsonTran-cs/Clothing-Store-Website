@@ -149,11 +149,15 @@
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
 }
 
 .carousel-slide-button:hover {
     background-color: white;
     color: rgb(22, 32, 45);
+    text-decoration: none;
 }
 
 .slide-image {
@@ -212,6 +216,10 @@
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 2.6rem;
+    box-sizing: border-box;
 }
 
 .nike-ad-button:hover {
