@@ -21,6 +21,14 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+
+
+
+
+
+
+
+
 // -------------------------------------------------- ALL ITEMS --------------------------------------------------
 
 // GET all items
@@ -28,10 +36,10 @@ app.get("/api/items", (req, res) => {
     try {
         const itemsPath = path.join(__dirname, "server/data/items/items.json");
         const promotionsPath = path.join(__dirname, "server/data/promotions/promotions.json");
-        
+
         const items = JSON.parse(fs.readFileSync(itemsPath, "utf8"));
         const promotions = JSON.parse(fs.readFileSync(promotionsPath, "utf8"));
-        
+
         // Apply promotions to items
         const itemsWithPromotions = items.map(itemData => {
             const Item = require('./server/scripts/backend/item.js');
@@ -49,13 +57,20 @@ app.get("/api/items", (req, res) => {
             );
             return item.toJSON(promotions);
         });
-        
+
         res.json(itemsWithPromotions);
     } catch (error) {
         console.error("Error getting items:", error);
         res.status(500).json({ error: "Failed to get items" });
     }
 });
+
+
+
+
+
+
+
 
 // -------------------------------------------------- SINGLE ITEM --------------------------------------------------
 
@@ -66,15 +81,14 @@ app.post("/api/items", async (req, res) => {
             return res.status(400).json({ success: false, error: "No data" });
         }
 
-        // Call admin's createItem function
         const result = await admin.createItem(req.body);
-        
+
         if (result.success) {
             res.status(201).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error creating item:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -85,12 +99,11 @@ app.post("/api/items", async (req, res) => {
 app.get("/api/items/:id", (req, res) => {
     try {
         const result = admin.readItem(req.params.id);
-        
+
         if (result.success) {
-            // Load promotions and apply to the item
             const promotionsPath = path.join(__dirname, "server/data/promotions/promotions.json");
             const promotions = JSON.parse(fs.readFileSync(promotionsPath, "utf8"));
-            
+
             const Item = require('./server/scripts/backend/item.js');
             const item = new Item(
                 result.item.SKU,
@@ -104,7 +117,7 @@ app.get("/api/items/:id", (req, res) => {
                 result.item.Demographic,
                 result.item.Color
             );
-            
+
             const itemWithPromotion = item.toJSON(promotions);
             res.json(itemWithPromotion);
         } else {
@@ -120,7 +133,7 @@ app.get("/api/items/:id", (req, res) => {
 app.put("/api/items/:id", async (req, res) => {
     try {
         const result = await admin.updateItem(req.params.id, req.body);
-        
+
         if (result.success) {
             res.json(result);
         } else {
@@ -128,9 +141,9 @@ app.put("/api/items/:id", async (req, res) => {
         }
     } catch (error) {
         console.error("Error updating item:", error);
-        res.status(500).json({ 
-            success: false, 
-            error: error.message || "Failed to update item" 
+        res.status(500).json({
+            success: false,
+            error: error.message || "Failed to update item"
         });
     }
 });
@@ -139,7 +152,7 @@ app.put("/api/items/:id", async (req, res) => {
 app.delete("/api/items/:id", (req, res) => {
     try {
         const result = admin.deleteItem(req.params.id);
-        
+
         if (result.success) {
             res.json(result);
         } else {
@@ -147,12 +160,18 @@ app.delete("/api/items/:id", (req, res) => {
         }
     } catch (error) {
         console.error("Error deleting item:", error);
-        res.status(500).json({ 
-            success: false, 
-            error: "Failed to delete item" 
+        res.status(500).json({
+            success: false,
+            error: "Failed to delete item"
         });
     }
 });
+
+
+
+
+
+
 
 // -------------------------------------------------- ALL PROMOTIONS --------------------------------------------------
 
@@ -168,6 +187,12 @@ app.get("/api/promotions", (req, res) => {
     }
 });
 
+
+
+
+
+
+
 // -------------------------------------------------- SINGLE PROMOTION --------------------------------------------------
 
 // POST new promotion 
@@ -177,15 +202,14 @@ app.post("/api/promotions", async (req, res) => {
             return res.status(400).json({ success: false, error: "No data" });
         }
 
-        // Call admin's createPromotion function
         const result = await admin.createPromotion(req.body);
-        
+
         if (result.success) {
             res.status(201).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error creating promotion:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -196,7 +220,7 @@ app.post("/api/promotions", async (req, res) => {
 app.get("/api/promotions/:id", (req, res) => {
     try {
         const result = admin.readPromotion(req.params.id);
-        
+
         if (result.success) {
             res.json(result.promotion);
         } else {
@@ -212,7 +236,7 @@ app.get("/api/promotions/:id", (req, res) => {
 app.put("/api/promotions/:id", async (req, res) => {
     try {
         const result = await admin.updatePromotion(req.params.id, req.body);
-        
+
         if (result.success) {
             res.json(result);
         } else {
@@ -220,9 +244,9 @@ app.put("/api/promotions/:id", async (req, res) => {
         }
     } catch (error) {
         console.error("Error updating promotion:", error);
-        res.status(500).json({ 
-            success: false, 
-            error: error.message || "Failed to update promotion" 
+        res.status(500).json({
+            success: false,
+            error: error.message || "Failed to update promotion"
         });
     }
 });
@@ -231,7 +255,7 @@ app.put("/api/promotions/:id", async (req, res) => {
 app.delete("/api/promotions/:id", (req, res) => {
     try {
         const result = admin.deletePromotion(req.params.id);
-        
+
         if (result.success) {
             res.json(result);
         } else {
@@ -239,16 +263,22 @@ app.delete("/api/promotions/:id", (req, res) => {
         }
     } catch (error) {
         console.error("Error deleting promotion:", error);
-        res.status(500).json({ 
-            success: false, 
-            error: "Failed to delete promotion" 
+        res.status(500).json({
+            success: false,
+            error: "Failed to delete promotion"
         });
     }
 });
 
+
+
+
+
+
+
 // -------------------------------------------------- ALL ORDERS --------------------------------------------------
 
-// GET all orders
+
 app.get("/api/orders", (req, res) => {
     try {
         const ordersPath = path.join(__dirname, "server/data/orders/orders.json");
@@ -260,7 +290,7 @@ app.get("/api/orders", (req, res) => {
     }
 });
 
-// GET all orders for a user
+
 app.get('/api/orders/user/:userEmail', (req, res) => {
     try {
         const { userEmail } = req.params;
@@ -274,7 +304,8 @@ app.get('/api/orders/user/:userEmail', (req, res) => {
     }
 });
 
-// GET single order by ID
+
+
 app.get('/api/orders/order/:orderId', (req, res) => {
     try {
         const { orderId } = req.params;
@@ -291,6 +322,87 @@ app.get('/api/orders/order/:orderId', (req, res) => {
     }
 });
 
+
+
+
+
+
+function readCurrentOrders() {
+    const ordersPath = path.join(__dirname, "server/data/orders/orders.json");
+    try {
+        return JSON.parse(fs.readFileSync(ordersPath, 'utf8'));
+    } catch (e) {
+        return [];
+    }
+
+
+}
+
+
+function getCustomerFirstName(customerEmail) {
+    const accounts = customer.readAllAccounts();
+    const customerAccount = accounts.find(acc => acc.email === customerEmail);
+    return customerAccount ? customerAccount.firstName : 'Customer';
+}
+
+
+
+function createShippingMessage(customerFirstName) {
+    const now = new Date();
+    return {
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        header: "Your Order Has Shipped — Style Is on Its Way",
+        body: `Dear ${customerFirstName},\n\nWe're pleased to let you know that your order from The Clothing Store has been carefully packaged and is now on its way.\n\nFrom thoughtful details to refined silhouettes, each piece you selected is on the path to becoming a part of your signature look.\n\nThank you for choosing us.\nPersonal Style. Starts here.\n\nWarm regards,\nThe Clothing Store Team`,
+        linkMessage: "Track Your Order",
+        link: "/customer/account/orders.html"
+    };
+}
+
+
+
+
+function createDeliveryMessage(customerFirstName) {
+    const now = new Date();
+    return {
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        header: "Delivered — Your Style Has Arrived",
+        body: `Dear ${customerFirstName},\n\nWe're delighted to confirm that your order has been delivered.\n\nWe hope each piece brings inspiration, confidence, and joy to your wardrobe. Should you need assistance with styling, care, or fit, our team is always here to support you.\n\nThank you for allowing us to be part of your personal style journey.\nThe Clothing Store — Personal Style. Starts here.\n\nWarmly,\nThe Clothing Store Team`,
+        linkMessage: "View Order Details",
+        link: "/customer/account/orders.html"
+    };
+}
+
+
+async function handleOrderStatusChange(updatedOrder, currentOrder) {
+    const customerFirstName = getCustomerFirstName(updatedOrder.CustomerEmail);
+    
+
+    if (currentOrder && currentOrder.Status !== 'Shipped' && updatedOrder.Status === 'Shipped') {
+        const shippingMessage = createShippingMessage(customerFirstName);
+        await customer.addMessageToUser(updatedOrder.CustomerEmail, {
+            ...shippingMessage,
+            recipient: updatedOrder.CustomerEmail
+        });
+    }
+
+    // Handle delivery status change
+    if (currentOrder && currentOrder.Status !== 'Delivered' && updatedOrder.Status === 'Delivered') {
+        const deliveryMessage = createDeliveryMessage(customerFirstName);
+        await customer.addMessageToUser(updatedOrder.CustomerEmail, {
+            ...deliveryMessage,
+            recipient: updatedOrder.CustomerEmail
+        });
+    }
+}
+
+// Helper function to save updated orders
+function saveUpdatedOrders(updatedOrders) {
+    const ordersPath = path.join(__dirname, "server/data/orders/orders.json");
+    fs.writeFileSync(ordersPath, JSON.stringify(updatedOrders, null, 2));
+}
+
 // POST update orders (for admin to update order status)
 app.post('/api/orders/update', async (req, res) => {
     try {
@@ -298,77 +410,29 @@ app.post('/api/orders/update', async (req, res) => {
         if (!Array.isArray(updatedOrders)) {
             return res.status(400).json({ error: 'Invalid data format' });
         }
-        
-        // Read current orders to compare status changes
-        const ordersPath = path.join(__dirname, "server/data/orders/orders.json");
-        let currentOrders = [];
-        try {
-            currentOrders = JSON.parse(fs.readFileSync(ordersPath, 'utf8'));
-        } catch (e) {
-            // If file doesn't exist or is empty, start with empty array
-        }
-        
-        // Check for orders that were just changed to "Shipped" or "Delivered" status
+
+        const currentOrders = readCurrentOrders();
+
+        // Process each order for status changes
         for (const updatedOrder of updatedOrders) {
             const currentOrder = currentOrders.find(order => order.OrderID === updatedOrder.OrderID);
-            
-            // Get customer's first name from accounts data
-            const accounts = customer.readAllAccounts();
-            const customerAccount = accounts.find(acc => acc.email === updatedOrder.CustomerEmail);
-            const customerFirstName = customerAccount ? customerAccount.firstName : 'Customer';
-            
-            // Check for "Shipped" status change
-            if (currentOrder && currentOrder.Status !== 'Shipped' && updatedOrder.Status === 'Shipped') {
-                // Order status was just changed to "Shipped" - send shipping notification
-                const now = new Date();
-                
-                const shippingMessage = {
-                    date: now.toLocaleDateString(),
-                    time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                    header: "Your Order Has Shipped — Style Is on Its Way",
-                    body: `Dear ${customerFirstName},\n\nWe're pleased to let you know that your order from The Clothing Store has been carefully packaged and is now on its way.\n\nFrom thoughtful details to refined silhouettes, each piece you selected is on the path to becoming a part of your signature look.\n\nThank you for choosing us.\nPersonal Style. Starts here.\n\nWarm regards,\nThe Clothing Store Team`,
-                    linkMessage: "Track Your Order",
-                    link: "/customer/account/orders.html"
-                };
-                
-                // Add shipping notification to customer's messages
-                await customer.addMessageToUser(updatedOrder.CustomerEmail, {
-                    ...shippingMessage,
-                    recipient: updatedOrder.CustomerEmail
-                });
-            }
-            
-            // Check for "Delivered" status change
-            if (currentOrder && currentOrder.Status !== 'Delivered' && updatedOrder.Status === 'Delivered') {
-                // Order status was just changed to "Delivered" - send delivery notification
-                const now = new Date();
-                
-                const deliveryMessage = {
-                    date: now.toLocaleDateString(),
-                    time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                    header: "Delivered — Your Style Has Arrived",
-                    body: `Dear ${customerFirstName},\n\nWe're delighted to confirm that your order has been delivered.\n\nWe hope each piece brings inspiration, confidence, and joy to your wardrobe. Should you need assistance with styling, care, or fit, our team is always here to support you.\n\nThank you for allowing us to be part of your personal style journey.\nThe Clothing Store — Personal Style. Starts here.\n\nWarmly,\nThe Clothing Store Team`,
-                    linkMessage: "View Order Details",
-                    link: "/customer/account/orders.html"
-                };
-                
-                // Add delivery notification to customer's messages
-                await customer.addMessageToUser(updatedOrder.CustomerEmail, {
-                    ...deliveryMessage,
-                    recipient: updatedOrder.CustomerEmail
-                });
-            }
+            await handleOrderStatusChange(updatedOrder, currentOrder);
         }
-        
-        // Save updated orders
-        fs.writeFileSync(ordersPath, JSON.stringify(updatedOrders, null, 2));
-        
+
+        saveUpdatedOrders(updatedOrders);
+
         res.json({ success: true, message: 'Orders updated successfully' });
     } catch (error) {
         console.error("Error updating orders:", error);
         res.status(500).json({ error: "Failed to update orders" });
     }
 });
+
+
+
+
+
+
 
 // -------------------------------------------------- SINGLE ORDER --------------------------------------------------
 
@@ -457,15 +521,15 @@ app.post("/api/payment/validate", async (req, res) => {
 
         const Payment = require('./server/scripts/backend/payment.js');
         const paymentInstance = new Payment();
-        
+
         const result = paymentInstance.validatePaymentInfo(req.body.paymentInfo);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error validating payment:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -481,15 +545,15 @@ app.post("/api/payment/process", async (req, res) => {
 
         const Payment = require('./server/scripts/backend/payment.js');
         const paymentInstance = new Payment();
-        
+
         const result = paymentInstance.processPayment(req.body.paymentInfo);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error processing payment:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -519,15 +583,14 @@ app.post("/api/accounts", async (req, res) => {
             return res.status(400).json({ success: false, error: "No data" });
         }
 
-        // Call customer's createAccount function
         const result = await customer.createAccount(req.body);
-        
+
         if (result.success) {
             res.status(201).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error creating account:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -541,15 +604,14 @@ app.post("/api/accounts/login", async (req, res) => {
             return res.status(400).json({ success: false, error: "No data" });
         }
 
-        // Call customer's login function
         const result = await customer.login(req.body);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(401).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error during login:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -559,11 +621,11 @@ app.post("/api/accounts/login", async (req, res) => {
 // POST logout
 app.post("/api/accounts/logout", async (req, res) => {
     try {
-        // Call customer's logout function
+
         const result = await customer.logout();
-        
+
         res.status(200).json(result);
-        
+
     } catch (error) {
         console.error("Error during logout:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -607,6 +669,12 @@ app.delete('/api/accounts/:email', async (req, res) => {
     }
 });
 
+
+
+
+
+
+
 // -------------------------------------------------- MESSAGES --------------------------------------------------
 
 // GET user messages
@@ -618,13 +686,13 @@ app.get("/api/accounts/messages", async (req, res) => {
         }
 
         const result = customer.getUserMessages(email);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(404).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error getting messages:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -639,20 +707,20 @@ app.post("/api/accounts/messages", async (req, res) => {
             return res.status(400).json({ success: false, error: 'Missing email or message data' });
         }
 
-        // Add recipient to message data
+
         const messageWithRecipient = {
             ...message,
             recipient: email
         };
 
         const result = await customer.addMessageToUser(email, messageWithRecipient);
-        
+
         if (result.success) {
             res.status(201).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error adding message:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -668,13 +736,13 @@ app.put("/api/accounts/messages/:email/read/:messageId", async (req, res) => {
         }
 
         const result = await customer.markMessageAsRead(email, messageId);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error marking message as read:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -690,13 +758,13 @@ app.put("/api/accounts/messages/:email/read-all", async (req, res) => {
         }
 
         const result = await customer.markAllMessagesAsRead(email);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error marking all messages as read:", error);
         res.status(500).json({ success: false, error: "Server error" });
@@ -712,18 +780,24 @@ app.get("/api/accounts/messages/:email/unread-count", async (req, res) => {
         }
 
         const result = await customer.getUnreadMessageCount(email);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
             res.status(400).json(result);
         }
-        
+
     } catch (error) {
         console.error("Error getting unread count:", error);
         res.status(500).json({ success: false, error: "Server error" });
     }
 });
+
+
+
+
+
+
 
 // -------------------------------------------------- ADMIN MESSAGE ENDPOINTS --------------------------------------------------
 
@@ -735,7 +809,7 @@ app.get("/api/admin/messages", async (req, res) => {
         const readStatus = messages.readReadStatus();
         const accounts = customer.readAllAccounts();
 
-        // Add read count and status to each message
+
         const messagesWithStatus = allMessages.map(message => {
             let readCount = 0;
             let status = 'sent';
@@ -743,7 +817,7 @@ app.get("/api/admin/messages", async (req, res) => {
             if (message.status === 'draft') {
                 status = 'draft';
             } else if (message.recipient === 'all') {
-                // Count how many users have read this message
+
                 accounts.forEach(account => {
                     if (account.messageIds && account.messageIds.includes(message.id)) {
                         const userReadStatus = readStatus[account.email];
@@ -753,7 +827,7 @@ app.get("/api/admin/messages", async (req, res) => {
                     }
                 });
             } else {
-                // Individual message - check if recipient has read it
+
                 const userReadStatus = readStatus[message.recipient];
                 if (userReadStatus && userReadStatus[message.id] && userReadStatus[message.id].read) {
                     readCount = 1;
@@ -780,9 +854,9 @@ app.get("/api/admin/messages/:messageId", async (req, res) => {
         const { messageId } = req.params;
         const messages = new Messages();
         const allMessages = messages.readAllMessages();
-        
+
         const message = allMessages.find(msg => msg.id === messageId);
-        
+
         if (!message) {
             return res.status(404).json({ success: false, error: 'Message not found' });
         }
@@ -803,7 +877,7 @@ app.post("/api/admin/messages", async (req, res) => {
         }
 
         const messages = new Messages();
-        
+
         // Add current date and time
         const now = new Date();
         const currentDateTime = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
@@ -816,7 +890,7 @@ app.post("/api/admin/messages", async (req, res) => {
         };
 
         const result = messages.addMessage(messageWithMetadata);
-        
+
         if (result.success) {
             res.status(201).json(result);
         } else {
@@ -833,32 +907,32 @@ app.put("/api/admin/messages/:messageId", async (req, res) => {
     try {
         const { messageId } = req.params;
         const messageData = req.body;
-        
+
         if (!messageData.recipient || !messageData.header || !messageData.body) {
             return res.status(400).json({ success: false, error: 'Missing required fields' });
         }
 
         const messages = new Messages();
         const allMessages = messages.readAllMessages();
-        
+
         const messageIndex = allMessages.findIndex(msg => msg.id === messageId);
-        
+
         if (messageIndex === -1) {
             return res.status(404).json({ success: false, error: 'Message not found' });
         }
 
-        // Update message data with new lastUpdate timestamp
+
         const now = new Date();
         const currentDateTime = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        
+
         allMessages[messageIndex] = {
             ...allMessages[messageIndex],
             ...messageData,
-            id: messageId, // Preserve the original ID
+            id: messageId, 
             lastUpdate: currentDateTime
         };
 
-        // Write back to file
+
         fs.writeFileSync(messages.messagesPath, JSON.stringify(allMessages, null, 2));
 
         res.status(200).json({ success: true, message: 'Message updated successfully' });
@@ -868,14 +942,20 @@ app.put("/api/admin/messages/:messageId", async (req, res) => {
     }
 });
 
+
+
+
+
+
+
 // PUT send message (change status from draft to sent)
 app.put("/api/admin/messages/:messageId/send", async (req, res) => {
     try {
         const { messageId } = req.params;
         const messages = new Messages();
-        
+
         const result = messages.sendMessage(messageId);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {
@@ -892,9 +972,9 @@ app.delete("/api/admin/messages/:messageId", async (req, res) => {
     try {
         const { messageId } = req.params;
         const messages = new Messages();
-        
+
         const result = messages.deleteMessage(messageId);
-        
+
         if (result.success) {
             res.status(200).json(result);
         } else {

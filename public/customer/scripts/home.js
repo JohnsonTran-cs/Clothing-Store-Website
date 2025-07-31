@@ -1,5 +1,3 @@
-// Home.js
-
 class Home {
     static virtualSlide = 0;
     static slides = null;
@@ -8,10 +6,6 @@ class Home {
     static totalSlides = 0;
     static actualSlides = 0;
 
-    // init
-    // Description: Initialize carousel variables and show the first slide
-    // Input: None
-    // Output: None
     static init() {
         Home.slides = document.querySelectorAll('.carousel-slide');
         Home.track = document.querySelector('.carousel-track');
@@ -25,20 +19,12 @@ class Home {
         Home.setupDotListeners();
     }
 
-    // updateDots
-    // Description: Update dots such that the dot that corresponds to the current slide is highlighted
-    // Input: None
-    // Output: None
     static updateDots() {
         Home.dots.forEach(dot => dot.classList.remove('curr'));
         const currentDotIndex = Home.virtualSlide % Home.actualSlides;
         Home.dots[currentDotIndex].classList.add('curr');
     }
 
-    // showSlide
-    // Description: Shifts slides to the correct slide and shows edges of next/prev slides
-    // Input: virtualIndex
-    // Output: None
     static showSlide(virtualIndex) {
         const slideWidth = 950;
         const gapWidth = 6 * 16;
@@ -57,19 +43,11 @@ class Home {
         Home.updateDots();
     }
 
-    // goToSlide
-    // Description: Go to a specific slide
-    // Input: slideIndex
-    // Output: None
     static goToSlide(slideIndex) {
         Home.virtualSlide = slideIndex;
         Home.showSlide(Home.virtualSlide);
     }
 
-    // changeSlide
-    // Description: Go to next/prev slide
-    // Input: direction (+1 = forward, -1 = backward)
-    // Output: None
     static changeSlide(direction) {
         Home.virtualSlide += direction;
         if (Home.virtualSlide < 0) {
@@ -97,10 +75,6 @@ class Home {
         }
     }
 
-    // setupArrowListeners
-    // Description: Carousel arrows event listeners
-    // Input: None
-    // Output: None
     static setupArrowListeners() {
         const prevBtn = document.querySelector('.carousel-button.prev');
         const nextBtn = document.querySelector('.carousel-button.next');
@@ -108,10 +82,6 @@ class Home {
         if (nextBtn) nextBtn.onclick = () => Home.changeSlide(1);
     }
 
-    // setupDotListeners
-    // Description: Carousel dots event listeners
-    // Input: None
-    // Output: None
     static setupDotListeners() {
         Home.dots.forEach((dot, idx) => {
             dot.onclick = () => Home.goToSlide(idx);

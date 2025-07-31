@@ -1,8 +1,4 @@
-// GET ORDER ID FROM LOCAL STORAGE
-// Description:   Get the order ID from localStorage
-// Inputs:        None
-// Outputs:       order ID string or null
-// Side effects:  None
+
 function getOrderId() {
     return localStorage.getItem('adminViewOrderId');
 }
@@ -24,11 +20,6 @@ async function loadOrderDetails(orderId) {
         return null;
     }
 }
-
-// FORMAT COLOR DISPLAY
-// Description:   Format color array or string for display
-// Inputs:        color (array|string) - Color data to format
-// Outputs:       formatted color string
 // Side effects:  None
 function formatColor(color) {
     if (Array.isArray(color)) {
@@ -38,11 +29,6 @@ function formatColor(color) {
     }
     return 'N/A';
 }
-
-// FORMAT IMAGES DISPLAY
-// Description:   Format images array for display
-// Inputs:        images (array) - Images array to format
-// Outputs:       formatted images string
 // Side effects:  None
 function formatImages(images) {
     if (Array.isArray(images) && images.length > 0) {
@@ -54,42 +40,21 @@ function formatImages(images) {
     }
     return 'No images';
 }
-
-// DISPLAY ORDER SUMMARY
-// Description:   Display order summary information
-// Inputs:        order (object) - Order object to display
-// Outputs:       None
 // Side effects:  Updates order summary form fields
 function displayOrderSummary(order) {
     document.getElementById('order-id').value = order.OrderID;
     document.getElementById('customer-email').value = order.CustomerEmail;
-    
-    // Format date
     const datePlaced = new Date(order.DatePlaced).toLocaleDateString();
     document.getElementById('date-placed').value = datePlaced;
-    
     document.getElementById('time-placed').value = order.TimePlaced || 'N/A';
-    
-    // Set status dropdown or input
     const statusInput = document.getElementById('order-status');
     statusInput.value = order.Status;
 }
-
-// DISPLAY ADDRESSES
-// Description:   Display shipping and billing addresses
-// Inputs:        order (object) - Order object containing address data
-// Outputs:       None
 // Side effects:  Updates address form fields
 function displayAddresses(order) {
     document.getElementById('shipping-address').value = order.ShippingAddress || 'No shipping address provided';
     document.getElementById('billing-address').value = order.BillingAddress || 'No billing address provided';
 }
-
-// DISPLAY ORDER ITEMS
-// Description:   Display order items in table
-// Inputs:        order (object) - Order object containing items data
-// Outputs:       None
-// Side effects:  Updates order items table body
 function displayOrderItems(order) {
     const tbody = document.getElementById('order-items-tbody');
     
@@ -116,24 +81,12 @@ function displayOrderItems(order) {
         tbody.appendChild(row);
     });
 }
-
-// DISPLAY ORDER TOTALS
-// Description:   Display order totals and pricing information
-// Inputs:        order (object) - Order object containing pricing data
-// Outputs:       None
-// Side effects:  Updates order totals form fields
 function displayOrderTotals(order) {
     document.getElementById('subtotal').value = `$${Number(order.ProductsPrice).toFixed(2)}`;
     document.getElementById('shipping').value = `$${Number(order.ShippingPrice).toFixed(2)}`;
     document.getElementById('tax').value = `$${Number(order.Tax).toFixed(2)}`;
     document.getElementById('total').value = `$${Number(order.TotalPrice).toFixed(2)}`;
 }
-
-// UPDATE ORDER STATUS
-// Description:   Update the status of the current order
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Updates order status in backend and displays result
 async function updateOrderStatus() {
     const orderId = getOrderId();
     const newStatus = document.getElementById('order-status').value;
@@ -175,18 +128,12 @@ async function updateOrderStatus() {
         alert('Error updating order status. Please try again.');
     }
 }
-
-// LOAD AND DISPLAY ORDER DETAILS
-// Description:   Load order details and display them on the page
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Loads order data and updates all display elements
 async function loadAndDisplayOrderDetails() {
     const orderId = getOrderId();
     
     if (!orderId) {
         alert('No order ID found. Please go back to the orders page and try again.');
-        window.location.href = '/admin/orders.html';
+        window.location.href = '/admin/pages/orders.html';
         return;
     }
     
@@ -194,7 +141,7 @@ async function loadAndDisplayOrderDetails() {
     
     if (!order) {
         alert('Order not found. Please go back to the orders page and try again.');
-        window.location.href = '/admin/orders.html';
+        window.location.href = '/admin/pages/orders.html';
         return;
     }
     
@@ -204,29 +151,18 @@ async function loadAndDisplayOrderDetails() {
     displayOrderItems(order);
     displayOrderTotals(order);
 }
-
-// SETUP EVENT LISTENERS
-// Description:   Setup event listeners for the order details page
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Adds event listeners to form elements
 function setupEventListeners() {
-    // Update status button
     const updateStatusBtn = document.getElementById('update-status-btn');
     if (updateStatusBtn) {
         updateStatusBtn.addEventListener('click', updateOrderStatus);
     }
-    
-    // Back to orders button
     const backBtn = document.getElementById('back-to-orders-btn');
     if (backBtn) {
         backBtn.addEventListener('click', function() {
-            window.location.href = '/admin/orders.html';
+            window.location.href = '/admin/pages/orders.html';
         });
     }
-}
-
-// Event listeners
+}       
 document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
     loadAndDisplayOrderDetails();

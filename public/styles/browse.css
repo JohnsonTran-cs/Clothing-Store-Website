@@ -29,6 +29,10 @@ body {
     width: 220px;
     box-sizing: border-box;
     box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    height: auto;
+    min-height: fit-content;
+    overflow: visible;
+    position: relative;
 }
 .browse-sidebar-inner {
     display: flex;
@@ -51,73 +55,45 @@ body {
 }
 .filter-group {
     width: 100%;
-}
-.filter-btn {
-    width: 100%;
-    background: #f8f5f1;
-    border: 2px solid #1a2a40;
-    border-radius: 1.5rem;
-    color: #1a2a40;
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 0.6rem 0.8rem;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-    box-sizing: border-box;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    min-width: 0;
-    gap: 0.3rem;
+    margin-bottom: 5px;
+    overflow: visible;
+    position: relative;
 }
 
-.filter-btn > span:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
-    min-width: 0;
-}
-.filter-btn.active, .filter-btn:focus {
-    background: rgb(122, 92, 68);
-    color: #fff;
-    border-color: rgb(122, 92, 68);
-}
 
-/* Hover state for filter buttons that are not actively applied */
-.filter-btn:not(.active):not(.has-active-filters):hover {
-    background: rgb(17, 28, 40);
-    color: #fff;
-    border-color: rgb(17, 28, 40);
-}
-.chevron {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease;
-}
 .filter-options {
     display: none;
-    margin-top: 0.8rem;
+    margin-top: 0;
     margin-left: 0;
     margin-right: 0;
-    padding: 0.8rem 0.5rem;
+    padding: 0;
     border: 2px solid rgb(17, 28, 40);
     background: rgb(250, 247, 239);
     border-radius: 0.5rem;
     box-sizing: border-box;
     overflow: hidden;
     width: 100%;
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+    margin: 0 20px;
+    background-color: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 0.5rem;
+    position: relative;
+    z-index: 10;
+    width: calc(100% - 40px);
+    margin-bottom: 0;
+    height: 0;
 }
 .filter-group.open .filter-options {
     display: block;
+    max-height: 200px;
+    opacity: 1;
+    margin-bottom: 0.5rem;
+    margin-top: 0.8rem;
+    padding: 0.8rem 0.5rem;
+    height: auto;
 }
 
 .filter-option {
@@ -127,8 +103,8 @@ body {
     cursor: pointer;
     font-size: 0.9rem;
     color: #1a2a40;
-    padding: 0.5rem 0.6rem;
-    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.4rem;
     transition: all 0.15s ease;
     border: 1px solid transparent;
     box-sizing: border-box;
@@ -136,29 +112,21 @@ body {
     word-wrap: break-word;
     hyphens: auto;
     min-width: 0;
-}
-
-.filter-option:hover {
+    margin: 2px 0;
     background: rgb(250, 247, 239);
-    color: #223366;
-    border-color: rgb(122, 92, 68);
-    transform: translateX(2px);
 }
 
 .filter-option input[type="checkbox"] {
-    margin-right: 0.8rem;
-    width: 18px;
-    height: 18px;
-    accent-color: rgb(122, 92, 68);
-    cursor: pointer;
-    transition: transform 0.1s ease;
+    display: none;
 }
 
-.filter-option input[type="checkbox"]:checked {
-    transform: scale(1.1);
+.filter-option:hover {
+    background: rgb(17, 28, 40);
+    color: white;
+    border-color: rgb(17, 28, 40);
 }
 
-.filter-option:has(input:checked) {
+.filter-option.selected {
     background: rgba(122, 92, 68, 0.1);
     border-color: rgb(122, 92, 68);
     color: rgb(122, 92, 68);
@@ -173,8 +141,8 @@ body {
     cursor: pointer;
     font-size: 0.9rem;
     color: #1a2a40;
-    padding: 0.6rem;
-    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.4rem;
     transition: all 0.15s ease;
     border: 1px solid transparent;
     box-sizing: border-box;
@@ -182,30 +150,20 @@ body {
     word-wrap: break-word;
     hyphens: auto;
     min-width: 0;
-}
-
-.promotion-option:hover {
     background: rgb(250, 247, 239);
-    border-color: rgb(122, 92, 68);
-    transform: translateX(2px);
 }
 
 .promotion-option input[type="checkbox"] {
-    margin-right: 0.8rem;
-    width: 18px;
-    height: 18px;
-    accent-color: rgb(122, 92, 68);
-    cursor: pointer;
-    transition: transform 0.1s ease;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
+    display: none;
 }
 
-.promotion-option input[type="checkbox"]:checked {
-    transform: scale(1.1);
+.promotion-option:hover {
+    background: rgb(17, 28, 40);
+    color: white;
+    border-color: rgb(17, 28, 40);
 }
 
-.promotion-option:has(input:checked) {
+.promotion-option.selected {
     background: rgba(122, 92, 68, 0.1);
     border-color: rgb(122, 92, 68);
     color: rgb(122, 92, 68);
@@ -219,6 +177,7 @@ body {
     overflow: hidden;
     word-wrap: break-word;
     hyphens: auto;
+    width: 100%;
 }
 
 .promotion-name {
@@ -240,38 +199,16 @@ body {
     white-space: nowrap;
 }
 
-.promotion-option:has(input:checked) .promotion-name {
+.promotion-option.selected .promotion-name {
     color: rgb(122, 92, 68);
     font-weight: 600;
 }
 
-.promotion-option:has(input:checked) .promotion-details {
+.promotion-option.selected .promotion-details {
     color: rgba(122, 92, 68, 0.8);
 }
 
-.clear-filters-btn {
-    background: #f8f5f1;
-    border: 2px solid #1a2a40;
-    border-radius: 1.5rem;
-    color: #1a2a40;
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 0.7rem 1.2rem;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 1rem;
-    transition: background 0.15s, color 0.15s;
-}
 
-.clear-filters-btn:hover {
-    background: #1a2a40;
-    color: #fff;
-}
-
-.clear-filters-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
 
 /* Color swatch for color filter */
 .color-swatch {
@@ -303,18 +240,7 @@ body {
     border-color: rgb(122, 92, 68);
 }
 
-.filter-btn.has-active-filters .chevron {
-    transform: rotate(90deg);
-}
 
-.filter-group.open .filter-btn .chevron {
-    transform: rotate(90deg);
-}
-
-/* Smooth transitions for chevron rotation */
-.filter-btn .chevron {
-    transition: transform 0.2s ease;
-}
 
 .browse-main {
     flex: 1;
@@ -332,10 +258,10 @@ body {
 }
 
 .sort-btn {
-    background: #1a2a40;
-    color: #fff;
-    border: 2px solid #1a2a40;
-    border-radius: 1.5rem;
+    background: rgb(250, 247, 239);
+    color: rgb(17, 28, 40);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 50px;
     font-size: 1.1rem;
     font-weight: 700;
     padding: 0.7rem 2.2rem;
@@ -347,9 +273,7 @@ body {
     transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.sort-btn .chevron {
-    transition: transform 0.2s ease;
-}
+
 
 .sort-btn:hover {
     background: rgb(17, 28, 40);
@@ -365,8 +289,9 @@ body {
 }
 
 .sort-btn.active {
-    background: #223366;
-    border-color: #223366;
+    background: rgb(17, 28, 40);
+    color: #fff;
+    border-color: rgb(17, 28, 40);
 }
 
 .sort-btn.transparent {
@@ -398,10 +323,7 @@ body {
     display: block;
 }
 
-/* Rotate sort button chevron when dropdown is open */
-.sort-container.open .sort-btn .chevron {
-    transform: rotate(90deg);
-}
+
 
 .sort-option {
     display: flex;
@@ -423,29 +345,7 @@ body {
     color: #fff;
 }
 
-.sort-icon {
-    font-size: 0.9rem;
-    opacity: 0.8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
-.sort-chevron {
-    width: 16px;
-    height: 16px;
-    opacity: 0.8;
-    transition: opacity 0.15s ease;
-}
-
-.sort-option:hover .sort-chevron {
-    opacity: 1;
-}
-
-.sort-option.selected .sort-chevron {
-    opacity: 1;
-    filter: brightness(0) invert(1);
-}
 
 .sort-divider {
     height: 1px;
@@ -527,18 +427,23 @@ body {
 .item-img {
     width: 100%;
     max-width: 180px;
-    max-height: 120px;
+    aspect-ratio: 1 / 1;
     object-fit: contain;
     margin-bottom: 1.1rem;
 }
 .item-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-    color: #1a2a40;
-    text-align: left;
-    width: 100%;
-    transition: color 0.15s;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111;
+    margin: 0.5rem 0 0.3rem 0;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    max-height: 2.6em; /* 2 lines * 1.3 line-height */
 }
 
 .item-card:hover .item-title {
@@ -577,33 +482,217 @@ body {
     color: #fff;
 }
 .item-category {
-    font-size: 0.95rem;
-    color: #888;
-    width: 100%;
-    text-align: left;
-    transition: color 0.15s;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.2rem;
+    transition: color 0.2s;
 }
 
 .item-card:hover .item-category {
-    color: #fff;
+    color: #333;
 }
 
-@media (max-width: 900px) {
-    .browse-content {
-        flex-direction: column;
-        gap: 1.5rem;
-        padding: 0 0.5rem 3rem 0.5rem;
-    }
-    .sidebar {
-        max-width: 100vw;
-        min-width: 0;
-        width: 100%;
-        margin-bottom: 1.5rem;
-    }
-    .browse-main {
-        width: 100%;
-    }
-    .item-grid {
-        gap: 1.2rem;
-    }
+.promotion-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    background: rgb(122, 92, 68);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.promotion-icon img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* Price styling classes */
+.price-original {
+    text-decoration: line-through;
+    color: #666;
+}
+
+.price-sale {
+    color: #e44;
+    margin-left: 8px;
+}
+
+.item-price-original {
+    text-decoration: line-through;
+    color: #666;
+}
+
+.item-price-sale {
+    color: #e44;
+    margin-left: 8px;
+}
+
+/* Message containers */
+.message-container {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+}
+
+.message-container.no-items {
+    color: #666;
+}
+
+.message-container.error {
+    color: #e44;
+}
+
+.message-container.loading {
+    color: #666;
+}
+
+/* Make cards clickable */
+.item-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Image fallback */
+.item-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+
+
+/* Filter animations and styling */
+
+
+.filter-options.expanded {
+    max-height: 200px;
+    opacity: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+
+
+
+
+.filter-options label {
+    display: block;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin: 0;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: rgb(250, 247, 239);
+}
+
+.filter-options label:last-child {
+    border-bottom: none;
+}
+
+.filter-options label:hover {
+    background-color: rgb(17, 28, 40);
+    color: white;
+}
+
+.filter-options label.hidden {
+    display: none;
+}
+
+.filter-btn {
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    background: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 50px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font-weight: 500;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 5px;
+    color: rgb(17, 28, 40);
+}
+
+.filter-btn:hover {
+    background-color: rgb(17, 28, 40);
+    border-color: rgb(17, 28, 40);
+    color: white;
+}
+
+.filter-btn.active {
+    background-color: rgb(122, 92, 68);
+    border-color: rgb(122, 92, 68);
+    color: white;
+}
+
+.clear-filters-btn {
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    background: rgb(250, 247, 239);
+    border: 2px solid rgb(17, 28, 40);
+    border-radius: 50px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font-weight: 500;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 5;
+    margin-top: 20px;
+    color: rgb(17, 28, 40);
+}
+
+.clear-filters-btn:hover {
+    background-color: rgb(17, 28, 40);
+    border-color: rgb(17, 28, 40);
+    color: white;
+}
+
+
+
+
+
+/* Scrollbar styling for filter options */
+.filter-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-options::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.filter-options::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.filter-options::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Ensure dropdowns are visible and scrollable */
+.filter-options[style*="max-height: 200px"] {
+    display: block !important;
+    visibility: visible !important;
+    overflow-y: auto !important;
 }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Browse</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/sidebar.css">
+    <link rel="stylesheet" href="/styles/browse.css">
+
+</head>
+
+<body>
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+
+    <div class="browse-content">
+
+        <!--Sidebar-->
+        <aside class="sidebar">
+            <div class="browse-sidebar">
+                <div class="browse-sidebar-inner">
+                    <h3 class="sidebar-title">FILTERS</h3>
+
+                    <ul class="filter-list">
+                        <!-- Size Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="size">
+                                <span>Size</span>
+                            </button>
+                            <div class="filter-options" id="size-options">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </li>
+
+                        <!-- Price Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="price">
+                                <span>Price</span>
+                            </button>
+                            <div class="filter-options" id="price-options">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </li>
+
+                        <!-- Available Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="available">
+                                <span>Available</span>
+                            </button>
+                            <div class="filter-options" id="available-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" value="in-stock"> In Stock
+                                </label>
+                            </div>
+                        </li>
+
+                        <!-- Category Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="category">
+                                <span>Category</span>
+                            </button>
+                            <div class="filter-options" id="category-options">
+                                <!-- See JavaScript for options -->
+                            </div>
+                        </li>
+
+                        <!-- Brand Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="brand">
+                                <span>Brand</span>
+                            </button>
+                            <div class="filter-options" id="brand-options">
+                                <!-- See JavaScript for options -->
+                            </div>
+                        </li>
+
+                        <!-- Color Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="color">
+                                <span>Color</span>
+                            </button>
+                            <div class="filter-options" id="color-options">
+                                <!-- See JavaScript for options -->
+                            </div>
+                        </li>
+
+                        <!-- Promotions Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="promotions">
+                                <span>Promotions</span>
+                            </button>
+                            <div class="filter-options" id="promotions-options">
+                                <!-- See JavaScript for options -->
+                            </div>
+                        </li>
+                        
+                        <!-- Demographics Filter -->
+                        <li class="filter-group">
+                            <button class="filter-btn" data-filter="demographic">
+                                <span>Demographics</span>
+                            </button>
+                            <div class="filter-options" id="demographic-options">
+                                <!-- See JavaScript for options -->
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Clear Filters Button -->
+                    <button class="clear-filters-btn" id="clear-filters">Clear All Filters</button>
+                </div>
+            </div>
+        </aside>
+
+        <!--Main Grid-->
+        <main class="browse-main">
+            <div class="browse-header">
+                <div class="sort-container">
+                    <button class="sort-btn" id="sort-btn">
+                        <span>SORT</span>
+                    </button>
+                    <div class="sort-dropdown" id="sort-dropdown">
+                        <div class="sort-option" data-sort="price-asc">
+                            <span>Price: Low to High</span>
+                        </div>
+                        <div class="sort-option" data-sort="price-desc">
+                            <span>Price: High to Low</span>
+                        </div>
+                        <div class="sort-divider"></div>
+                        <div class="sort-option" data-sort="name-asc">
+                            <span>Name: A to Z</span>
+                        </div>
+                        <div class="sort-option" data-sort="name-desc">
+                            <span>Name: Z to A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item-grid" id="item-grid">
+                <!-- See JavaScript for items -->
+            </div>
+        </main>
+    </div>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!-- Item Card Templates -->
+
+    <!-- Normal Item Card Template -->
+    <template id="item-card-normal">
+        <div class="item-card">
+            <img class="item-img" src="" alt="Product Image">
+            <div class="item-title"></div>
+            <div class="item-prices">
+                <span class="item-price-new"></span>
+            </div>
+            <div class="item-brand"></div>
+            <div class="item-category"></div>
+        </div>
+    </template>
+
+    <!-- Promotion Item Card Template -->
+    <template id="item-card-promotion">
+        <div class="item-card">
+            <img class="item-img" src="" alt="Product Image">
+            <div class="promotion-icon">
+                <img src="/assets/icons/promotion.svg" alt="Promotion">
+            </div>
+            <div class="item-title"></div>
+            <div class="item-prices">
+                <span class="item-price-original"></span>
+                <span class="item-price-sale"></span>
+            </div>
+            <div class="item-brand"></div>
+            <div class="item-category"></div>
+        </div>
+    </template>
+
+    <!-- Message Templates -->
+    <template id="no-items-message">
+        <div class="message-container no-items">
+            <p>No items found.</p>
+        </div>
+    </template>
+
+    <template id="error-message">
+        <div class="message-container error">
+            <p>Failed to load items.</p>
+        </div>
+    </template>
+
+    <template id="loading-message">
+        <div class="message-container loading">
+            <p>Loading items...</p>
+        </div>
+    </template>
+
+    <!-- Filter Dropdown Template -->
+    <template id="filter-dropdown-template">
+        <li class="filter-group">
+            <button class="filter-btn" data-filter="">
+                <span></span>
+                <img src="/assets/icons/chevron-arrow-right.png" alt="Expand" class="chevron">
+            </button>
+            <div class="filter-options" id="">
+                <!-- See JavaScript for options -->
+            </div>
+        </li>
+    </template>
+
+
+
+    <!--Scripts-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/filter.js"></script>
+    <script src="/customer/scripts/catalog.js"></script>
+    <script src="/customer/scripts/template-utils.js"></script>
+    <script src="/customer/scripts/browse.js"></script>
+
+</body>
+
+</html>

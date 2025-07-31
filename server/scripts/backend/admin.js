@@ -9,7 +9,6 @@ class Admin {
         this.promotionsPath = path.join(__dirname, '../../data/promotions/promotions.json');
     }
     
-    // Generate sequential SKU
     generateSKU() {
         try {
             const items = JSON.parse(fs.readFileSync(this.itemsPath, 'utf8'));
@@ -20,7 +19,6 @@ class Admin {
         }
     }
 
-    // Generate sequential Promotion ID
     generatePromotionId() {
         try {
             const promotions = JSON.parse(fs.readFileSync(this.promotionsPath, 'utf8'));
@@ -31,10 +29,8 @@ class Admin {
         }
     }
 
-    // Create a new item
     async createItem(formData) {
         try {
-            // Parse JSON strings if they exist, or use the data as-is if it's already an object
             const cleanItemData = { ...formData };
             
             if (formData.Images) {
@@ -65,10 +61,9 @@ class Admin {
                 cleanItemData.SizesQuantity = {};
             }
 
-            // Generate SKU and add it to the data
+                
             cleanItemData.SKU = this.generateSKU();
 
-            // Create Item instance with individual parameters
             const item = new Item(
                 cleanItemData.SKU,
                 cleanItemData.ProductName,
@@ -82,7 +77,6 @@ class Admin {
                 cleanItemData.Color
             );
 
-            // Validate the item data
             const validation = item.isValid();
             if (!validation.valid) {
                 return {
@@ -91,10 +85,8 @@ class Admin {
                 };
             }
 
-            // Convert item to JSON format
             const itemJSON = item.toJSON();
 
-            // Read existing items
             let items = [];
             try {
                 const fileContent = fs.readFileSync(this.itemsPath, 'utf8');
@@ -103,10 +95,8 @@ class Admin {
                 items = [];
             }
 
-            // Add new item to array
             items.push(itemJSON);
 
-            // Write back to file
             fs.writeFileSync(this.itemsPath, JSON.stringify(items, null, 2));
 
             return {
@@ -123,14 +113,11 @@ class Admin {
         }
     }
 
-    // Create a new promotion
     async createPromotion(formData) {
         try {
-            // Generate Promotion ID and add it to the data
             const cleanPromotionData = { ...formData };
             cleanPromotionData.promotionId = this.generatePromotionId();
 
-            // Create Promotion instance with individual parameters
             const promotion = new Promotion(
                 cleanPromotionData.promotionId,
                 cleanPromotionData.name,
@@ -143,7 +130,6 @@ class Admin {
                 cleanPromotionData.target
             );
 
-            // Validate the promotion data
             const validation = promotion.isValid();
             if (!validation.valid) {
                 return {
@@ -152,10 +138,8 @@ class Admin {
                 };
             }
 
-            // Convert promotion to JSON format
             const promotionJSON = promotion.toJSON();
 
-            // Read existing promotions
             let promotions = [];
             try {
                 const fileContent = fs.readFileSync(this.promotionsPath, 'utf8');
@@ -164,10 +148,8 @@ class Admin {
                 promotions = [];
             }
 
-            // Add new promotion to array
             promotions.push(promotionJSON);
 
-            // Write back to file
             fs.writeFileSync(this.promotionsPath, JSON.stringify(promotions, null, 2));
 
             return {
@@ -184,7 +166,6 @@ class Admin {
         }
     }
 
-    // Read item by SKU
     readItem(sku) {
         try {
             const fileContent = fs.readFileSync(this.itemsPath, 'utf8');
@@ -210,7 +191,6 @@ class Admin {
         }
     }
 
-    // Read promotion by ID
     readPromotion(promotionId) {
         try {
             const fileContent = fs.readFileSync(this.promotionsPath, 'utf8');
@@ -236,7 +216,6 @@ class Admin {
         }
     }
 
-    // Update item
     async updateItem(sku, updateData) {
         try {
             const fileContent = fs.readFileSync(this.itemsPath, 'utf8');
@@ -250,10 +229,8 @@ class Admin {
                 };
             }
 
-            // Merge existing data with update data
             const updatedItemData = { ...items[itemIndex], ...updateData };
             
-            // Create new Item instance with updated data
             const updatedItem = new Item(
                 updatedItemData.SKU,
                 updatedItemData.ProductName,
@@ -267,7 +244,6 @@ class Admin {
                 updatedItemData.Color
             );
             
-            // Validate the updated item
             const validation = updatedItem.isValid();
             if (!validation.valid) {
                 return {
@@ -276,10 +252,8 @@ class Admin {
                 };
             }
 
-            // Update the item in the array
             items[itemIndex] = updatedItem.toJSON();
             
-            // Write back to file
             fs.writeFileSync(this.itemsPath, JSON.stringify(items, null, 2));
 
             return {
@@ -296,7 +270,6 @@ class Admin {
         }
     }
 
-    // Update promotion
     async updatePromotion(promotionId, updateData) {
         try {
             const fileContent = fs.readFileSync(this.promotionsPath, 'utf8');
@@ -310,10 +283,8 @@ class Admin {
                 };
             }
 
-            // Merge existing data with update data
             const updatedPromotionData = { ...promotions[promotionIndex], ...updateData };
             
-            // Create new Promotion instance with updated data
             const updatedPromotion = new Promotion(
                 updatedPromotionData.promotionId,
                 updatedPromotionData.name,
@@ -326,7 +297,6 @@ class Admin {
                 updatedPromotionData.target
             );
             
-            // Validate the updated promotion
             const validation = updatedPromotion.isValid();
             if (!validation.valid) {
                 return {
@@ -335,10 +305,8 @@ class Admin {
                 };
             }
 
-            // Update the promotion in the array
             promotions[promotionIndex] = updatedPromotion.toJSON();
             
-            // Write back to file
             fs.writeFileSync(this.promotionsPath, JSON.stringify(promotions, null, 2));
 
             return {
@@ -355,7 +323,6 @@ class Admin {
         }
     }
 
-    // Delete item
     deleteItem(sku) {
         try {
             const fileContent = fs.readFileSync(this.itemsPath, 'utf8');
@@ -369,10 +336,8 @@ class Admin {
                 };
             }
 
-            // Remove item from array
             items.splice(itemIndex, 1);
             
-            // Write back to file
             fs.writeFileSync(this.itemsPath, JSON.stringify(items, null, 2));
 
             return {
@@ -388,7 +353,6 @@ class Admin {
         }
     }
 
-    // Delete promotion
     deletePromotion(promotionId) {
         try {
             const fileContent = fs.readFileSync(this.promotionsPath, 'utf8');
@@ -402,10 +366,8 @@ class Admin {
                 };
             }
 
-            // Remove promotion from array
             promotions.splice(promotionIndex, 1);
             
-            // Write back to file
             fs.writeFileSync(this.promotionsPath, JSON.stringify(promotions, null, 2));
 
             return {

@@ -6,10 +6,6 @@ const form = document.getElementById('new-item-form');
 const colorInput = document.getElementById('item-color');
 const colorPreview = document.getElementById('color-preview');
 
-// Collect form data
-// Description: Collects all form data
-// Inputs: None
-// Outputs: Form data object
 function getFormData() {
     const title = document.getElementById('item-title').value.trim();
     const brand = document.getElementById('item-brand').value;
@@ -22,7 +18,6 @@ function getFormData() {
     const qtyInputs = document.querySelectorAll('.qty-input');
     const images = [];
 
-    // Only sizes and quantities that are filled out
     for (let i = 0; i < sizeInputs.length; i++) {
         const size = sizeInputs[i].value.trim();
         const qty = parseInt(qtyInputs[i].value);
@@ -31,7 +26,6 @@ function getFormData() {
         }
     }
 
-    // Only images that are filled out
     const imageInputs = document.querySelectorAll('.image-file-input');
     for (let i = 0; i < imageInputs.length; i++) {
         const file = imageInputs[i].files[0];
@@ -53,10 +47,6 @@ function getFormData() {
     };
 }
 
-// Load edit data
-// Description: Loads the item data from the server API
-// Inputs: SKU
-// Outputs: Item data
 function loadEditData(editSku) {
     fetch(`/api/items/${editSku}`)
         .then(res => {
@@ -73,7 +63,6 @@ function loadEditData(editSku) {
                 console.log('Item loaded from server:', itemData);
                 fillFormFields(itemData);
                 
-                // Update page title and form header for edit mode
                 updateFormForEditMode();
             } else {
                 throw new Error('Item not found');
@@ -85,16 +74,12 @@ function loadEditData(editSku) {
         });
 }
 
-// Fill in form fields
-// Description: Populates the form fields with the item data
-// Inputs: Item data
-// Outputs: Populated form fields
 function fillFormFields(formData) {
-    document.getElementById('item-title').value = formData.ProductName || '';           // Product name
-    document.getElementById('item-brand').value = formData.Brand || '';                 // Brand
-    document.getElementById('item-category').value = formData.Category || '';           // Category
-    document.getElementById('item-price').value = formData.Price || '';                 // Price
-    document.getElementById('item-description').value = formData.Description || '';     // Description
+    document.getElementById('item-title').value = formData.ProductName || '';
+    document.getElementById('item-brand').value = formData.Brand || '';
+    document.getElementById('item-category').value = formData.Category || '';
+    document.getElementById('item-price').value = formData.Price || '';
+    document.getElementById('item-description').value = formData.Description || '';
 
     if (formData.Demographic) {
         const demographicSelect = document.getElementById('item-demographic');
@@ -125,10 +110,6 @@ function fillFormFields(formData) {
 
 
 
-// Submit form
-// Description: Submits the form
-// Inputs: Event
-// Outputs: None
 async function submitForm(event) {
     event.preventDefault();
     console.log('Form submission started!');
@@ -137,7 +118,6 @@ async function submitForm(event) {
         const formData = getFormData();
         console.log('Form data collected:', formData);
 
-        // Validate form data
         if (!formData.ProductName) {
             throw new Error('Product name is required');
         }
@@ -162,12 +142,10 @@ async function submitForm(event) {
 
         console.log('Sending form data to server...');
 
-        // Determine if this is a create or update operation
         const isUpdate = isEditMode && originalSku;
         const url = isUpdate ? `/api/items/${originalSku}` : '/api/items';
         const method = isUpdate ? 'PUT' : 'POST';
 
-        // Send JSON data to server (See server.js file)
         const response = await fetch(url, {
             method: method,
             headers: {
@@ -176,10 +154,8 @@ async function submitForm(event) {
             body: JSON.stringify(formData)
         });
 
-        // Get response from server
         const result = await response.json();
 
-        // Check if the operation was successful
         if (result.success) {
             alert(result.message);
             window.location.href = '/admin/pages/catalog.html';
@@ -194,10 +170,6 @@ async function submitForm(event) {
     }
 }
 
-// Update form for edit mode
-// Description: Updates the form title and button text for edit mode
-// Inputs: None
-// Outputs: None
 function updateFormForEditMode() {
     const formTitle = document.getElementById('form-title');
     const submitButton = document.getElementById('submit-button');
@@ -211,10 +183,6 @@ function updateFormForEditMode() {
     }
 }
 
-// Update color preview
-// Description: Updates the color preview box with the selected color
-// Inputs: colorValue (string) - The CSS color value to display
-// Outputs: None
 function updateColorPreview(colorValue) {
     if (!colorPreview) return;
 
@@ -226,10 +194,6 @@ function updateColorPreview(colorValue) {
     }
 }
 
-// Setup color dropdown
-// Description: Sets up the color dropdown
-// Inputs: None
-// Outputs: None
 function setupColorDropdown() {
     if (!colorInput || !colorPreview) return;
 
@@ -238,12 +202,7 @@ function setupColorDropdown() {
     });
 }
 
-// Setup form
-// Description: Sets up the form by listening for the submit event
-// Inputs: None
-// Outputs: None
 function setupForm() {
-    // Check if form exists
     if (!form) {
         console.error('No form found');
         return;
@@ -253,10 +212,6 @@ function setupForm() {
     console.log("Listening for submit");
 }
 
-// Check edit mode
-// Description: Checks if the edit mode is enabled. If it is, it loads the item data from the JSON file.
-// Inputs: None
-// Outputs: None
 function checkEditMode() {
     const urlParams = new URLSearchParams(window.location.search);
     const editSku = urlParams.get('edit');
@@ -268,11 +223,7 @@ function checkEditMode() {
         console.log('Edit mode: Disabled');
     }
 }
-
-// DOMContentLoaded
-// Description: Sets up the view item form
-// Inputs: None
-// Outputs: None
+                
 document.addEventListener('DOMContentLoaded', function () {
     console.log('Setting up the view item form...');
 

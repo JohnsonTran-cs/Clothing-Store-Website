@@ -12,7 +12,6 @@ class Customer {
 
     async createAccount(formData) {
         try {
-            // Create Account instance
             const account = new Account(
                 formData.firstName,
                 formData.lastName,
@@ -20,7 +19,6 @@ class Customer {
                 formData.password
             );
 
-            // Validate the account data
             const validation = account.isValid();
             if (!validation.valid) {
                 return {
@@ -29,7 +27,6 @@ class Customer {
                 };
             }
 
-            // Check if email already exists
             const existingAccounts = this.readAllAccounts();
             const emailExists = existingAccounts.some(acc => acc.email === formData.email);
             if (emailExists) {
@@ -39,19 +36,14 @@ class Customer {
                 };
             }
 
-            // Convert account to JSON format
             const accountJSON = account.toJSON();
 
-            // Add messageIds field to new account
             accountJSON.messageIds = [];
 
-            // Add new account to array
             existingAccounts.push(accountJSON);
 
-            // Write back to file
             fs.writeFileSync(this.accountsPath, JSON.stringify(existingAccounts, null, 2));
 
-            // Create welcome message for new account using the Messages class
             const Messages = require('./messages.js');
             const messages = new Messages();
             
@@ -68,11 +60,8 @@ class Customer {
                 status: 'sent'
             };
 
-            // Add welcome message using the Messages class
             const messageResult = messages.addMessage(welcomeMessageData);
             if (messageResult.success) {
-                // The message is automatically added to the user's messageIds array
-                // No need to manually add it here
             }
 
             return {
@@ -93,7 +82,6 @@ class Customer {
         try {
             const { email, password } = credentials;
 
-            // Validate input
             if (!email || !password) {
                 return {
                     success: false,
@@ -101,10 +89,8 @@ class Customer {
                 };
             }
 
-            // Read all accounts
             const accounts = this.readAllAccounts();
 
-            // Find account with matching email
             const account = accounts.find(acc => acc.email === email);
 
             if (!account) {
@@ -114,7 +100,6 @@ class Customer {
                 };
             }
 
-            // Check password
             if (account.password !== password) {
                 return {
                     success: false,
@@ -122,7 +107,6 @@ class Customer {
                 };
             }
 
-            // Return account data (without password for security)
             const accountData = { ...account };
             delete accountData.password;
 
@@ -141,15 +125,12 @@ class Customer {
     }
 
     async logout() {
-        // In a real application, this might handle session cleanup
-        // For now, we'll just return a success message
         return {
             success: true,
             message: 'Logout successful'
         };
     }
 
-    // Add item to cart using ShoppingCart
     async addToCart(userEmail, itemData) {
         try {
             const accounts = this.readAllAccounts();
@@ -157,7 +138,6 @@ class Customer {
             if (accountIndex === -1) {
                 return { success: false, error: "User not found" };
             }
-            // Use ShoppingCart class
             const cart = new ShoppingCart(accounts[accountIndex].cart || []);
             cart.addItem(itemData);
             accounts[accountIndex].cart = cart.getItems();
@@ -168,7 +148,6 @@ class Customer {
         }
     }
 
-    // Remove item from cart using ShoppingCart
     async removeFromCart(userEmail, SKU, size) {
         try {
             const accounts = this.readAllAccounts();
@@ -186,7 +165,6 @@ class Customer {
         }
     }
 
-    // Get all items in cart using ShoppingCart
     async getCart(userEmail) {
         try {
             const accounts = this.readAllAccounts();
@@ -201,7 +179,6 @@ class Customer {
         }
     }
 
-    // Get total cost of cart using ShoppingCart
     async getCartTotal(userEmail) {
         try {
             const accounts = this.readAllAccounts();
@@ -216,7 +193,6 @@ class Customer {
         }
     }
 
-    // Update account information
     async updateAccount(email, updateData) {
         try {
             const accounts = this.readAllAccounts();
@@ -224,7 +200,6 @@ class Customer {
             if (idx === -1) {
                 return { success: false, error: 'User not found' };
             }
-            // Merge updateData into the existing account (do not allow email change)
             const updatedAccount = { ...accounts[idx], ...updateData, email: accounts[idx].email };
             accounts[idx] = updatedAccount;
             fs.writeFileSync(this.accountsPath, JSON.stringify(accounts, null, 2));
@@ -236,7 +211,6 @@ class Customer {
         }
     }
 
-    // Add order number to user's orders array and clear cart
     addOrderToUser(userEmail, orderId) {
         const accounts = this.readAllAccounts();
         const idx = accounts.findIndex(acc => acc.email === userEmail);
@@ -244,11 +218,15 @@ class Customer {
         if (!Array.isArray(accounts[idx].orders)) accounts[idx].orders = [];
         accounts[idx].orders.push(orderId);
         
-        // Get order details for the confirmation message
+        const cart = new ShoppingCart(accounts[idx].cart || []);
+        cart.clearCart();
+        accounts[idx].cart = cart.getItems();
+        
+        fs.writeFileSync(this.accountsPath, JSON.stringify(accounts, null, 2));
+        
         const orderHistory = new OrderHistory();
         const orderDetails = orderHistory.getOrderById(orderId);
         
-        // Create order confirmation message using the Messages class
         const Messages = require('./messages.js');
         const messages = new Messages();
         
@@ -265,9 +243,7 @@ class Customer {
             status: 'sent'
         };
 
-        // Add order confirmation message using the Messages class with cart clearing
         const messageResult = messages.addMessage(orderConfirmationMessageData, (userAccount) => {
-            // Clear cart after order
             userAccount.cart = [];
         });
         if (!messageResult.success) {
@@ -277,7 +253,6 @@ class Customer {
         return true;
     }
 
-    // Get payment info for a user
     getPaymentInfo(userEmail) {
         const accounts = this.readAllAccounts();
         const user = accounts.find(acc => acc.email === userEmail);
@@ -285,49 +260,41 @@ class Customer {
         return user.paymentInfo || null;
     }
 
-    // Get all orders for a user
     getUserOrders(userEmail) {
         const orderHistory = new OrderHistory();
         return orderHistory.getUserOrders(userEmail);
     }
 
-    // Get a single order by ID
     getOrderById(orderId) {
         const orderHistory = new OrderHistory();
         return orderHistory.getOrderById(orderId);
     }
 
-    // Get user messages
     getUserMessages(email) {
         const messages = new Messages();
         return messages.getUserMessages(email);
     }
 
-    // Add message to user
     addMessageToUser(email, messageData) {
         const messages = new Messages();
         return messages.addMessage(messageData);
     }
 
-    // Mark message as read
     markMessageAsRead(email, messageId) {
         const messages = new Messages();
         return messages.markMessageAsRead(email, messageId);
     }
 
-    // Mark all messages as read
     markAllMessagesAsRead(email) {
         const messages = new Messages();
         return messages.markAllMessagesAsRead(email);
     }
 
-    // Get unread message count
     getUnreadMessageCount(email) {
         const messages = new Messages();
         return messages.getUnreadMessageCount(email);
     }
 
-    // Delete message
     deleteMessage(messageId) {
         const messages = new Messages();
         return messages.deleteMessage(messageId);
@@ -344,10 +311,8 @@ class Customer {
 
     async deleteAccount(email) {
         try {
-            // Read all accounts
             const accounts = this.readAllAccounts();
             
-            // Find the account to delete
             const accountIndex = accounts.findIndex(acc => acc.email === email);
             
             if (accountIndex === -1) {
@@ -356,11 +321,9 @@ class Customer {
                     error: "Account not found"
                 };
             }
-
-            // Remove the account from the array
+                        
             accounts.splice(accountIndex, 1);
 
-            // Write back to file
             fs.writeFileSync(this.accountsPath, JSON.stringify(accounts, null, 2));
 
             return {

@@ -85,7 +85,7 @@
 }
 
 .message-link:active {
-    /* Removed dip transition */
+  
 }
 
 .message-actions {
@@ -120,7 +120,7 @@
 }
 
 .mark-read-btn:active {
-    /* Removed dip transition */
+
 }
 
 .mark-read-btn:disabled {
@@ -147,7 +147,7 @@
 }
 
 .view-btn:active {
-    /* Removed dip transition */
+    
 }
 
 .button-row {
@@ -173,25 +173,3 @@
     font-size: 1.1rem;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-    .message-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .message-date {
-        margin-left: 0;
-        margin-top: 0.5rem;
-        text-align: left;
-    }
-    
-    .message-title {
-        font-size: 1.3rem;
-    }
-    
-    .message-item {
-        padding: 1rem;
-        margin-bottom: 1rem;
-    }
-} 
