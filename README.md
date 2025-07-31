@@ -1,7 +1,5 @@
 # The Clothing Store 🛍️
 
-![The Clothing Store Logo](/public/assets/imgs/TheClothingStoreLogo.png)
-
 A modern e-commerce website built with Node.js, Express, and vanilla JavaScript. Features a complete online shopping experience with customer browsing, shopping cart, checkout process, and admin panel for inventory and order management.
 
 Context diagram implementation found in /server
