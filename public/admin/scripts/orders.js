@@ -1,25 +1,14 @@
-// Global variables
-let currentSort = { column: 'OrderID', asc: true };                       // Current sort configuration
+let currentSort = { column: 'OrderID', asc: true };
 
-// Column keys in the order of the table
 const columnKeys = [
     'OrderID', 'CustomerEmail', 'DatePlaced', 'TimePlaced', 'NumberOfItems', 'ProductsPrice', 'ShippingPrice', 'Tax', 'TotalPrice', 'Status'
 ];
 
-// LOAD ALL ORDERS
-// Description:   Load all orders from orders.json
-// Inputs:        None
-// Outputs:       Promise with orders array
-// Side effects:  None
 async function loadAllOrders() {
     try {
         const response = await fetch('/api/orders');
-        const orders = await response.json();
-        
-        // Ensure orders is an array
         const ordersArray = Array.isArray(orders) ? orders : [];
         
-        // Sort orders by date (newest first)
         ordersArray.sort((a, b) => {
             const dateA = new Date(a.DatePlaced + ' ' + a.TimePlaced);
             const dateB = new Date(b.DatePlaced + ' ' + b.TimePlaced);
@@ -33,23 +22,16 @@ async function loadAllOrders() {
     }
 }
 
-// UPDATE ORDER STATUS
-// Description:   Update the status of an order
-// Inputs:        orderId (string) - Order ID to update, newStatus (string) - New status value
-// Outputs:       Promise with success boolean
-// Side effects:  Updates order status in the backend
 async function updateOrderStatus(orderId, newStatus) {
     try {
-        const response = await fetch('/data/orders/orders.json');
+        const response = await fetch('/api/orders');
         const orders = await response.json();
         
         const orderIndex = orders.findIndex(order => order.OrderID === orderId);
         if (orderIndex === -1) return false;
         
-        // Update the order status
         orders[orderIndex].Status = newStatus;
         
-        // Save updated orders using server endpoint
         const saveResponse = await fetch('/api/orders/update', {
             method: 'POST',
             headers: {
@@ -65,22 +47,11 @@ async function updateOrderStatus(orderId, newStatus) {
     }
 }
 
-// VIEW ORDER DETAILS
-// Description:   View detailed information about a specific order
-// Inputs:        orderId (string) - Order ID to view details for
-// Outputs:       None
-// Side effects:  Stores order ID in localStorage and redirects to order details page
 function viewOrderDetails(orderId) {
-    // Store the order ID in localStorage for the order details page
     localStorage.setItem('adminViewOrderId', orderId);
-    window.location.href = '/admin/view/view-order-details.html';
+    window.location.href = '/admin/pages/view-order-details.html';
 }
 
-// SORT ORDERS
-// Description:   Sort orders array based on current sort configuration
-// Inputs:        orders (array) - Array of order objects to sort
-// Outputs:       Sorted array of orders
-// Side effects:  None
 function sortOrders(orders) {
     return orders.slice().sort((a, b) => {
         let aVal, bVal;
@@ -114,23 +85,16 @@ function sortOrders(orders) {
     });
 }
 
-// DISPLAY ORDERS
-// Description:   Display orders in the table with filtering
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Updates the orders table body with filtered and sorted orders
 async function displayOrders() {
     let orders = await loadAllOrders();
     const tbody = document.getElementById('orders-tbody');
     const statusFilter = document.getElementById('status-filter');
     
-    // Apply status filter
     let filteredOrders = orders;
     if (statusFilter && statusFilter.value) {
         filteredOrders = orders.filter(order => order.Status === statusFilter.value);
     }
     
-    // Sort orders
     const sortedOrders = sortOrders(filteredOrders);
     
     if (!tbody) {
@@ -175,17 +139,20 @@ async function displayOrders() {
         tbody.appendChild(tr);
     });
 
-    // Add event listeners for status changes and view details
     tbody.querySelectorAll('.status-select').forEach(select => {
+        select.setAttribute('data-original-value', select.value);
+        
         select.addEventListener('change', async function () {
             const orderId = this.getAttribute('data-orderid');
             const newStatus = this.value;
+            const originalValue = this.getAttribute('data-original-value');
             
             const success = await updateOrderStatus(orderId, newStatus);
             if (!success) {
                 alert('Failed to update order status. Please try again.');
-                // Reset to previous value
-                this.value = this.getAttribute('data-original-value') || newStatus;
+                this.value = originalValue;
+            } else {
+                this.setAttribute('data-original-value', newStatus);
             }
         });
     });
@@ -198,29 +165,17 @@ async function displayOrders() {
     });
 }
 
-// SETUP TABLE SORTING
-// Description:   Setup click listeners for table headers to enable sorting
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Adds click event listeners to table headers
 function setupTableSorting() {
     const table = document.querySelector('.table');
     if (!table) return;
 
     const ths = table.querySelectorAll('thead th');
     
-    // UPDATE SORT ICONS
-    // Description:   Update sort icons in table headers
-    // Inputs:        None
-    // Outputs:       None
-    // Side effects:  Updates sort icons in table headers
     function updateSortIcons() {
         ths.forEach((th, idx) => {
-            // Remove any existing icon
             const icon = th.querySelector('.sort-chevron');
             if (icon) icon.remove();
             
-            // Add icon if this is the sorted column
             if (idx < columnKeys.length && columnKeys[idx] === currentSort.column) {
                 const img = document.createElement('img');
                 img.className = 'sort-chevron';
@@ -250,19 +205,13 @@ function setupTableSorting() {
     updateSortIcons();
 }
 
-// SETUP STATUS FILTER
-// Description:   Setup status filter dropdown functionality
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Adds change event listener to status filter
 function setupStatusFilter() {
     const statusFilter = document.getElementById('status-filter');
     if (statusFilter) {
         statusFilter.addEventListener('change', displayOrders);
     }
 }
-
-// Event listeners
+            
 document.addEventListener('DOMContentLoaded', function () {
     setupTableSorting();
     setupStatusFilter();

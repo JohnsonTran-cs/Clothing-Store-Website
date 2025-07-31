@@ -1,23 +1,14 @@
-// Global variables
-let currentSort = { column: 'LastUpdate', asc: false };                   // Current sort configuration
+let currentSort = { column: 'LastUpdate', asc: false };
 
-// Column keys in the order of the table
 const columnKeys = [
     'ID', 'Header', 'Recipient', 'Status', 'DateSent', 'DateReadReceived', 'LastUpdate'
 ];
-
-// Admin Messages Page JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
     setupTableSorting();
     loadMessages();
 });
 
-// SORT MESSAGES
-// Description:   Sort messages array based on current sort configuration
-// Inputs:        messages (array) - Array of message objects to sort
-// Outputs:       Sorted array of messages
-// Side effects:  None
 function sortMessages(messages) {
     return messages.slice().sort((a, b) => {
         let aVal, bVal;
@@ -56,12 +47,10 @@ function sortMessages(messages) {
                 bVal = b[currentSort.column];
         }
         
-        // Handle date comparison
         if (['DateSent', 'DateReadReceived', 'LastUpdate'].includes(currentSort.column)) {
             return currentSort.asc ? aVal - bVal : bVal - aVal;
         }
         
-        // Handle string comparison
         aVal = (aVal || '').toString().toLowerCase();
         bVal = (bVal || '').toString().toLowerCase();
         
@@ -71,7 +60,6 @@ function sortMessages(messages) {
     });
 }
 
-// Load all messages
 async function loadMessages() {
     try {
         const response = await fetch('/api/admin/messages');
@@ -89,7 +77,6 @@ async function loadMessages() {
     }
 }
 
-// Display messages in table
 function displayMessages(messages) {
     const tbody = document.getElementById('messages-tbody');
     if (!tbody) return;
@@ -105,7 +92,6 @@ function displayMessages(messages) {
         return;
     }
 
-    // Sort messages based on current sort configuration
     const sortedMessages = sortMessages(messages);
 
     const messagesHTML = sortedMessages.map(message => {
@@ -134,14 +120,12 @@ function displayMessages(messages) {
     tbody.innerHTML = messagesHTML;
 }
 
-// Get message status
 function getMessageStatus(message) {
     if (message.status === 'draft') {
         return 'Draft';
     } else if (message.recipient === 'all') {
         return 'Sent';
     } else {
-        // Check if any user has read this message
         if (message.readCount && message.readCount > 0) {
             return 'Read';
         } else {
@@ -150,7 +134,6 @@ function getMessageStatus(message) {
     }
 }
 
-// Get status color based on status
 function getStatusColor(status) {
     switch (status) {
         case 'Sent':
@@ -165,7 +148,6 @@ function getStatusColor(status) {
     }
 }
 
-// Get message actions based on status
 function getMessageActions(message, status) {
     if (status === 'Draft') {
         return `
@@ -179,12 +161,10 @@ function getMessageActions(message, status) {
     }
 }
 
-// Edit message
 function editMessage(messageId) {
-    window.location.href = `/admin/view/view-message.html?id=${messageId}`;
+    window.location.href = `/admin/pages/view-message.html?id=${messageId}`;
 }
 
-// Send message
 async function sendMessage(messageId) {
     try {
         const response = await fetch(`/api/admin/messages/${messageId}/send`, {
@@ -198,7 +178,7 @@ async function sendMessage(messageId) {
 
         if (result.success) {
             showNotification('Message sent successfully', 'success');
-            loadMessages(); // Refresh the table
+            loadMessages();
         } else {
             console.error('Failed to send message:', result.error);
             showNotification('Failed to send message', 'error');
@@ -209,7 +189,6 @@ async function sendMessage(messageId) {
     }
 }
 
-// Delete message
 async function deleteMessage(messageId) {
     if (!confirm('Are you sure you want to delete this message? This action cannot be undone.')) {
         return;
@@ -227,7 +206,7 @@ async function deleteMessage(messageId) {
 
         if (result.success) {
             showNotification('Message deleted successfully', 'success');
-            loadMessages(); // Refresh the table
+            loadMessages();
         } else {
             console.error('Failed to delete message:', result.error);
             showNotification('Failed to delete message', 'error');
@@ -238,9 +217,7 @@ async function deleteMessage(messageId) {
     }
 }
 
-// Show notification
 function showNotification(message, type = 'info') {
-    // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
     notification.textContent = message;
@@ -257,10 +234,8 @@ function showNotification(message, type = 'info') {
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     `;
 
-    // Add to page
     document.body.appendChild(notification);
 
-    // Remove after 3 seconds
     setTimeout(() => {
         if (notification.parentNode) {
             notification.parentNode.removeChild(notification);
@@ -268,29 +243,17 @@ function showNotification(message, type = 'info') {
     }, 3000);
 }
 
-// SETUP TABLE SORTING
-// Description:   Setup click listeners for table headers to enable sorting
-// Inputs:        None
-// Outputs:       None
-// Side effects:  Adds click event listeners to table headers
 function setupTableSorting() {
     const table = document.querySelector('.table');
     if (!table) return;
 
     const ths = table.querySelectorAll('thead th');
     
-    // UPDATE SORT ICONS
-    // Description:   Update sort icons in table headers
-    // Inputs:        None
-    // Outputs:       None
-    // Side effects:  Updates sort icons in table headers
     function updateSortIcons() {
         ths.forEach((th, idx) => {
-            // Remove any existing icon
             const icon = th.querySelector('.sort-chevron');
             if (icon) icon.remove();
-            
-            // Add icon if this is the sorted column
+
             if (idx < columnKeys.length && columnKeys[idx] === currentSort.column) {
                 const img = document.createElement('img');
                 img.className = 'sort-chevron';
@@ -313,7 +276,7 @@ function setupTableSorting() {
                 currentSort.asc = true;
             }
             updateSortIcons();
-            loadMessages(); // This will reload and re-sort the messages
+            loadMessages(); 
         });
     });
 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Account</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/account.css">
+    <link rel="stylesheet" href="/styles/sidebar.css">
+</head>
+
+<body>
+
+    <!--Menu Bar-->
+    <div id="menu-bar"></div>
+
+    <!--Account-->
+    <div class="account-container">
+        <main class="dashboard">
+            <div class="dashboard-header">
+                <h1 id="dashboard-greeting" class="dashboard-greeting"></h1>
+                <button id="logout-btn" class="logout-button">Logout</button>
+            </div>
+            
+            <div class="dashboard-grid dashboard-row">
+                <a class="dashboard-box" href="/customer/pages/account/cart.html">
+                    <img src="/assets/icons/shopping-cart-light.svg" alt="Cart Icon" class="dashboard-icon">
+                    <h2>Cart</h2>
+                    <p>View and edit your cart</p>
+                </a>
+                <a class="dashboard-box" href="/customer/pages/account/messages.html">
+                    <img id="inbox-icon" src="/assets/icons/inbox.svg" alt="Inbox Icon" class="dashboard-icon">
+                    <h2>Messages</h2>
+                    <p>Check your messages and notifications</p>
+                </a>
+                <a class="dashboard-box" href="/customer/pages/account/orders.html">
+                    <img src="/assets/icons/orders.svg" alt="Orders Icon" class="dashboard-icon">
+                    <h2>Orders</h2>
+                    <p>View your order history and status</p>
+                </a>
+                <a class="dashboard-box" href="/customer/pages/account/settings.html">
+                    <img src="/assets/icons/settings.svg" alt="Settings Icon" class="dashboard-icon">
+                    <h2>Settings</h2>
+                    <p>Manage your account settings and preferences</p>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!--Scripts-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/filter.js"></script>
+    <script src="/customer/scripts/catalog.js"></script>
+    <script src="/customer/scripts/account.js"></script>
+
+</body>
+
+</html>

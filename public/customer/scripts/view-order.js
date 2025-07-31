@@ -1,7 +1,4 @@
-// view-order.js - Fetch and display order details
-
 document.addEventListener('DOMContentLoaded', async function() {
-    // Get orderId from URL
     const urlParams = new URLSearchParams(window.location.search);
     const orderId = urlParams.get('orderId');
     if (!orderId) {
@@ -9,7 +6,6 @@ document.addEventListener('DOMContentLoaded', async function() {
         return;
     }
 
-    // Fetch order details from backend
     let order = null;
     try {
         const response = await fetch(`/api/orders/order/${encodeURIComponent(orderId)}`);
@@ -20,7 +16,6 @@ document.addEventListener('DOMContentLoaded', async function() {
         return;
     }
 
-    // Populate summary fields
     document.getElementById('order-id').textContent = order.OrderID || '';
     document.getElementById('order-date').textContent = order.DatePlaced || '';
     document.getElementById('order-time').textContent = order.TimePlaced || '';
@@ -30,13 +25,11 @@ document.addEventListener('DOMContentLoaded', async function() {
     document.getElementById('order-shipping').textContent = `$${(order.ShippingPrice || 0).toFixed(2)}`;
     document.getElementById('order-total').innerHTML = `<strong>$${(order.TotalPrice || 0).toFixed(2)}</strong>`;
 
-    // Populate address and card info
     document.getElementById('order-shipping-address').textContent = order.ShippingAddress || '';
     document.getElementById('order-billing-address').textContent = order.BillingAddress || '';
-    // Card number is not stored in order for security, so show masked or N/A
     document.getElementById('order-card-number').textContent = '**** **** **** ' + (order.PaymentLast4 || 'N/A');
 
-    // Populate items table
+            
     const itemsTbody = document.getElementById('order-items-tbody');
     if (itemsTbody) {
         itemsTbody.innerHTML = (order.ItemsOrdered || []).map(item => `
@@ -51,11 +44,10 @@ document.addEventListener('DOMContentLoaded', async function() {
         `).join('');
     }
 
-    // Back to Orders button
     const backBtn = document.getElementById('back-to-orders-btn');
     if (backBtn) {
         backBtn.addEventListener('click', function() {
-            window.location.href = '/customer/account/orders.html';
+            window.location.href = '/customer/pages/account/orders.html';
         });
     }
 }); 

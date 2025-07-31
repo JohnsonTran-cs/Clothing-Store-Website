@@ -98,12 +98,9 @@
     border: 2px solid rgb(17, 28, 40);
     border-radius: 0.5rem;
     font-size: 1.1rem;
-    line-height: 1.5;
-    background-color: rgb(250, 247, 239);
-    transition: border-color 0.3s ease;
+    background: white;
+    margin-bottom: 1rem;
     box-sizing: border-box;
-    margin: 0.5rem 0;
-    color: rgb(17, 28, 40);
 }
 
 .product-price:focus,
@@ -112,16 +109,74 @@
 .product-demographic:focus {
     outline: none;
     border-color: rgb(122, 92, 68);
+    box-shadow: 0 0 0 2px rgba(122, 92, 68, 0.2);
 }
 
 .product-price {
     font-weight: bold;
-    font-size: 1.5rem;
+    color: rgb(17, 28, 40);
 }
 
 .product-description {
     min-height: 80px;
     resize: vertical;
+}
+
+/* Price styling for promotions */
+.price-original {
+    text-decoration: line-through;
+    font-weight: normal;
+    color: #666;
+}
+
+.price-sale {
+    font-weight: bold;
+    color: #e44;
+    margin-left: 8px;
+}
+
+/* Promotion container styling */
+.promotion-container {
+    position: absolute;
+    top: 40px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgb(122, 92, 68);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.promotion-container img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+/* Message container styling */
+.message-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.message-container.error {
+    color: #e44;
+}
+
+.message-container.error h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.message-container.error p {
+    font-size: 1rem;
+    color: #666;
 }
 
 .size-selection, .quantity-selection {

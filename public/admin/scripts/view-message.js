@@ -1,4 +1,3 @@
-// Admin View Message Page JavaScript
 
 let currentMessageId = null;
 let isEditMode = false;
@@ -7,8 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
     checkEditMode();
 });
-
-// Setup event listeners
 function setupEventListeners() {
     // Recipient selection change
     const recipientSelect = document.getElementById('recipient');
@@ -24,16 +21,13 @@ function setupEventListeners() {
         }
     });
 
-    // Save as draft button
     const saveDraftBtn = document.getElementById('save-draft-btn');
     saveDraftBtn.addEventListener('click', saveAsDraft);
 
-    // Send message button
     const sendMessageBtn = document.getElementById('send-message-btn');
     sendMessageBtn.addEventListener('click', sendMessage);
 }
 
-// Check if we're in edit mode
 function checkEditMode() {
     const urlParams = new URLSearchParams(window.location.search);
     const messageId = urlParams.get('id');
@@ -46,7 +40,6 @@ function checkEditMode() {
     }
 }
 
-// Load message for editing
 async function loadMessage(messageId) {
     try {
         const response = await fetch(`/api/admin/messages/${messageId}`);
@@ -64,9 +57,7 @@ async function loadMessage(messageId) {
     }
 }
 
-// Populate form with message data
 function populateForm(message) {
-    // Set recipient
     const recipientSelect = document.getElementById('recipient');
     if (message.recipient === 'all') {
         recipientSelect.value = 'all';
@@ -77,17 +68,14 @@ function populateForm(message) {
         document.getElementById('custom-email').required = true;
     }
 
-    // Set other fields
     document.getElementById('header').value = message.header;
     document.getElementById('body').value = message.body;
     document.getElementById('link-message').value = message.linkMessage || '';
     document.getElementById('link').value = message.link || '';
 
-    // Trigger change event to show/hide custom email field
     recipientSelect.dispatchEvent(new Event('change'));
 }
 
-// Save as draft
 async function saveAsDraft() {
     const messageData = getFormData();
     if (!messageData) return;
@@ -114,8 +102,7 @@ async function saveAsDraft() {
         if (result.success) {
             showNotification('Message saved as draft', 'success');
             if (!isEditMode) {
-                // Redirect to edit mode for the new message
-                window.location.href = `/admin/view/view-message.html?id=${result.messageId}`;
+                window.location.href = `/admin/pages/view-message.html?id=${result.messageId}`;
             }
         } else {
             console.error('Failed to save draft:', result.error);
@@ -127,7 +114,6 @@ async function saveAsDraft() {
     }
 }
 
-// Send message
 async function sendMessage() {
     const messageData = getFormData();
     if (!messageData) return;
@@ -152,8 +138,7 @@ async function sendMessage() {
         const result = await response.json();
 
         if (result.success) {
-            showNotification('Message sent successfully', 'success');
-            // Redirect back to messages list
+            showNotification('Message sent successfully', 'success');                       
             setTimeout(() => {
                 window.location.href = '/admin/pages/messages.html';
             }, 1000);
@@ -167,7 +152,6 @@ async function sendMessage() {
     }
 }
 
-// Get form data
 function getFormData() {
     const recipient = document.getElementById('recipient').value;
     const customEmail = document.getElementById('custom-email').value;
@@ -176,7 +160,6 @@ function getFormData() {
     const linkMessage = document.getElementById('link-message').value.trim();
     const link = document.getElementById('link').value.trim();
 
-    // Validation
     if (!recipient) {
         showNotification('Please select a recipient', 'error');
         return null;
@@ -197,14 +180,12 @@ function getFormData() {
         return null;
     }
 
-    // Create message data
     const messageData = {
         recipient: recipient === 'custom' ? customEmail : recipient,
         header: header,
         body: body
     };
 
-    // Add optional fields if provided
     if (linkMessage) {
         messageData.linkMessage = linkMessage;
     }
@@ -215,9 +196,7 @@ function getFormData() {
     return messageData;
 }
 
-// Show notification
 function showNotification(message, type = 'info') {
-    // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
     notification.textContent = message;
@@ -233,11 +212,9 @@ function showNotification(message, type = 'info') {
         background-color: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     `;
-
-    // Add to page
+            
     document.body.appendChild(notification);
 
-    // Remove after 3 seconds
     setTimeout(() => {
         if (notification.parentNode) {
             notification.parentNode.removeChild(notification);

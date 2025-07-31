@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clothing Store - Kid's Catalog</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/catalog.css">
+</head>
+
+<body>
+
+<!--Menu Bar-->
+
+    <div id="menu-bar"></div>
+
+<!--Kid's Catalog-->
+
+    <div class="catalog-container">
+        <h1 class="catalog-title">Kid's Catalog</h1>
+        <div class="categories-grid">
+            <div class="category-col">
+                <img src="/assets/imgs/kids/kids-catalog-baby_and_toddler.png" alt="Kid's - Baby and Toddler" class="category-image">
+                <h2>Baby & Toddler (0-3 yrs)</h2>
+                <ul>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Onesies & Bodysuits" data-demographic="Kids">Onesies & Bodysuits</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Rompers" data-demographic="Kids">Rompers</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Footed Pajamas" data-demographic="Kids">Footed Pajamas</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Overalls" data-demographic="Kids">Overalls</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="T-Shirts" data-demographic="Kids">T-Shirts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Leggings" data-demographic="Kids">Leggings</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Bloomers" data-demographic="Kids">Bloomers</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Dresses" data-demographic="Kids">Dresses</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Hoodies" data-demographic="Kids">Hoodies</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Jackets" data-demographic="Kids">Jackets</a></li>
+                </ul>
+            </div>
+            <div class="category-col">
+                <img src="/assets/imgs/kids/kids-catalog-little_kids.png" alt="Kid's - Little Kids" class="category-image">
+                <h2>Little Kids (3-7 yrs)</h2>
+                <ul>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="T-Shirts" data-demographic="Kids">T-Shirts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Dresses" data-demographic="Kids">Dresses</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Jeans" data-demographic="Kids">Jeans</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Leggings" data-demographic="Kids">Leggings</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Shorts" data-demographic="Kids">Shorts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Skirts" data-demographic="Kids">Skirts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Hoodies & Sweatshirts" data-demographic="Kids">Hoodies & Sweatshirts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Jackets" data-demographic="Kids">Jackets</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Pajamas" data-demographic="Kids">Pajamas</a></li>
+                </ul>
+            </div>
+            <div class="category-col">
+                <img src="/assets/imgs/kids/kids-catalog-big_kids.png" alt="Kid's - Big Kids" class="category-image">
+                <h2>Big Kids (7-15 yrs)</h2>
+                <ul>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Graphic Tees" data-demographic="Kids">Graphic Tees</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Long Sleeve Tops" data-demographic="Kids">Long Sleeve Tops</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Hoodies & Sweatshirts" data-demographic="Kids">Hoodies & Sweatshirts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Jeans" data-demographic="Kids">Jeans</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Joggers" data-demographic="Kids">Joggers</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Skirts & Skorts" data-demographic="Kids">Skirts & Skorts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Shorts" data-demographic="Kids">Shorts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Dresses" data-demographic="Kids">Dresses</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Outerwear" data-demographic="Kids">Outerwear</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Activewear Sets" data-demographic="Kids">Activewear Sets</a></li>
+                </ul>
+            </div>
+            <div class="category-col">
+                <img src="/assets/imgs/kids/kids-catalog-accessories.png" alt="Men's Accessories & Shoes" class="category-image">
+                <h2>Accessories & Shoes</h2>
+                <ul>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Shoes" data-demographic="Kids">Shoes</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Hats" data-demographic="Kids">Hats</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Socks" data-demographic="Kids">Socks</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Backpacks" data-demographic="Kids">Backpacks</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Sunglasses" data-demographic="Kids">Sunglasses</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Hair Accessories" data-demographic="Kids">Hair Accessories</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Mittens & Gloves" data-demographic="Kids">Mittens & Gloves</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Bibs" data-demographic="Kids">Bibs</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Belts" data-demographic="Kids">Belts</a></li>
+                    <li><a href="#" onclick="Catalog.handleCategoryClick(event)" data-category="Watches" data-demographic="Kids">Watches</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+
+    <!--Script-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/filter.js"></script>
+    <script src="/customer/scripts/catalog.js"></script>
+
+</body>
+</html> 

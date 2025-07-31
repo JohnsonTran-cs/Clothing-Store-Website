@@ -1,4 +1,4 @@
-/* View Message Page Styles */
+
 
 .message-view-container {
     width: 45rem;
@@ -127,25 +127,3 @@
     text-align: right;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-    .message-view-container {
-        width: 95%;
-        padding: 1rem;
-        margin: 0 1rem;
-    }
-    
-    .message-header-section {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-    
-    #message-title {
-        font-size: 1.5rem;
-    }
-    
-    .message-actions {
-        justify-content: center;
-    }
-} 

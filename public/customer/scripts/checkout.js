@@ -1,15 +1,12 @@
-// checkout.js - Checkout page functionality
 
 let cartItems = [];
 let userEmail = null;
 
-// Get user email from localStorage
 function getUserEmail() {
     const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
     return loggedInUser ? loggedInUser.email : null;
 }
 
-// Fetch cart items from API
 async function fetchCartItems() {
     try {
         const response = await fetch(`/api/cart/${userEmail}`);
@@ -29,7 +26,6 @@ async function fetchCartItems() {
     }
 }
 
-// Format address for display
 function formatAddress(address) {
     if (!address || !address.street) {
         return 'No address provided';
@@ -44,7 +40,6 @@ function formatAddress(address) {
     return parts.join(', ');
 }
 
-// Format card number for display (show only last 4 digits)
 function formatCardNumber(cardNumber) {
     if (!cardNumber || cardNumber.length < 4) {
         return 'No card on file';
@@ -55,7 +50,6 @@ function formatCardNumber(cardNumber) {
     return masked + lastFour;
 }
 
-// Display order items
 function displayOrderItems() {
     const orderItemsContainer = document.getElementById('order-items');
     if (!orderItemsContainer) return;
@@ -65,7 +59,7 @@ function displayOrderItems() {
             <div class="section-container">
                 <div class="section">
                     <p style="text-align: center; color: #666; padding: 2rem;">
-                        No items in cart. <a href="/customer/account/cart.html">Return to cart</a>
+                        No items in cart. <a href="/customer/pages/account/cart.html">Return to cart</a>
                     </p>
                 </div>
             </div>
@@ -73,7 +67,6 @@ function displayOrderItems() {
         return;
     }
 
-    // Create table structure using checkout.css classes
     let tableHTML = `
         <div class="checkout-table-wrapper">
             <table class="checkout-table">
@@ -95,7 +88,6 @@ function displayOrderItems() {
         const totalPrice = singlePrice * quantity;
         const originalTotalPrice = originalPrice * quantity;
         
-        // Handle pricing display with promotions
         let priceDisplay = `$${singlePrice.toFixed(2)}`;
         if (item.OriginalPrice && item.OriginalPrice !== item.Price) {
             priceDisplay = `
@@ -106,7 +98,6 @@ function displayOrderItems() {
             `;
         }
         
-        // Handle total price display with promotions
         let totalPriceDisplay = `$${totalPrice.toFixed(2)}`;
         if (item.OriginalPrice && item.OriginalPrice !== item.Price) {
             totalPriceDisplay = `
@@ -141,7 +132,6 @@ function displayOrderItems() {
     orderItemsContainer.innerHTML = tableHTML;
 }
 
-// Update checkout totals
 function updateCheckoutTotals() {
     const subtotalElement = document.getElementById('checkout-subtotal');
     const taxElement = document.getElementById('checkout-tax');
@@ -150,14 +140,12 @@ function updateCheckoutTotals() {
 
     if (!subtotalElement || !taxElement || !shippingElement || !finalTotalElement) return;
 
-    // Calculate subtotal using promotion prices (current prices)
     const subtotal = cartItems.reduce((total, item) => {
         const price = parseFloat(item.Price) || 0;
         const quantity = parseInt(item.quantity) || 1;
         return total + (price * quantity);
     }, 0);
 
-    // Calculate tax using original prices (before promotions)
     const taxBase = cartItems.reduce((total, item) => {
         const originalPrice = parseFloat(item.OriginalPrice) || parseFloat(item.Price) || 0;
         const quantity = parseInt(item.quantity) || 1;
@@ -166,20 +154,16 @@ function updateCheckoutTotals() {
     
     const tax = taxBase * 0.0725;
     
-    // Shipping cost
     const shipping = subtotal > 0 ? 5.00 : 0.00;
     
-    // Final total (subtotal + tax + shipping)
     const finalTotal = subtotal + tax + shipping;
 
-    // Update display
     subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
     taxElement.textContent = `$${tax.toFixed(2)}`;
     shippingElement.textContent = `$${shipping.toFixed(2)}`;
     finalTotalElement.innerHTML = `<strong>$${finalTotal.toFixed(2)}</strong>`;
 }
 
-// Load user information and display
 async function loadUserInfo() {
     let hasShipping = false;
     let hasBilling = false;
@@ -193,7 +177,6 @@ async function loadUserInfo() {
         const user = accounts.find(acc => acc.email === userEmail);
         
         if (user) {
-            // Display shipping address
             const shippingAddressDisplay = document.getElementById('shipping-address-display');
             if (shippingAddressDisplay) {
                 const formatted = formatAddress(user.shippingAddress);
@@ -205,7 +188,6 @@ async function loadUserInfo() {
             }
             hasShipping = !!(user.shippingAddress && user.shippingAddress.street && user.shippingAddress.city && user.shippingAddress.state && user.shippingAddress.zip && user.shippingAddress.country);
 
-            // Display billing address
             const billingAddressDisplay = document.getElementById('billing-address-display');
             if (billingAddressDisplay) {
                 const formatted = formatAddress(user.billingAddress);
@@ -217,7 +199,6 @@ async function loadUserInfo() {
             }
             hasBilling = !!(user.billingAddress && user.billingAddress.street && user.billingAddress.city && user.billingAddress.state && user.billingAddress.zip && user.billingAddress.country);
 
-            // Display card number
             const cardNumberDisplay = document.getElementById('card-number-display');
             if (cardNumberDisplay) {
                 const formatted = formatCardNumber(user.paymentInfo?.cardNumber || '');
@@ -232,7 +213,6 @@ async function loadUserInfo() {
     } catch (error) {
         console.error('Error loading user info:', error);
     }
-    // Enable/disable submit button
     const submitBtn = document.getElementById('place-order-btn');
     if (submitBtn) {
         if (hasShipping && hasBilling && hasCard) {
@@ -243,7 +223,6 @@ async function loadUserInfo() {
     }
 }
 
-// Setup place order button
 function setupPlaceOrderButton() {
     const placeOrderBtn = document.getElementById('place-order-btn');
     if (placeOrderBtn) {
@@ -255,7 +234,6 @@ function setupPlaceOrderButton() {
                 return;
             }
 
-            // Gather payment info from form fields (if present) or user info
             let cardNumber = '', expiry = '', cvv = '', nameOnCard = '';
             if (document.getElementById('cardNumber')) {
                 cardNumber = document.getElementById('cardNumber').value.trim();
@@ -270,14 +248,12 @@ function setupPlaceOrderButton() {
                 nameOnCard = document.getElementById('nameOnCard').value.trim();
             }
 
-            // Fallback to user info if not present in form
             const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
             if (loggedInUser && loggedInUser.paymentInfo) {
                 if (!cardNumber) cardNumber = loggedInUser.paymentInfo.cardNumber || '';
                 if (!nameOnCard) nameOnCard = loggedInUser.paymentInfo.nameOnCard || '';
             }
 
-            // Basic validation
             if (!cardNumber || !nameOnCard) {
                 alert('Missing payment information.');
                 return;
@@ -300,8 +276,7 @@ function setupPlaceOrderButton() {
                 const result = await response.json();
                 if (result.success) {
                     alert('Order placed successfully!');
-                    // Optionally redirect to orders page or clear cart display
-                    window.location.href = '/customer/account/orders.html';
+                    window.location.href = '/customer/pages/account/orders.html';
                 } else {
                     alert('Checkout failed: ' + (result.error || 'Unknown error'));
                 }
@@ -312,27 +287,19 @@ function setupPlaceOrderButton() {
     }
 }
 
-// Apply form styling to existing elements
 function applyFormStyling() {
-    // Style the order summary section
     const orderSummary = document.getElementById('checkout-form');
     if (orderSummary) {
         orderSummary.classList.add('section');
     }
-
-    // Style the purchase info section
     const purchaseInfo = document.getElementById('PurchaseInfo');
     if (purchaseInfo) {
         purchaseInfo.classList.add('section');
     }
-
-    // Style the place order section
     const placeOrderSection = document.querySelector('.section-container:last-child');
     if (placeOrderSection) {
         placeOrderSection.classList.add('section');
     }
-
-    // Style the order totals
     const orderTotals = document.querySelector('.order-totals');
     if (orderTotals) {
         orderTotals.style.display = 'flex';
@@ -340,8 +307,6 @@ function applyFormStyling() {
         orderTotals.style.gap = '0.5rem';
         orderTotals.style.marginTop = '1rem';
     }
-
-    // Style total rows
     const totalRows = document.querySelectorAll('.total-row');
     totalRows.forEach(row => {
         row.style.display = 'flex';
@@ -349,8 +314,6 @@ function applyFormStyling() {
         row.style.alignItems = 'center';
         row.style.padding = '0.5rem 0';
     });
-
-    // Style the final total row
     const finalTotalRow = document.querySelector('.final-total');
     if (finalTotalRow) {
         finalTotalRow.style.borderTop = '2px solid rgb(17, 28, 40)';
@@ -359,28 +322,22 @@ function applyFormStyling() {
     }
 }
 
-// Initialize checkout page
 async function initializeCheckoutPage() {
     userEmail = getUserEmail();
     
     if (!userEmail) {
-        // Redirect to login if not logged in
-        window.location.href = '/customer/access/login.html';
+                        window.location.href = '/customer/pages/access/login.html';
         return;
     }
 
-    // Apply form styling
     applyFormStyling();
 
-    // Load cart items and display
     cartItems = await fetchCartItems();
     displayOrderItems();
     updateCheckoutTotals();
-
-    // Load user information
+                        
     await loadUserInfo();
 
-    // Setup place order button
     setupPlaceOrderButton();
 }
 

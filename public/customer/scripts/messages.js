@@ -1,4 +1,10 @@
-// Messages functionality
+
+// Get current user data
+function getCurrentUser() {
+    const userData = sessionStorage.getItem('user');
+    return userData ? JSON.parse(userData) : null;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const messagesContainer = document.getElementById('messages-container');
     if (messagesContainer) {
@@ -7,12 +13,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Load messages for the current user
 async function loadMessages(filter = 'All') {
     try {
         const user = getCurrentUser();
         if (!user) {
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
             return;
         }
 
@@ -31,12 +36,10 @@ async function loadMessages(filter = 'All') {
     }
 }
 
-// Display messages in the container
 function displayMessages(messages, filter = 'All') {
     const container = document.getElementById('messages-container');
     if (!container) return;
 
-    // Filter messages based on category
     let filteredMessages = messages;
     if (filter !== 'All') {
         filteredMessages = messages.filter(message => {
@@ -67,7 +70,6 @@ function displayMessages(messages, filter = 'All') {
         return;
     }
 
-    // Sort messages by lastUpdate (newest first)
     filteredMessages.sort((a, b) => {
         const aDate = a.lastUpdate ? new Date(a.lastUpdate) : new Date(0);
         const bDate = b.lastUpdate ? new Date(b.lastUpdate) : new Date(0);
@@ -106,12 +108,11 @@ function displayMessages(messages, filter = 'All') {
     container.innerHTML = messagesHTML;
 }
 
-// Mark a message as read
 async function markMessageAsRead(messageId) {
     try {
         const user = getCurrentUser();
         if (!user) {
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
             return;
         }
 
@@ -125,13 +126,11 @@ async function markMessageAsRead(messageId) {
         const result = await response.json();
 
         if (result.success) {
-            // Update the UI to show the message as read
             const messageElement = document.querySelector(`[data-message-id="${messageId}"]`);
             if (messageElement) {
                 messageElement.classList.remove('unread');
                 messageElement.classList.add('read');
                 
-                // Update the read status
                 const readStatusDiv = messageElement.querySelector('.message-read-status');
                 if (readStatusDiv) {
                     readStatusDiv.textContent = `Received on ${result.readOn}`;
@@ -142,37 +141,31 @@ async function markMessageAsRead(messageId) {
                     messageElement.appendChild(newReadStatus);
                 }
                 
-                // Remove the mark as read button
                 const markReadBtn = messageElement.querySelector('.mark-read-btn');
                 if (markReadBtn) {
                     markReadBtn.remove();
                 }
             }
             
-            // Removed showNotification call - no sliding notification
         } else {
             console.error('Failed to mark message as read:', result.error);
-            // Removed showNotification call for error case too
         }
     } catch (error) {
         console.error('Error marking message as read:', error);
-        // Removed showNotification call for error case too
     }
 }
 
-// Open message in new page
 function openMessageView(messageId) {
     const user = getCurrentUser();
     if (!user) {
-        window.location.href = '/customer/access/login.html';
+        window.location.href = '/customer/pages/access/login.html';
         return;
     }
     
-    const url = `/customer/account/view-message.html?id=${messageId}`;
+            const url = `/customer/pages/account/view-message.html?id=${messageId}`;
     window.location.href = url;
 }
 
-// Show notification
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
@@ -190,8 +183,7 @@ function showNotification(message, type = 'info') {
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         animation: slideIn 0.3s ease;
     `;
-
-    // Add animation styles
+                                
     const style = document.createElement('style');
     style.textContent = `
         @keyframes slideIn {
@@ -203,14 +195,12 @@ function showNotification(message, type = 'info') {
 
     document.body.appendChild(notification);
 
-    // Remove notification after 3 seconds
     setTimeout(() => {
         notification.remove();
         style.remove();
     }, 3000);
 }
 
-// Setup sidebar filter functionality
 function setupSidebarFilter() {
     const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
     
@@ -218,16 +208,12 @@ function setupSidebarFilter() {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             
-            // Remove active class from all links
             sidebarLinks.forEach(l => l.classList.remove('active'));
             
-            // Add active class to clicked link
             this.classList.add('active');
             
-            // Get filter from link text
             const filter = this.textContent.trim();
             
-            // Load messages with filter
             loadMessages(filter);
         });
     });

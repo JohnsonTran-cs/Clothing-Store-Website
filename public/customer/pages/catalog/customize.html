@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Product</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/customize.css">
+</head>
+<body>
+    <div id="menu-bar"></div>
+    <main class="customize-container">
+
+        <div class="customize-left">
+            <div class="main-image-wrapper">
+                <img id="main-product-image" src="" alt="Product Image" />
+            </div>
+            <div class="thumbnail-list" id="thumbnail-list">
+                <!-- See JavaScript for thumbnails -->
+            </div>
+        </div>
+        <div class="customize-right" id="product-info">
+            <!-- See JavaScript for product info and size selection -->
+        </div>
+        
+    </main>
+    
+    <!--Footer-->
+    <footer class="footer">
+        <div id="footer-content"></div>
+    </footer>
+    
+    <!-- Product Info Template -->
+    <template id="product-info-template">
+        <h1 class="product-title"></h1>
+        <div class="product-brand"></div>
+        <div class="product-category"></div>
+        <div class="product-price"></div>
+        <div class="product-description"></div>
+        <div class="product-color"></div>
+        <div class="product-demographic"></div>
+        
+        <div class="size-selection">
+            <h3>Select Size</h3>
+            <div class="size-options" id="size-options">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="quantity-selection">
+            <h3>Quantity</h3>
+            <div class="quantity-controls">
+                <button type="button" id="decrease-quantity" disabled>-</button>
+                <input type="number" id="quantity" value="0" min="0" max="0" disabled>
+                <button type="button" id="increase-quantity" disabled>+</button>
+            </div>
+            <div id="quantity-info" style="font-size: 0.9rem; color: #666; margin-top: 0.5rem; display: none;">
+                Select a size to choose quantity
+            </div>
+        </div>
+        
+        <button class="add-to-cart-btn" id="add-to-cart-btn" disabled>Add to Cart</button>
+    </template>
+
+    <!-- Price Template (for items with promotion) -->
+    <template id="price-promotion-template">
+        <div class="product-price">
+            <span class="price-original"></span>
+            <span class="price-sale"></span>
+        </div>
+    </template>
+
+    <!-- Price Template (for items without promotion) -->
+    <template id="price-normal-template">
+        <div class="product-price"></div>
+    </template>
+
+    <!-- Size Option Template -->
+    <template id="size-option-template">
+        <button class="size-option" data-size="" data-quantity="">
+            <!-- Size text will be inserted here -->
+        </button>
+    </template>
+
+    <!-- Size Option Disabled Template -->
+    <template id="size-option-disabled-template">
+        <button class="size-option disabled" data-size="" data-quantity="">
+            <!-- Size text will be inserted here -->
+        </button>
+    </template>
+
+    <!-- No Sizes Available Template -->
+    <template id="no-sizes-template">
+        <p>No sizes available</p>
+    </template>
+
+    <!-- Promotion Icon Template -->
+    <template id="promotion-icon-template">
+        <div class="promotion-container">
+            <img src="/assets/icons/promotion.svg" alt="Promotion">
+        </div>
+    </template>
+
+    <!-- Thumbnail Image Template -->
+    <template id="thumbnail-template">
+        <img class="thumbnail-image" src="" alt="">
+    </template>
+
+    <!-- No Images Available Template -->
+    <template id="no-images-template">
+        <p>No images available</p>
+    </template>
+
+    <!-- Error Message Templates -->
+    <template id="no-item-id-template">
+        <div class="message-container error">
+            <h1>Item not found</h1>
+            <p>No item ID was provided in the URL.</p>
+        </div>
+    </template>
+
+    <template id="item-not-found-template">
+        <div class="message-container error">
+            <h1>Item not found</h1>
+            <p>The requested item could not be found.</p>
+        </div>
+    </template>
+
+    <!--Script-->
+    <script src="/customer/scripts/main.js"></script>
+    <script src="/customer/scripts/customize.js"></script>
+</body>
+</html>

@@ -28,7 +28,7 @@ async function submitSignupForm(event) {
 
         if (result.success) {
             alert('Account created successfully!');
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
         } else {
             throw new Error(result.error || 'Failed to create account');
         }
@@ -73,7 +73,7 @@ async function submitLoginForm(event) {
             // Also store in localStorage for menu bar compatibility
             localStorage.setItem('loggedInUser', JSON.stringify(result.account));
             
-            window.location.href = '/customer/account/account.html';
+            window.location.href = '/customer/pages/account/account.html';
         } else {
             // Show error message in the form
             const errorElement = document.getElementById('login-error');
@@ -119,7 +119,7 @@ async function logout() {
             localStorage.removeItem('loggedInUser');
             
             alert('Logout successful!');
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
         } else {
             throw new Error(result.error || 'Logout failed');
         }
@@ -261,7 +261,7 @@ function setupAccountPage() {
         // Check if user is logged in
         if (!isLoggedIn()) {
             // Redirect to login page if not logged in
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
             return;
         }
         
@@ -292,7 +292,7 @@ function setupAccountPage() {
             });
         } else {
             // No user data, redirect to login
-            window.location.href = '/customer/access/login.html';
+            window.location.href = '/customer/pages/access/login.html';
         }
     }
     
@@ -308,7 +308,7 @@ async function updateInboxIcon(userEmail) {
         
         if (result.success) {
             const inboxIcon = document.getElementById('inbox-icon');
-            const messagesBox = document.querySelector('a[href="/customer/account/messages.html"]');
+            const messagesBox = document.querySelector('a[href="/customer/pages/account/messages.html"]');
             
             if (inboxIcon) {
                 if (result.count > 0) {
